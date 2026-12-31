@@ -110,6 +110,15 @@ export function createApp() {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       return res.sendFile(clientIndexPath);
     });
+  } else {
+    app.get('/', (_req, res) => {
+      res.status(200).json({
+        success: true,
+        service: 'taskboard-api',
+        status: 'running',
+        health: '/api/health',
+      });
+    });
   }
 
   app.use(notFoundHandler);

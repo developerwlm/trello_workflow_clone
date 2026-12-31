@@ -1,7 +1,27 @@
 import helmet from 'helmet';
 import env from '../../config/env.js';
+import { getTrustedOrigins } from '../policies/securityConfiguration.js';
 
 export function buildSecurityHeadersMiddleware() {
+  const apiOrigin = (() => {
+    const raw = (process.env.API_PUBLIC_URL || '').trim();
+    if (!raw) return '';
+    try {
+      return new URL(raw).origin;
+    } catch {
+      return '';
+    }
+  })();
+
+  const connectSources = Array.from(
+    new Set([
+      "'self'",
+      ...getTrustedOrigins(),
+      'https://api.taskboard.whitelabelmedia.in',
+      ...(apiOrigin ? [apiOrigin] : []),
+    ])
+  );
+
   return helmet({
     contentSecurityPolicy: {
       directives: {
@@ -10,7 +30,7 @@ export function buildSecurityHeadersMiddleware() {
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
         imgSrc: ["'self'", 'data:', 'https://lh3.googleusercontent.com', 'https://*.googleusercontent.com'],
-        connectSrc: ["'self'", 'https://taskboard.whitelabelmedia.in'],
+        connectSrc: connectSources,
         frameSrc: ["'self'", 'blob:'],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
@@ -19,6 +39,7 @@ export function buildSecurityHeadersMiddleware() {
       },
     },
     crossOriginEmbedderPolicy: false,
+    crossOriginResourcePolicy: { policy: 'same-site' },
     hsts: env.isProd
       ? {
           maxAge: 31536000,
