@@ -1,0 +1,322 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  background: var(--tb-overlay-scrim);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px 12px calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+.panel {
+  width: 536px;
+  max-width: calc(100vw - 24px);
+  height: min(580px, 76dvh);
+  background: var(--tb-bg-surface-elevated);
+  color: var(--tb-text);
+  border: 1px solid var(--tb-border);
+  border-radius: 12px;
+  box-shadow: var(--tb-shadow-overlay);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topSearchRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 10px;
+  flex-shrink: 0;
+}
+
+.searchWrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 11px;
+  color: var(--tb-text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border: 1px solid var(--tb-border-strong);
+  border-radius: 5px;
+  background: var(--tb-bg-surface-subtle);
+  color: var(--tb-text-strong);
+  font-family: var(--tb-font-sans);
+  font-size: 13.5px;
+}
+
+.searchInput::placeholder {
+  color: var(--tb-text-muted);
+}
+
+.searchInput:focus {
+  border-color: var(--tb-primary);
+  box-shadow: var(--tb-focus-ring);
+}
+
+.toolBtn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--tb-border);
+  border-radius: 5px;
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toolBtnActive {
+  background: var(--tb-nav-active-bg);
+  border-color: var(--tb-primary);
+  color: var(--tb-primary);
+}
+
+.chipRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 12px;
+  flex-shrink: 0;
+}
+
+.filterChip {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--tb-border);
+  border-radius: 5px;
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+  font-family: var(--tb-font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterChipActive {
+  background: var(--tb-nav-active-bg);
+  border-color: rgba(87, 157, 255, 0.7);
+  color: var(--tb-primary);
+}
+
+.scrollBody {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 18px;
+}
+
+.emptyState {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--tb-text-muted);
+  font-size: 13px;
+}
+
+.section {
+  margin-bottom: 18px;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-family: var(--tb-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tb-text-subtle);
+}
+
+.workspaceCollapseBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  color: var(--tb-text-subtle);
+  font-family: var(--tb-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 122px));
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--tb-radius-md);
+  overflow: hidden;
+  background: var(--tb-bg-surface);
+  border: 1px solid var(--tb-border-subtle);
+  text-decoration: none;
+  box-shadow: var(--tb-shadow-raised);
+}
+
+.cardCurrent {
+  border-color: var(--tb-primary);
+  box-shadow: 0 0 0 1px var(--tb-primary);
+}
+
+.cardCover {
+  position: relative;
+  height: 58px;
+  overflow: hidden;
+}
+
+.starBtn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(16, 18, 4, 0.55);
+  color: rgba(255, 255, 255, 0.88);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.starBtnActive {
+  opacity: 1;
+  color: #ffffff;
+}
+
+.cardFooter {
+  padding: 8px 9px 9px;
+  background: var(--tb-bg-surface);
+  border-top: 1px solid var(--tb-border-subtle);
+  min-height: 44px;
+}
+
+.cardTitle {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--tb-font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--tb-text);
+}
+
+/* List View Mode */
+.cardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--tb-bg-surface);
+  border: 1px solid var(--tb-border-subtle);
+}
+
+.listRowCurrent {
+  border-color: var(--tb-primary);
+}
+
+.listLink {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--tb-text-strong);
+}
+
+.listSwatch {
+  position: relative;
+  overflow: hidden;
+  width: 34px;
+  height: 24px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.listTitle {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.starBtnList {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--tb-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.starBtnList.starBtnActive {
+  color: #E2B203;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toolBtn:hover,
+  .filterChip:hover,
+  .starBtnList:hover {
+    background: var(--tb-bg-control-hover);
+    color: var(--tb-text-strong);
+  }
+
+  .card:hover {
+    text-decoration: none;
+    border-color: var(--tb-border-strong);
+  }
+
+  .card:hover .starBtn {
+    opacity: 1;
+  }
+
+  .listRow:hover {
+    border-color: var(--tb-primary);
+  }
+}
+
+@media (max-width: 520px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

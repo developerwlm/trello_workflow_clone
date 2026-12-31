@@ -1,0 +1,425 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\trello_workflow _clone\\qa-testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/frontend/full-e2e.spec.js"
+    ],
+    "configFile": "D:\\trello_workflow _clone\\qa-testing\\playwright.config.js",
+    "rootDir": "D:/trello_workflow _clone/qa-testing/tests/frontend",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/trello_workflow _clone/qa-testing/reports/playwright-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/trello_workflow _clone/qa-testing/tests/frontend",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\trello_workflow _clone\\qa-testing\\reports\\playwright-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend",
+        "snapshotDir": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "browserName": "chromium",
+          "headless": false,
+          "viewport": null,
+          "launchOptions": {
+            "executablePath": "C:\\Users\\ASUS\\AppData\\Local\\ms-playwright\\chromium-1259\\chrome-win64\\chrome.exe",
+            "slowMo": 300,
+            "args": [
+              "--start-maximized"
+            ]
+          },
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\trello_workflow _clone\\qa-testing\\reports\\playwright-raw.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "full-e2e.spec.js",
+      "file": "full-e2e.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "TaskBoard Complete Desktop Visible E2E QA Suite",
+          "file": "full-e2e.spec.js",
+          "line": 49,
+          "column": 15,
+          "specs": [
+            {
+              "title": "E2E-01: Auth validation, registration via UI, and MongoDB user verification",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                        "line": 49,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14622,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T12:34:20.853Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                            "line": 49,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "437b01c88bff5cb809ae-59a1c3da03671b849f3a",
+              "file": "full-e2e.spec.js",
+              "line": 119,
+              "column": 3
+            },
+            {
+              "title": "E2E-02: All discovered routes & responsive viewports (Desktop, Tablet, Mobile)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                        "line": 49,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                        "line": 210,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20356,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T12:34:41.236Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                            "line": 49,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                            "line": 210,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "437b01c88bff5cb809ae-c2fd846d49b7aac85af6",
+              "file": "full-e2e.spec.js",
+              "line": 209,
+              "column": 3
+            },
+            {
+              "title": "E2E-03: Create Board validation, Board creation, Profile save & JSON File Export Download",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                        "line": 49,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6962,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T12:35:01.612Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                            "line": 49,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "437b01c88bff5cb809ae-1adee41e485d916d7df8",
+              "file": "full-e2e.spec.js",
+              "line": 290,
+              "column": 3
+            },
+            {
+              "title": "E2E-04: Lists, Cards, Checklist, Attachment XSS validation, Comments, Views & Automations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                        "line": 49,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                        "line": 346,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17047,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T12:35:08.585Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                            "line": 49,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "slow",
+                          "location": {
+                            "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                            "line": 346,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "437b01c88bff5cb809ae-ab72eb5d30936b72654d",
+              "file": "full-e2e.spec.js",
+              "line": 345,
+              "column": 3
+            },
+            {
+              "title": "E2E-05: Share board with Member role, verify Guest Workspaces & RBAC denial, then cleanup",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                        "line": 49,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7586,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-29T12:35:25.648Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "D:\\trello_workflow _clone\\qa-testing\\tests\\frontend\\full-e2e.spec.js",
+                            "line": 49,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "437b01c88bff5cb809ae-de486b39ecf74ee14b60",
+              "file": "full-e2e.spec.js",
+              "line": 448,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T12:34:20.058Z",
+    "duration": 73880.314,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

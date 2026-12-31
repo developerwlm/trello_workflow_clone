@@ -1,0 +1,253 @@
+:root {
+  color-scheme: dark;
+  /* TaskBoard Trello Dark-Mode Palette (Default, matching live Trello UI) */
+  --tb-bg-app: #1F1F21;
+  --tb-bg-surface: #22272B;
+  --tb-bg-surface-elevated: #282E33;
+  --tb-bg-surface-subtle: #1D2125;
+  --tb-bg-control: #2B2F34;
+  --tb-bg-control-hover: #353A40;
+  --tb-bg-list: #101204;
+  --tb-bg-hover: rgba(255, 255, 255, 0.08);
+  --tb-bg-active: rgba(255, 255, 255, 0.14);
+
+  --tb-primary: #579DFF;
+  --tb-brand-blue: #0C66E4;
+  --tb-dark-blue: #09326C;
+  --tb-action-blue: #0C66E4;
+  --tb-action-blue-hover: #0055CC;
+  --tb-nav-active-bg: #1C2B41;
+  --tb-nav-active-hover: #243854;
+  --tb-navbar-bg: #1F1F21;
+  --tb-navbar-dark: #1F1F21;
+  --tb-workspace-green: #2ABB7F;
+  --tb-workspace-green-ink: #1D2125;
+
+  --tb-text: #E2E5E9;
+  --tb-text-strong: #F1F2F4;
+  --tb-text-subtle: #B6C2CF;
+  --tb-text-muted: #8C9BAB;
+  --tb-text-inverse: #FFFFFF;
+
+  --tb-border: rgba(255, 255, 255, 0.12);
+  --tb-border-subtle: rgba(255, 255, 255, 0.07);
+  --tb-border-strong: rgba(255, 255, 255, 0.22);
+
+  --tb-focus-ring: 0 0 0 2px #579DFF;
+  --tb-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --tb-shadow-overlay: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.11);
+  --tb-shadow-drag: 0 16px 32px rgba(0, 0, 0, 0.65), 0 0 0 1.5px #579DFF;
+
+  /* Surface & Scroll Tokens (Dark) */
+  --tb-overlay-scrim: rgba(9, 12, 16, 0.72);
+  --tb-dock-bg: rgba(24, 26, 29, 0.92);
+  --tb-dock-border: rgba(255, 255, 255, 0.14);
+  --tb-dock-divider: rgba(255, 255, 255, 0.16);
+  --tb-dock-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --tb-view-panel-bg: rgba(24, 27, 32, 0.94);
+  --tb-collapsed-list-bg: rgba(16, 18, 4, 0.9);
+  --tb-collapsed-list-hover: #161809;
+  --tb-quick-edit-bg: rgba(24, 28, 34, 0.82);
+  --tb-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  --tb-scrollbar-thumb-hover: rgba(255, 255, 255, 0.36);
+  --tb-selection-bg: rgba(87, 157, 255, 0.34);
+  --tb-selection-ink: #FFFFFF;
+  --tb-tile-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.22);
+  --tb-split-pane-border: rgba(255, 255, 255, 0.14);
+
+  /* Inbox Split Pane (Dark) */
+  --tb-inbox-bg: linear-gradient(180deg, rgba(16, 42, 86, 0.92) 0%, rgba(12, 30, 62, 0.92) 100%);
+  --tb-inbox-border: rgba(87, 157, 255, 0.24);
+  --tb-inbox-ink: #E2E5E9;
+  --tb-inbox-ink-strong: #FFFFFF;
+  --tb-inbox-ink-muted: rgba(226, 229, 233, 0.78);
+  --tb-inbox-input-bg: rgba(9, 20, 42, 0.65);
+  --tb-inbox-input-border: rgba(255, 255, 255, 0.14);
+  --tb-inbox-placeholder: rgba(255, 255, 255, 0.56);
+  --tb-inbox-filter-bg: rgba(0, 0, 0, 0.25);
+  --tb-inbox-filter-border: rgba(255, 255, 255, 0.22);
+  --tb-inbox-tab-bg: rgba(255, 255, 255, 0.08);
+  --tb-inbox-tab-ink: rgba(255, 255, 255, 0.78);
+  --tb-inbox-tab-active-bg: rgba(87, 157, 255, 0.25);
+  --tb-inbox-tab-active-ink: #FFFFFF;
+  --tb-inbox-card-bg: rgba(24, 34, 54, 0.85);
+  --tb-inbox-card-hover-bg: rgba(34, 48, 76, 0.95);
+  --tb-inbox-card-border: rgba(255, 255, 255, 0.1);
+  --tb-inbox-card-hover-border: rgba(87, 157, 255, 0.45);
+  --tb-inbox-footer-border: rgba(255, 255, 255, 0.1);
+  --tb-inbox-btn-active-bg: rgba(255, 255, 255, 0.16);
+
+  /* Label & Status Colors */
+  --tb-label-green: #4BCE97;
+  --tb-label-yellow: #E2B203;
+  --tb-label-orange: #FEA362;
+  --tb-label-red: #F87168;
+  --tb-label-purple: #9F8FEF;
+  --tb-label-blue: #579DFF;
+
+  --tb-status-overdue-bg: #5D1F1A;
+  --tb-status-overdue-ink: #FFD5D2;
+  --tb-status-soon-bg: #E2B203;
+  --tb-status-soon-ink: #1D2125;
+  --tb-status-complete-bg: #1C4B38;
+  --tb-status-complete-ink: #7EE2B8;
+
+  --tb-labs-bg: #332E1B;
+  --tb-labs-ink: #F5CD47;
+  --tb-labs-border: rgba(245, 205, 71, 0.4);
+  --tb-premium-ink: #B8ACF6;
+  --tb-premium-border: rgba(159, 143, 239, 0.55);
+
+  /* List Tint Surfaces (Dark Mode) */
+  --tb-list-yellow: #533F04;
+  --tb-list-green: #164B35;
+  --tb-list-blue: #09326C;
+  --tb-list-purple: #352C63;
+  --tb-list-orange: #5F3811;
+  --tb-list-red: #5D1F1A;
+  --tb-list-teal: #164555;
+  --tb-list-gray: #22272B;
+
+  --tb-danger: #FF9C91;
+  --tb-danger-solid: #C9372C;
+  --tb-danger-bg: #42221F;
+  --tb-danger-border: rgba(248, 113, 104, 0.45);
+  --tb-success: #7EE2B8;
+  --tb-success-bg: #163B2C;
+  --tb-success-border: rgba(75, 206, 151, 0.45);
+  --tb-warning: #F5CD47;
+  --tb-warning-bg: #332E1B;
+
+  /* Measured Geometry */
+  --tb-navbar-height: 48px;
+  --tb-board-header-height: 56px;
+  --tb-sidebar-width: 268px;
+  --tb-list-width: 272px;
+  --tb-list-collapsed-width: 40px;
+  --tb-card-width: 256px;
+  --tb-tile-width: 204px;
+  --tb-tile-height: 126px;
+  --tb-create-popover-width: 312px;
+
+  /* Radii */
+  --tb-radius-card: 8px;
+  --tb-radius-sm: 4px;
+  --tb-radius-md: 8px;
+  --tb-radius-lg: 12px;
+
+  /* Typography — Google Fonts: Outfit (display), Plus Jakarta Sans (UI), Manrope (body/data) */
+  --tb-font-display: 'Outfit', 'Plus Jakarta Sans', 'Manrope', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+  --tb-font-ui: 'Plus Jakarta Sans', 'Manrope', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+  --tb-font-sans: 'Manrope', 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --tb-bg-app: #F4F5F7;
+  --tb-bg-surface: #FFFFFF;
+  --tb-bg-surface-elevated: #FFFFFF;
+  --tb-bg-surface-subtle: #F7F8F9;
+  --tb-bg-control: #EBECF0;
+  --tb-bg-control-hover: #DCDFE4;
+  --tb-bg-list: #EBECF0;
+  --tb-bg-hover: rgba(9, 30, 66, 0.06);
+  --tb-bg-active: rgba(9, 30, 66, 0.14);
+
+  --tb-primary: #0079BF;
+  --tb-brand-blue: #0065FF;
+  --tb-action-blue: #0065FF;
+  --tb-action-blue-hover: #0055CC;
+  --tb-nav-active-bg: #E9F2FF;
+  --tb-nav-active-hover: #CCE0FF;
+  --tb-navbar-bg: #FFFFFF;
+  --tb-navbar-dark: #FFFFFF;
+  --tb-workspace-green: #1F845A;
+  --tb-workspace-green-ink: #FFFFFF;
+
+  --tb-text: #172B4D;
+  --tb-text-strong: #172B4D;
+  --tb-text-subtle: #44546F;
+  --tb-text-muted: #626F86;
+  --tb-text-inverse: #FFFFFF;
+
+  --tb-border: #DCDFE4;
+  --tb-border-subtle: rgba(9, 30, 66, 0.12);
+  --tb-border-strong: rgba(9, 30, 66, 0.24);
+
+  --tb-focus-ring: 0 0 0 2px #0079BF;
+  --tb-shadow-raised: 0 1px 1px rgba(9, 30, 66, 0.18), 0 0 1px rgba(9, 30, 66, 0.25);
+  --tb-shadow-overlay: 0 8px 16px rgba(9, 30, 66, 0.18), 0 0 1px rgba(9, 30, 66, 0.25);
+  --tb-shadow-drag: 0 14px 26px rgba(9, 30, 66, 0.24), 0 0 0 1.5px #0079BF;
+
+  /* Surface & Scroll Tokens (Light) */
+  --tb-overlay-scrim: rgba(9, 30, 66, 0.54);
+  --tb-dock-bg: rgba(255, 255, 255, 0.94);
+  --tb-dock-border: #DCDFE4;
+  --tb-dock-divider: #DCDFE4;
+  --tb-dock-shadow: 0 8px 24px rgba(9, 30, 66, 0.18), 0 0 0 1px rgba(9, 30, 66, 0.08);
+  --tb-view-panel-bg: rgba(255, 255, 255, 0.96);
+  --tb-collapsed-list-bg: #EBECF0;
+  --tb-collapsed-list-hover: #DCDFE4;
+  --tb-quick-edit-bg: rgba(255, 255, 255, 0.92);
+  --tb-scrollbar-thumb: rgba(9, 30, 66, 0.22);
+  --tb-scrollbar-thumb-hover: rgba(9, 30, 66, 0.38);
+  --tb-selection-bg: #CCE0FF;
+  --tb-selection-ink: #172B4D;
+  --tb-tile-hover-shadow: 0 4px 12px rgba(9, 30, 66, 0.18), 0 0 0 1px rgba(9, 30, 66, 0.16);
+  --tb-split-pane-border: rgba(9, 30, 66, 0.16);
+
+  /* Inbox Split Pane (Light) */
+  --tb-inbox-bg: linear-gradient(180deg, #E9F2FF 0%, #DFEBFC 100%);
+  --tb-inbox-border: #C6DAFA;
+  --tb-inbox-ink: #172B4D;
+  --tb-inbox-ink-strong: #172B4D;
+  --tb-inbox-ink-muted: #44546F;
+  --tb-inbox-input-bg: #FFFFFF;
+  --tb-inbox-input-border: #C6D5EC;
+  --tb-inbox-placeholder: #626F86;
+  --tb-inbox-filter-bg: #FFFFFF;
+  --tb-inbox-filter-border: #C6D5EC;
+  --tb-inbox-tab-bg: rgba(9, 30, 66, 0.06);
+  --tb-inbox-tab-ink: #44546F;
+  --tb-inbox-tab-active-bg: #FFFFFF;
+  --tb-inbox-tab-active-ink: #0C66E4;
+  --tb-inbox-card-bg: #FFFFFF;
+  --tb-inbox-card-hover-bg: #F7FAFF;
+  --tb-inbox-card-border: #DCDFE4;
+  --tb-inbox-card-hover-border: #0C66E4;
+  --tb-inbox-footer-border: rgba(9, 30, 66, 0.12);
+  --tb-inbox-btn-active-bg: rgba(9, 30, 66, 0.12);
+
+  /* Status Badges & Accents (Light) */
+  --tb-status-overdue-bg: #FFEDEB;
+  --tb-status-overdue-ink: #AE2E24;
+  --tb-status-soon-bg: #FFF7D6;
+  --tb-status-soon-ink: #7F5F01;
+  --tb-status-complete-bg: #DCFFF1;
+  --tb-status-complete-ink: #216E4E;
+
+  --tb-labs-bg: #FFF7D6;
+  --tb-labs-ink: #7F5F01;
+  --tb-labs-border: #F5CD47;
+  --tb-premium-ink: #5E4DB2;
+  --tb-premium-border: rgba(94, 77, 178, 0.45);
+
+  --tb-list-yellow: #F5E6A6;
+  --tb-list-green: #CBEAD1;
+  --tb-list-blue: #CCE0FF;
+  --tb-list-purple: #E2D4F4;
+  --tb-list-orange: #FADBC1;
+  --tb-list-red: #F7CFD2;
+  --tb-list-teal: #C6ECEB;
+  --tb-list-gray: #DFE1E6;
+
+  --tb-danger: #CA3521;
+  --tb-danger-solid: #C9372C;
+  --tb-danger-bg: #FFEDEB;
+  --tb-danger-border: #F87168;
+  --tb-success: #1F845A;
+  --tb-success-bg: #DCFFF1;
+  --tb-success-border: rgba(31, 132, 90, 0.4);
+  --tb-warning: #946F00;
+  --tb-warning-bg: #FFF7D6;
+}

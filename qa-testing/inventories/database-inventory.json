@@ -1,0 +1,141 @@
+{
+  "discoveredAt": "2026-12-29T12:00:55.919Z",
+  "engine": "MongoDB + Mongoose",
+  "totalModels": 10,
+  "models": [
+    {
+      "model": "Activity",
+      "file": "models/Activity.js",
+      "references": [
+        "Board",
+        "Card",
+        "User"
+      ],
+      "indexes": [
+        "board: 1, createdAt: -1",
+        "card: 1, createdAt: -1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 0
+    },
+    {
+      "model": "AutomationLog",
+      "file": "models/AutomationLog.js",
+      "references": [
+        "Board",
+        "AutomationRule",
+        "Card"
+      ],
+      "indexes": [
+        "board: 1, executedAt: -1",
+        "rule: 1, card: 1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 1
+    },
+    {
+      "model": "AutomationRule",
+      "file": "models/AutomationRule.js",
+      "references": [
+        "Board",
+        "User"
+      ],
+      "indexes": [
+        "board: 1, enabled: 1, 'trigger.event': 1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 3
+    },
+    {
+      "model": "Board",
+      "file": "models/Board.js",
+      "references": [
+        "User",
+        "Workspace"
+      ],
+      "indexes": [
+        "'members.user': 1, isArchived: 1",
+        "isArchived: 1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 3
+    },
+    {
+      "model": "Card",
+      "file": "models/Card.js",
+      "references": [
+        "Board",
+        "List",
+        "User"
+      ],
+      "indexes": [
+        "list: 1, isArchived: 1, position: 1",
+        "board: 1, dueDate: 1",
+        "board: 1, isArchived: 1, position: 1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 2
+    },
+    {
+      "model": "Comment",
+      "file": "models/Comment.js",
+      "references": [
+        "Card",
+        "Board",
+        "User"
+      ],
+      "indexes": [
+        "card: 1, createdAt: -1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 0
+    },
+    {
+      "model": "List",
+      "file": "models/List.js",
+      "references": [
+        "Board"
+      ],
+      "indexes": [
+        "board: 1, isArchived: 1, position: 1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 1
+    },
+    {
+      "model": "Notification",
+      "file": "models/Notification.js",
+      "references": [
+        "User",
+        "Board",
+        "Card"
+      ],
+      "indexes": [
+        "recipient: 1, isRead: 1, createdAt: -1",
+        "board: 1, card: 1, type: 1"
+      ],
+      "hasUniqueConstraints": false,
+      "enumRulesCount": 1
+    },
+    {
+      "model": "User",
+      "file": "models/User.js",
+      "references": [],
+      "indexes": [],
+      "hasUniqueConstraints": true,
+      "enumRulesCount": 2
+    },
+    {
+      "model": "Workspace",
+      "file": "models/Workspace.js",
+      "references": [
+        "User"
+      ],
+      "indexes": [
+        "'members.user': 1"
+      ],
+      "hasUniqueConstraints": true,
+      "enumRulesCount": 6
+    }
+  ]
+}

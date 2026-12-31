@@ -1,0 +1,135 @@
+import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import authApi from '../api/authApi';
+import { registerSessionExpiredHandler } from '../api/axios';
+import { useTheme } from './ThemeContext';
+
+export const AuthContext = createContext(null);
+
+export function AuthProvider({ children }) {
+  const { setTheme } = useTheme();
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [googleAuthEnabled, setGoogleAuthEnabled] = useState(false);
+
+  const syncUserTheme = useCallback(
+    (u) => {
+      const prefTheme = u?.preferences?.theme;
+      if (prefTheme === 'light' || prefTheme === 'dark') {
+        setTheme(prefTheme);
+      }
+    },
+    [setTheme]
+  );
+
+  const refreshUser = useCallback(async () => {
+    try {
+      const currentUser = await authApi.getMe();
+      setUser(currentUser);
+      syncUserTheme(currentUser);
+      return currentUser;
+    } catch {
+      setUser(null);
+      return null;
+    }
+  }, [syncUserTheme]);
+
+  useEffect(() => {
+    registerSessionExpiredHandler(() => {
+      setUser(null);
+    });
+
+    let active = true;
+
+    async function bootstrap() {
+      try {
+        const [providersResult, sessionResult] = await Promise.allSettled([
+          authApi.getProviders(),
+          authApi.getSession(),
+        ]);
+
+        if (!active) return;
+
+        if (providersResult.status === 'fulfilled') {
+          setGoogleAuthEnabled(Boolean(providersResult.value?.google));
+        }
+
+        if (sessionResult.status === 'fulfilled') {
+          const session = sessionResult.value;
+          if (session?.authenticated && session?.user) {
+            setUser(session.user);
+            syncUserTheme(session.user);
+          } else if (session?.hasRefreshCookie) {
+            try {
+              const refreshedUser = await authApi.getMe();
+              if (active) {
+                setUser(refreshedUser);
+                syncUserTheme(refreshedUser);
+              }
+            } catch {
+              if (active) setUser(null);
+            }
+          } else {
+            setUser(null);
+          }
+        } else {
+          setUser(null);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    bootstrap();
+
+    return () => {
+      active = false;
+    };
+  }, [syncUserTheme]);
+
+  const login = useCallback(
+    async (credentials) => {
+      const loggedInUser = await authApi.login(credentials);
+      setUser(loggedInUser);
+      syncUserTheme(loggedInUser);
+      return loggedInUser;
+    },
+    [syncUserTheme]
+  );
+
+  const register = useCallback(
+    async (payload) => {
+      const createdUser = await authApi.register(payload);
+      setUser(createdUser);
+      syncUserTheme(createdUser);
+      return createdUser;
+    },
+    [syncUserTheme]
+  );
+
+  const logout = useCallback(async () => {
+    try {
+      await authApi.logout();
+    } finally {
+      setUser(null);
+    }
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      user,
+      loading,
+      googleAuthEnabled,
+      isAuthenticated: Boolean(user),
+      setUser,
+      login,
+      register,
+      logout,
+      refreshUser,
+    }),
+    [user, loading, googleAuthEnabled, login, register, logout, refreshUser]
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}

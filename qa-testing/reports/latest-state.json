@@ -1,0 +1,2301 @@
+{
+  "currentRunId": "run-1798547658256",
+  "startedAt": "2026-12-29T12:34:18.256Z",
+  "finishedAt": "2026-12-29T12:37:21.605Z",
+  "finalStatus": "PASS",
+  "modules": {
+    "frontend": {
+      "id": "frontend",
+      "label": "Frontend E2E (Visible Chrome)",
+      "type": "playwright",
+      "status": "passed",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 75705,
+      "lastRunAt": "2026-12-29T12:34:18.287Z",
+      "cases": [
+        {
+          "id": "TaskBoard Complete Desktop Visible E2E QA Suite:E2E-01: Auth validation, registration via UI, and MongoDB user verification",
+          "title": "E2E-01: Auth validation, registration via UI, and MongoDB user verification",
+          "suite": "frontend",
+          "status": "passed",
+          "durationMs": 14622,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Desktop Visible E2E QA Suite:E2E-02: All discovered routes & responsive viewports (Desktop, Tablet, Mobile)",
+          "title": "E2E-02: All discovered routes & responsive viewports (Desktop, Tablet, Mobile)",
+          "suite": "frontend",
+          "status": "passed",
+          "durationMs": 20356,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Desktop Visible E2E QA Suite:E2E-03: Create Board validation, Board creation, Profile save & JSON File Export Download",
+          "title": "E2E-03: Create Board validation, Board creation, Profile save & JSON File Export Download",
+          "suite": "frontend",
+          "status": "passed",
+          "durationMs": 6962,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Desktop Visible E2E QA Suite:E2E-04: Lists, Cards, Checklist, Attachment XSS validation, Comments, Views & Automations",
+          "title": "E2E-04: Lists, Cards, Checklist, Attachment XSS validation, Comments, Views & Automations",
+          "suite": "frontend",
+          "status": "passed",
+          "durationMs": 17047,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Desktop Visible E2E QA Suite:E2E-05: Share board with Member role, verify Guest Workspaces & RBAC denial, then cleanup",
+          "title": "E2E-05: Share board with Member role, verify Guest Workspaces & RBAC denial, then cleanup",
+          "suite": "frontend",
+          "status": "passed",
+          "durationMs": 7586,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    },
+    "api": {
+      "id": "api",
+      "label": "Backend API Testing",
+      "type": "jest",
+      "status": "passed",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 12298,
+      "lastRunAt": "2026-12-29T12:35:34.029Z",
+      "cases": [
+        {
+          "id": "TaskBoard Complete Backend API Suite (All Discovered Endpoints) Public endpoints (/health, /auth/providers, /auth/session) and 404 handling",
+          "title": "Public endpoints (/health, /auth/providers, /auth/session) and 404 handling",
+          "suite": "api",
+          "status": "passed",
+          "durationMs": 1105,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Backend API Suite (All Discovered Endpoints) Auth lifecycle (/register, /login, /me, /refresh, /forgot-password, /reset-password, /logout)",
+          "title": "Auth lifecycle (/register, /login, /me, /refresh, /forgot-password, /reset-password, /logout)",
+          "suite": "api",
+          "status": "passed",
+          "durationMs": 1377,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Backend API Suite (All Discovered Endpoints) Workspaces API (/api/workspaces CRUD, members, roles, removal)",
+          "title": "Workspaces API (/api/workspaces CRUD, members, roles, removal)",
+          "suite": "api",
+          "status": "passed",
+          "durationMs": 1247,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Backend API Suite (All Discovered Endpoints) Boards, Lists, Cards, Checklists, Attachments, Comments, Search, Automations & Notifications APIs",
+          "title": "Boards, Lists, Cards, Checklists, Attachments, Comments, Search, Automations & Notifications APIs",
+          "suite": "api",
+          "status": "passed",
+          "durationMs": 1834,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Backend API Suite (All Discovered Endpoints) User Profile, Preferences, Sessions, Export & Applications endpoints (/api/users/me/*)",
+          "title": "User Profile, Preferences, Sessions, Export & Applications endpoints (/api/users/me/*)",
+          "suite": "api",
+          "status": "passed",
+          "durationMs": 783,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Complete Backend API Suite (All Discovered Endpoints) Invalid IDs, malformed JSON, and missing records return consistent structured JSON errors",
+          "title": "Invalid IDs, malformed JSON, and missing records return consistent structured JSON errors",
+          "suite": "api",
+          "status": "passed",
+          "durationMs": 672,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    },
+    "backend": {
+      "id": "backend",
+      "label": "Backend Logic & Services",
+      "type": "jest",
+      "status": "passed",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 5872,
+      "lastRunAt": "2026-12-29T12:35:46.354Z",
+      "cases": [
+        {
+          "id": "TaskBoard Backend Business Logic, Positioning & Performance Suite Card and List midpoint rebalancing maintains strict position ordering after tight insertions",
+          "title": "Card and List midpoint rebalancing maintains strict position ordering after tight insertions",
+          "suite": "backend",
+          "status": "passed",
+          "durationMs": 1463,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Backend Business Logic, Positioning & Performance Suite Automation Engine executes card_button, board_button, and CRM report snapshots without self-loops",
+          "title": "Automation Engine executes card_button, board_button, and CRM report snapshots without self-loops",
+          "suite": "backend",
+          "status": "passed",
+          "durationMs": 1300,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Backend Business Logic, Positioning & Performance Suite Performance & concurrency: 15 parallel GET /api/boards requests resolve cleanly under 2000ms",
+          "title": "Performance & concurrency: 15 parallel GET /api/boards requests resolve cleanly under 2000ms",
+          "suite": "backend",
+          "status": "passed",
+          "durationMs": 1407,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    },
+    "database": {
+      "id": "database",
+      "label": "MongoDB Database Testing",
+      "type": "jest",
+      "status": "passed",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 4383,
+      "lastRunAt": "2026-12-29T12:35:52.255Z",
+      "cases": [
+        {
+          "id": "TaskBoard MongoDB Models, Constraints, Indexes & Cascades Suite Validates schema requirements and unique constraints across all 10 MongoDB models",
+          "title": "Validates schema requirements and unique constraints across all 10 MongoDB models",
+          "suite": "database",
+          "status": "passed",
+          "durationMs": 573,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard MongoDB Models, Constraints, Indexes & Cascades Suite Deleting a board cascades cleanup across Lists, Cards, Comments, Activities, Automations & Notifications",
+          "title": "Deleting a board cascades cleanup across Lists, Cards, Comments, Activities, Automations & Notifications",
+          "suite": "database",
+          "status": "passed",
+          "durationMs": 966,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard MongoDB Models, Constraints, Indexes & Cascades Suite Pagination, sorting, and duplicate index inspection work as expected",
+          "title": "Pagination, sorting, and duplicate index inspection work as expected",
+          "suite": "database",
+          "status": "passed",
+          "durationMs": 984,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    },
+    "user-roles": {
+      "id": "user-roles",
+      "label": "User Role & RBAC Testing",
+      "type": "jest",
+      "status": "passed",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 6105,
+      "lastRunAt": "2026-12-29T12:35:56.655Z",
+      "cases": [
+        {
+          "id": "TaskBoard User Roles & Backend RBAC Matrix Suite Enforces permissions across Board Owner, Board Member, External Guest, and Unauthenticated Visitor",
+          "title": "Enforces permissions across Board Owner, Board Member, External Guest, and Unauthenticated Visitor",
+          "suite": "user-roles",
+          "status": "passed",
+          "durationMs": 2638,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard User Roles & Backend RBAC Matrix Suite Enforces Workspace Admin vs Normal Member restrictions and last-admin protection",
+          "title": "Enforces Workspace Admin vs Normal Member restrictions and last-admin protection",
+          "suite": "user-roles",
+          "status": "passed",
+          "durationMs": 1289,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    },
+    "integration": {
+      "id": "integration",
+      "label": "Integration Testing",
+      "type": "jest",
+      "status": "passed",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 6931,
+      "lastRunAt": "2026-12-29T12:36:02.775Z",
+      "cases": [
+        {
+          "id": "TaskBoard Cross-Layer Integration & Failure Mode Suite Google OAuth links existing user by verified email without creating duplicate user",
+          "title": "Google OAuth links existing user by verified email without creating duplicate user",
+          "suite": "integration",
+          "status": "passed",
+          "durationMs": 1011,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Cross-Layer Integration & Failure Mode Suite Unconfigured Google OAuth returns clean 503 JSON and login redirect for HTML",
+          "title": "Unconfigured Google OAuth returns clean 503 JSON and login redirect for HTML",
+          "suite": "integration",
+          "status": "passed",
+          "durationMs": 526,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Cross-Layer Integration & Failure Mode Suite Password reset mailer falls back cleanly without SMTP and revokes prior sessions upon reset",
+          "title": "Password reset mailer falls back cleanly without SMTP and revokes prior sessions upon reset",
+          "suite": "integration",
+          "status": "passed",
+          "durationMs": 931,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Cross-Layer Integration & Failure Mode Suite Full E2E API Integration: Workspace -> Board -> Automation Rule -> Card -> Notifications -> Export JSON",
+          "title": "Full E2E API Integration: Workspace -> Board -> Automation Rule -> Card -> Notifications -> Export JSON",
+          "suite": "integration",
+          "status": "passed",
+          "durationMs": 2196,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    },
+    "security": {
+      "id": "security",
+      "label": "Security & Audit Testing",
+      "type": "jest",
+      "status": "passed",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 37423,
+      "lastRunAt": "2026-12-29T12:36:09.743Z",
+      "cases": [
+        {
+          "id": "TaskBoard Application Security, Injection, Auth & OWASP Checks Suite Rejects forged, expired, tampered, and wrong-type JWT tokens cleanly (401)",
+          "title": "Rejects forged, expired, tampered, and wrong-type JWT tokens cleanly (401)",
+          "suite": "security",
+          "status": "passed",
+          "durationMs": 2568,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Application Security, Injection, Auth & OWASP Checks Suite Blocks NoSQL operator injection payloads in login, register, search, and profile endpoints",
+          "title": "Blocks NoSQL operator injection payloads in login, register, search, and profile endpoints",
+          "suite": "security",
+          "status": "passed",
+          "durationMs": 3000,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Application Security, Injection, Auth & OWASP Checks Suite Blocks unsafe XSS/JavaScript attachment URLs and invalid CSS gradient injections",
+          "title": "Blocks unsafe XSS/JavaScript attachment URLs and invalid CSS gradient injections",
+          "suite": "security",
+          "status": "passed",
+          "durationMs": 2857,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Application Security, Injection, Auth & OWASP Checks Suite Security headers, credential non-disclosure, CORS origin rejection, and IDOR checks",
+          "title": "Security headers, credential non-disclosure, CORS origin rejection, and IDOR checks",
+          "suite": "security",
+          "status": "passed",
+          "durationMs": 4222,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    },
+    "regression": {
+      "id": "regression",
+      "label": "Regression Suite",
+      "type": "jest",
+      "status": "passed",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "running": 0,
+      "durationMs": 20861,
+      "lastRunAt": "2026-12-29T12:37:00.660Z",
+      "cases": [
+        {
+          "id": "TaskBoard Regression Suite (Previously Resolved Defects) REG-01: GET /api/boards/search is not misrouted to GET /api/boards/:id ObjectId validation",
+          "title": "REG-01: GET /api/boards/search is not misrouted to GET /api/boards/:id ObjectId validation",
+          "suite": "regression",
+          "status": "passed",
+          "durationMs": 2605,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Regression Suite (Previously Resolved Defects) REG-02: /api/users/me/sessions/revoke-others retains current sid session even without /api/auth refresh cookie",
+          "title": "REG-02: /api/users/me/sessions/revoke-others retains current sid session even without /api/auth refresh cookie",
+          "suite": "regression",
+          "status": "passed",
+          "durationMs": 2886,
+          "error": ""
+        },
+        {
+          "id": "TaskBoard Regression Suite (Previously Resolved Defects) REG-03: Shared cross-workspace board returns workspace + owner metadata and sends board_invite notification",
+          "title": "REG-03: Shared cross-workspace board returns workspace + owner metadata and sends board_invite notification",
+          "suite": "regression",
+          "status": "passed",
+          "durationMs": 3763,
+          "error": ""
+        }
+      ],
+      "extra": {}
+    }
+  },
+  "coverage": {
+    "frontendRoutesTested": [
+      "/login",
+      "/reset-password",
+      "/forgot-password",
+      "/register",
+      "/boards",
+      "/",
+      "/templates",
+      "/home",
+      "/workspace",
+      "/workspace/boards",
+      "/workspace/:section",
+      "/u/:username",
+      "/u/:username/profile",
+      "/u/:username/activity",
+      "/u/:username/cards",
+      "/u/:username/account",
+      "/u/:username/account/applications",
+      "/u/:username/labs",
+      "/u/:username/boards",
+      "/settings/profile",
+      "/settings/activity",
+      "/settings/cards",
+      "/settings/preferences",
+      "/boards/:id"
+    ],
+    "backendEndpointsTested": [
+      "GET /api/health",
+      "GET /api/auth/providers",
+      "GET /api/auth/session",
+      "POST /api/auth/register",
+      "POST /api/auth/login",
+      "POST /api/auth/refresh",
+      "POST /api/auth/logout",
+      "GET /api/auth/me",
+      "POST /api/auth/forgot-password",
+      "POST /api/auth/reset-password",
+      "GET /api/auth/google",
+      "GET /api/auth/google/callback",
+      "GET /api/automations/board/:boardId",
+      "POST /api/automations/board/:boardId",
+      "POST /api/automations/:id/run",
+      "PATCH /api/automations/:id",
+      "DELETE /api/automations/:id",
+      "GET /api/boards",
+      "GET /api/boards/search",
+      "POST /api/boards",
+      "GET /api/boards/:id",
+      "PATCH /api/boards/:id",
+      "PATCH /api/boards/:id/labels",
+      "DELETE /api/boards/:id",
+      "POST /api/boards/:id/star",
+      "PATCH /api/boards/:id/star",
+      "POST /api/boards/:id/members",
+      "PATCH /api/boards/:id/members/:userId",
+      "DELETE /api/boards/:id/members/:userId",
+      "GET /api/boards/:id/activities",
+      "GET /api/boards/:boardId/lists",
+      "GET /api/boards/:boardId/cards",
+      "GET /api/boards/:boardId/automations",
+      "POST /api/boards/:boardId/automations",
+      "POST /api/boards/:boardId/automations/report",
+      "POST /api/cards",
+      "GET /api/cards/:id",
+      "PATCH /api/cards/:id",
+      "PATCH /api/cards/:id/move",
+      "DELETE /api/cards/:id",
+      "POST /api/cards/:id/checklist",
+      "DELETE /api/cards/:id/checklist",
+      "POST /api/cards/:id/checklist/items",
+      "PATCH /api/cards/:id/checklist/items/:itemId",
+      "DELETE /api/cards/:id/checklist/items/:itemId",
+      "POST /api/cards/:id/attachments",
+      "DELETE /api/cards/:id/attachments/:attachmentId",
+      "GET /api/cards/:id/comments",
+      "POST /api/cards/:id/comments",
+      "PATCH /api/comments/:id",
+      "DELETE /api/comments/:id",
+      "POST /api/lists",
+      "PATCH /api/lists/:id",
+      "PATCH /api/lists/:id/reorder",
+      "POST /api/lists/:id/sort",
+      "DELETE /api/lists/:id",
+      "GET /api/notifications",
+      "PATCH /api/notifications/:id/read",
+      "POST /api/notifications/mark-all-read",
+      "PATCH /api/users/me/profile",
+      "PATCH /api/users/me/preferences",
+      "GET /api/users/me/activity",
+      "GET /api/users/me/cards",
+      "GET /api/users/me/sessions",
+      "POST /api/users/me/sessions/revoke-others",
+      "GET /api/users/me/export",
+      "GET /api/users/me/applications",
+      "PATCH /api/users/me/applications/:ruleId/revoke",
+      "GET /api/workspaces",
+      "POST /api/workspaces",
+      "GET /api/workspaces/:id",
+      "PATCH /api/workspaces/:id",
+      "POST /api/workspaces/:id/members",
+      "PATCH /api/workspaces/:id/members/:userId",
+      "DELETE /api/workspaces/:id/members/:userId"
+    ],
+    "modelsTested": [
+      "Activity",
+      "AutomationLog",
+      "AutomationRule",
+      "Board",
+      "Card",
+      "Comment",
+      "List",
+      "Notification",
+      "User",
+      "Workspace"
+    ],
+    "rolesTested": [
+      "unauthenticated",
+      "board_owner",
+      "board_member",
+      "workspace_admin",
+      "workspace_normal",
+      "external_guest"
+    ],
+    "workflowsTested": [
+      "WF-01",
+      "WF-02",
+      "WF-03",
+      "WF-04",
+      "WF-05",
+      "WF-06",
+      "WF-07",
+      "WF-08",
+      "WF-09",
+      "WF-10"
+    ],
+    "securityFindings": [
+      {
+        "title": "Rejects forged, expired, tampered, and wrong-type JWT tokens cleanly (401)",
+        "severity": "PASS",
+        "details": "Verified security control"
+      },
+      {
+        "title": "Blocks NoSQL operator injection payloads in login, register, search, and profile endpoints",
+        "severity": "PASS",
+        "details": "Verified security control"
+      },
+      {
+        "title": "Blocks unsafe XSS/JavaScript attachment URLs and invalid CSS gradient injections",
+        "severity": "PASS",
+        "details": "Verified security control"
+      },
+      {
+        "title": "Security headers, credential non-disclosure, CORS origin rejection, and IDOR checks",
+        "severity": "PASS",
+        "details": "Verified security control"
+      },
+      {
+        "title": "npm audit (server)",
+        "severity": "HIGH",
+        "details": "critical=2, high=2, moderate=0, low=0"
+      },
+      {
+        "title": "npm audit (client)",
+        "severity": "HIGH",
+        "details": "critical=0, high=1, moderate=1, low=0"
+      }
+    ],
+    "performanceMetrics": {}
+  },
+  "liveBrowser": {
+    "screenshotUrl": "/qa-media/screenshots/live-latest.png?t=1798547732912"
+  },
+  "logs": [
+    {
+      "id": "1798547530506-1n4eb",
+      "ts": "2026-12-29T12:32:10.506Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547532488-fhov5",
+      "ts": "2026-12-29T12:32:12.488Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "PASS tests/database/database.test.js"
+    },
+    {
+      "id": "1798547532489-pk1rf",
+      "ts": "2026-12-29T12:32:12.489Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "  TaskBoard MongoDB Models, Constraints, Indexes & Cascades Suite"
+    },
+    {
+      "id": "1798547532490-fy9c3",
+      "ts": "2026-12-29T12:32:12.490Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "    √ Validates schema requirements and unique constraints across all 10 MongoDB models (464 ms)"
+    },
+    {
+      "id": "1798547532490-ovpk3",
+      "ts": "2026-12-29T12:32:12.490Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "    √ Deleting a board cascades cleanup across Lists, Cards, Comments, Activities, Automations & Notifications (799 ms)"
+    },
+    {
+      "id": "1798547532491-j1863",
+      "ts": "2026-12-29T12:32:12.491Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "    √ Pagination, sorting, and duplicate index inspection work as expected (688 ms)"
+    },
+    {
+      "id": "1798547532491-6hwxv",
+      "ts": "2026-12-29T12:32:12.491Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547532492-dqu86",
+      "ts": "2026-12-29T12:32:12.492Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Tests:       3 passed, 3 total"
+    },
+    {
+      "id": "1798547532492-j0zrc",
+      "ts": "2026-12-29T12:32:12.492Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547532493-8ppgr",
+      "ts": "2026-12-29T12:32:12.493Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Time:        3.055 s, estimated 4 s"
+    },
+    {
+      "id": "1798547532493-mlybl",
+      "ts": "2026-12-29T12:32:12.493Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Ran all test suites matching /tests\\\\database\\\\database.test.js/i."
+    },
+    {
+      "id": "1798547532494-0zd62",
+      "ts": "2026-12-29T12:32:12.494Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Test results written to: reports\\jest-database.json"
+    },
+    {
+      "id": "1798547532494-gkxv6",
+      "ts": "2026-12-29T12:32:12.495Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547532522-z4nt9",
+      "ts": "2026-12-29T12:32:12.522Z",
+      "level": "info",
+      "suite": "database",
+      "message": "Completed MongoDB Database Testing: 3 passed, 0 failed, 0 skipped (3.47s)"
+    },
+    {
+      "id": "1798547532527-d6u93",
+      "ts": "2026-12-29T12:32:12.527Z",
+      "level": "info",
+      "suite": "user-roles",
+      "message": "Starting suite: User Role & RBAC Testing"
+    },
+    {
+      "id": "1798547533877-e1cih",
+      "ts": "2026-12-29T12:32:13.877Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "(node:32496) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547533878-v81d7",
+      "ts": "2026-12-29T12:32:13.878Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547536761-gkwkw",
+      "ts": "2026-12-29T12:32:16.761Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "PASS tests/user-roles/roles.test.js"
+    },
+    {
+      "id": "1798547536763-negg8",
+      "ts": "2026-12-29T12:32:16.763Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "  TaskBoard User Roles & Backend RBAC Matrix Suite"
+    },
+    {
+      "id": "1798547536764-r5418",
+      "ts": "2026-12-29T12:32:16.764Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "    √ Enforces permissions across Board Owner, Board Member, External Guest, and Unauthenticated Visitor (1939 ms)"
+    },
+    {
+      "id": "1798547536765-t66gi",
+      "ts": "2026-12-29T12:32:16.765Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "    √ Enforces Workspace Admin vs Normal Member restrictions and last-admin protection (900 ms)"
+    },
+    {
+      "id": "1798547536766-n2nab",
+      "ts": "2026-12-29T12:32:16.766Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547536771-2lc4z",
+      "ts": "2026-12-29T12:32:16.771Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Tests:       2 passed, 2 total"
+    },
+    {
+      "id": "1798547536772-3jyw0",
+      "ts": "2026-12-29T12:32:16.772Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547536773-sk3uv",
+      "ts": "2026-12-29T12:32:16.773Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Time:        3.903 s, estimated 6 s"
+    },
+    {
+      "id": "1798547536774-c4sxy",
+      "ts": "2026-12-29T12:32:16.775Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Ran all test suites matching /tests\\\\user-roles\\\\roles.test.js/i."
+    },
+    {
+      "id": "1798547536775-x57b5",
+      "ts": "2026-12-29T12:32:16.775Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Test results written to: reports\\jest-user-roles.json"
+    },
+    {
+      "id": "1798547536776-7es3v",
+      "ts": "2026-12-29T12:32:16.776Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547536803-mbmd4",
+      "ts": "2026-12-29T12:32:16.803Z",
+      "level": "info",
+      "suite": "user-roles",
+      "message": "Completed User Role & RBAC Testing: 2 passed, 0 failed, 0 skipped (4.27s)"
+    },
+    {
+      "id": "1798547536807-v9unl",
+      "ts": "2026-12-29T12:32:16.807Z",
+      "level": "info",
+      "suite": "integration",
+      "message": "Starting suite: Integration Testing"
+    },
+    {
+      "id": "1798547538178-ybh1e",
+      "ts": "2026-12-29T12:32:18.178Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "(node:3048) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547538179-bsk1y",
+      "ts": "2026-12-29T12:32:18.179Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547540855-m9iqn",
+      "ts": "2026-12-29T12:32:20.855Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "PASS tests/integration/integration.test.js"
+    },
+    {
+      "id": "1798547540856-h37k8",
+      "ts": "2026-12-29T12:32:20.856Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "  TaskBoard Cross-Layer Integration & Failure Mode Suite"
+    },
+    {
+      "id": "1798547540857-4tits",
+      "ts": "2026-12-29T12:32:20.857Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Google OAuth links existing user by verified email without creating duplicate user (742 ms)"
+    },
+    {
+      "id": "1798547540858-k176r",
+      "ts": "2026-12-29T12:32:20.858Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Unconfigured Google OAuth returns clean 503 JSON and login redirect for HTML (332 ms)"
+    },
+    {
+      "id": "1798547540858-rh57d",
+      "ts": "2026-12-29T12:32:20.858Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Password reset mailer falls back cleanly without SMTP and revokes prior sessions upon reset (597 ms)"
+    },
+    {
+      "id": "1798547540858-x0u0b",
+      "ts": "2026-12-29T12:32:20.858Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Full E2E API Integration: Workspace -> Board -> Automation Rule -> Card -> Notifications -> Export JSON (967 ms)"
+    },
+    {
+      "id": "1798547540859-aldfa",
+      "ts": "2026-12-29T12:32:20.859Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547540859-b00l3",
+      "ts": "2026-12-29T12:32:20.859Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Tests:       4 passed, 4 total"
+    },
+    {
+      "id": "1798547540860-nqwbs",
+      "ts": "2026-12-29T12:32:20.860Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547540861-jnf9o",
+      "ts": "2026-12-29T12:32:20.861Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Time:        3.67 s, estimated 6 s"
+    },
+    {
+      "id": "1798547540861-9ryye",
+      "ts": "2026-12-29T12:32:20.861Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Ran all test suites matching /tests\\\\integration\\\\integration.test.js/i."
+    },
+    {
+      "id": "1798547540862-nkapl",
+      "ts": "2026-12-29T12:32:20.862Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Test results written to: reports\\jest-integration.json"
+    },
+    {
+      "id": "1798547540863-6g0v3",
+      "ts": "2026-12-29T12:32:20.863Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547540891-7mqvr",
+      "ts": "2026-12-29T12:32:20.891Z",
+      "level": "info",
+      "suite": "integration",
+      "message": "Completed Integration Testing: 4 passed, 0 failed, 0 skipped (4.08s)"
+    },
+    {
+      "id": "1798547540894-700pg",
+      "ts": "2026-12-29T12:32:20.894Z",
+      "level": "info",
+      "suite": "security",
+      "message": "Starting suite: Security & Audit Testing"
+    },
+    {
+      "id": "1798547542259-8jfe8",
+      "ts": "2026-12-29T12:32:22.259Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "(node:31040) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547542260-j9x7u",
+      "ts": "2026-12-29T12:32:22.260Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547545509-s4c3g",
+      "ts": "2026-12-29T12:32:25.509Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "PASS tests/security/security.test.js"
+    },
+    {
+      "id": "1798547545512-n8v9i",
+      "ts": "2026-12-29T12:32:25.512Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "  TaskBoard Application Security, Injection, Auth & OWASP Checks Suite"
+    },
+    {
+      "id": "1798547545514-bykno",
+      "ts": "2026-12-29T12:32:25.514Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Rejects forged, expired, tampered, and wrong-type JWT tokens cleanly (401) (466 ms)"
+    },
+    {
+      "id": "1798547545515-427d6",
+      "ts": "2026-12-29T12:32:25.515Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Blocks NoSQL operator injection payloads in login, register, search, and profile endpoints (981 ms)"
+    },
+    {
+      "id": "1798547545516-qfasl",
+      "ts": "2026-12-29T12:32:25.517Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Blocks unsafe XSS/JavaScript attachment URLs and invalid CSS gradient injections (785 ms)"
+    },
+    {
+      "id": "1798547545517-xq96o",
+      "ts": "2026-12-29T12:32:25.517Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Security headers, credential non-disclosure, CORS origin rejection, and IDOR checks (957 ms)"
+    },
+    {
+      "id": "1798547545519-lq1lt",
+      "ts": "2026-12-29T12:32:25.519Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547545520-ktv3r",
+      "ts": "2026-12-29T12:32:25.520Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Tests:       4 passed, 4 total"
+    },
+    {
+      "id": "1798547545522-ij3d7",
+      "ts": "2026-12-29T12:32:25.522Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547545523-35hmo",
+      "ts": "2026-12-29T12:32:25.523Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Time:        4.273 s, estimated 6 s"
+    },
+    {
+      "id": "1798547545524-7e4x3",
+      "ts": "2026-12-29T12:32:25.524Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Ran all test suites matching /tests\\\\security\\\\security.test.js/i."
+    },
+    {
+      "id": "1798547545525-sjtcm",
+      "ts": "2026-12-29T12:32:25.525Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Test results written to: reports\\jest-security.json"
+    },
+    {
+      "id": "1798547545525-gvx0x",
+      "ts": "2026-12-29T12:32:25.525Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547548592-t8j3v",
+      "ts": "2026-12-29T12:32:28.592Z",
+      "level": "info",
+      "suite": "security",
+      "message": "Completed Security & Audit Testing: 4 passed, 0 failed, 0 skipped (4.65s)"
+    },
+    {
+      "id": "1798547548598-2ghgp",
+      "ts": "2026-12-29T12:32:28.598Z",
+      "level": "info",
+      "suite": "regression",
+      "message": "Starting suite: Regression Suite"
+    },
+    {
+      "id": "1798547550316-4sy6h",
+      "ts": "2026-12-29T12:32:30.316Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "(node:20112) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547550317-bym8l",
+      "ts": "2026-12-29T12:32:30.317Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547553815-1vauw",
+      "ts": "2026-12-29T12:32:33.815Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "PASS tests/regression/regression.test.js"
+    },
+    {
+      "id": "1798547553816-ab1av",
+      "ts": "2026-12-29T12:32:33.816Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "  TaskBoard Regression Suite (Previously Resolved Defects)"
+    },
+    {
+      "id": "1798547553817-0jnyi",
+      "ts": "2026-12-29T12:32:33.817Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "    √ REG-01: GET /api/boards/search is not misrouted to GET /api/boards/:id ObjectId validation (1670 ms)"
+    },
+    {
+      "id": "1798547553817-9bqo1",
+      "ts": "2026-12-29T12:32:33.817Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "    √ REG-02: /api/users/me/sessions/revoke-others retains current sid session even without /api/auth refresh cookie (852 ms)"
+    },
+    {
+      "id": "1798547553818-ct1v7",
+      "ts": "2026-12-29T12:32:33.818Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "    √ REG-03: Shared cross-workspace board returns workspace + owner metadata and sends board_invite notification (932 ms)"
+    },
+    {
+      "id": "1798547553818-y4xxh",
+      "ts": "2026-12-29T12:32:33.818Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547553819-gtgjn",
+      "ts": "2026-12-29T12:32:33.819Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Tests:       3 passed, 3 total"
+    },
+    {
+      "id": "1798547553819-ey2xc",
+      "ts": "2026-12-29T12:32:33.819Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547553820-hpov1",
+      "ts": "2026-12-29T12:32:33.820Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Time:        4.81 s"
+    },
+    {
+      "id": "1798547553820-bjzt7",
+      "ts": "2026-12-29T12:32:33.820Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Ran all test suites matching /tests\\\\regression\\\\regression.test.js/i."
+    },
+    {
+      "id": "1798547553821-vbvpf",
+      "ts": "2026-12-29T12:32:33.821Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Test results written to: reports\\jest-regression.json"
+    },
+    {
+      "id": "1798547553827-m47a7",
+      "ts": "2026-12-29T12:32:33.827Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547553847-wa29f",
+      "ts": "2026-12-29T12:32:33.847Z",
+      "level": "info",
+      "suite": "regression",
+      "message": "Completed Regression Suite: 3 passed, 0 failed, 0 skipped (5.24s)"
+    },
+    {
+      "id": "1798547556983-5f2q4",
+      "ts": "2026-12-29T12:32:36.983Z",
+      "level": "info",
+      "suite": "runner",
+      "message": "Full run completed with final status: FAIL"
+    },
+    {
+      "id": "1798547658256-mxdyo",
+      "ts": "2026-12-29T12:34:18.257Z",
+      "level": "info",
+      "suite": "runner",
+      "message": "Initiated QA run (full)"
+    },
+    {
+      "id": "1798547658287-2z8c9",
+      "ts": "2026-12-29T12:34:18.287Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Starting suite: Frontend E2E (Visible Chrome)"
+    },
+    {
+      "id": "1798547660344-n6tbm",
+      "ts": "2026-12-29T12:34:20.344Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Running 5 tests using 1 worker"
+    },
+    {
+      "id": "1798547672951-hkc6i",
+      "ts": "2026-12-29T12:34:32.951Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Browser launched — opened Login page (http://localhost:5173/login)"
+    },
+    {
+      "id": "1798547673074-j3jwo",
+      "ts": "2026-12-29T12:34:33.074Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified /login route (http://localhost:5173/login)"
+    },
+    {
+      "id": "1798547674390-r0bie",
+      "ts": "2026-12-29T12:34:34.390Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified /reset-password route (http://localhost:5173/reset-password)"
+    },
+    {
+      "id": "1798547675528-d0mns",
+      "ts": "2026-12-29T12:34:35.528Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Navigated to Forgot Password route (http://localhost:5173/forgot-password)"
+    },
+    {
+      "id": "1798547675658-d9l3l",
+      "ts": "2026-12-29T12:34:35.658Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified /forgot-password route (http://localhost:5173/forgot-password)"
+    },
+    {
+      "id": "1798547676568-lwbhp",
+      "ts": "2026-12-29T12:34:36.568Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified /register route (http://localhost:5173/register)"
+    },
+    {
+      "id": "1798547680746-0u69h",
+      "ts": "2026-12-29T12:34:40.746Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Registered QA Owner, verified MongoDB user record & landed on Boards Hub (http://localhost:5173/boards)"
+    },
+    {
+      "id": "1798547681273-l39zc",
+      "ts": "2026-12-29T12:34:41.273Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "  ok 1 tests\\frontend\\full-e2e.spec.js:119:3 › TaskBoard Complete Desktop Visible E2E QA Suite › E2E-01: Auth validation, registration via UI, and MongoDB user verification (14.6s)"
+    },
+    {
+      "id": "1798547685626-r5xgt",
+      "ts": "2026-12-29T12:34:45.626Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route / rendered (http://localhost:5173/boards)"
+    },
+    {
+      "id": "1798547686355-ej5wg",
+      "ts": "2026-12-29T12:34:46.355Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /boards rendered (http://localhost:5173/boards)"
+    },
+    {
+      "id": "1798547687033-toski",
+      "ts": "2026-12-29T12:34:47.033Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /templates rendered (http://localhost:5173/templates)"
+    },
+    {
+      "id": "1798547687759-vyrch",
+      "ts": "2026-12-29T12:34:47.759Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /home rendered (http://localhost:5173/home)"
+    },
+    {
+      "id": "1798547688447-bxda3",
+      "ts": "2026-12-29T12:34:48.447Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /workspace rendered (http://localhost:5173/workspace/members)"
+    },
+    {
+      "id": "1798547689227-isipy",
+      "ts": "2026-12-29T12:34:49.227Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /workspace/boards rendered (http://localhost:5173/workspace/boards)"
+    },
+    {
+      "id": "1798547690016-flmq7",
+      "ts": "2026-12-29T12:34:50.016Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /workspace/members rendered (http://localhost:5173/workspace/members)"
+    },
+    {
+      "id": "1798547690872-6llzy",
+      "ts": "2026-12-29T12:34:50.872Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /workspace/settings rendered (http://localhost:5173/workspace/settings)"
+    },
+    {
+      "id": "1798547691571-2mspt",
+      "ts": "2026-12-29T12:34:51.571Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /workspace/export rendered (http://localhost:5173/workspace/export)"
+    },
+    {
+      "id": "1798547692285-u1ezj",
+      "ts": "2026-12-29T12:34:52.285Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1 rendered (http://localhost:5173/u/qa_owner_my8ou8t1)"
+    },
+    {
+      "id": "1798547692935-pcsm6",
+      "ts": "2026-12-29T12:34:52.935Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1/profile rendered (http://localhost:5173/u/qa_owner_my8ou8t1/profile)"
+    },
+    {
+      "id": "1798547693566-vkp96",
+      "ts": "2026-12-29T12:34:53.566Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1/activity rendered (http://localhost:5173/u/qa_owner_my8ou8t1/activity)"
+    },
+    {
+      "id": "1798547694176-1r177",
+      "ts": "2026-12-29T12:34:54.176Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1/cards rendered (http://localhost:5173/u/qa_owner_my8ou8t1/cards)"
+    },
+    {
+      "id": "1798547694775-iokw4",
+      "ts": "2026-12-29T12:34:54.775Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1/account rendered (http://localhost:5173/u/qa_owner_my8ou8t1/account)"
+    },
+    {
+      "id": "1798547695404-1709w",
+      "ts": "2026-12-29T12:34:55.404Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1/account/applications rendered (http://localhost:5173/u/qa_owner_my8ou8t1/account/applications)"
+    },
+    {
+      "id": "1798547696147-gia30",
+      "ts": "2026-12-29T12:34:56.147Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1/labs rendered (http://localhost:5173/u/qa_owner_my8ou8t1/labs)"
+    },
+    {
+      "id": "1798547696813-wddio",
+      "ts": "2026-12-29T12:34:56.813Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /u/qa_owner_my8ou8t1/boards rendered (http://localhost:5173/u/qa_owner_my8ou8t1/boards)"
+    },
+    {
+      "id": "1798547697489-myaa7",
+      "ts": "2026-12-29T12:34:57.489Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /settings/profile rendered (http://localhost:5173/settings/profile)"
+    },
+    {
+      "id": "1798547698089-dt925",
+      "ts": "2026-12-29T12:34:58.089Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /settings/activity rendered (http://localhost:5173/settings/activity)"
+    },
+    {
+      "id": "1798547698663-c28t3",
+      "ts": "2026-12-29T12:34:58.663Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /settings/cards rendered (http://localhost:5173/settings/cards)"
+    },
+    {
+      "id": "1798547699243-1nx4y",
+      "ts": "2026-12-29T12:34:59.243Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified route /settings/preferences rendered (http://localhost:5173/settings/preferences)"
+    },
+    {
+      "id": "1798547699321-2rnfm",
+      "ts": "2026-12-29T12:34:59.321Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified 21 protected routes load without blank screens (http://localhost:5173/settings/preferences)"
+    },
+    {
+      "id": "1798547699966-y6l7p",
+      "ts": "2026-12-29T12:34:59.966Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified Desktop (1366x820) layout with zero horizontal overflow (http://localhost:5173/boards)"
+    },
+    {
+      "id": "1798547700671-6jbpa",
+      "ts": "2026-12-29T12:35:00.671Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified Tablet (768x1024) layout with zero horizontal overflow (http://localhost:5173/boards)"
+    },
+    {
+      "id": "1798547701226-snoxo",
+      "ts": "2026-12-29T12:35:01.226Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified Mobile (390x844) layout with zero horizontal overflow (http://localhost:5173/boards)"
+    },
+    {
+      "id": "1798547701614-wltgy",
+      "ts": "2026-12-29T12:35:01.614Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "  ok 2 tests\\frontend\\full-e2e.spec.js:209:3 › TaskBoard Complete Desktop Visible E2E QA Suite › E2E-02: All discovered routes & responsive viewports (Desktop, Tablet, Mobile) (20.4s)"
+    },
+    {
+      "id": "1798547706204-blbwy",
+      "ts": "2026-12-29T12:35:06.204Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Created board in UI and verified Board record in MongoDB (http://localhost:5173/boards/6b33a8f9189e23700e339f95)"
+    },
+    {
+      "id": "1798547708325-24t6x",
+      "ts": "2026-12-29T12:35:08.325Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified JSON file download (taskboard-personal-data.json) & profile save (http://localhost:5173/u/qa_owner_my8ou8t1/account)"
+    },
+    {
+      "id": "1798547708586-p6jlh",
+      "ts": "2026-12-29T12:35:08.586Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "  ok 3 tests\\frontend\\full-e2e.spec.js:290:3 › TaskBoard Complete Desktop Visible E2E QA Suite › E2E-03: Create Board validation, Board creation, Profile save & JSON File Export Download (7.0s)"
+    },
+    {
+      "id": "1798547712964-5i4r6",
+      "ts": "2026-12-29T12:35:12.964Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Created To Do & Doing lists (http://localhost:5173/boards/6b33a8f9189e23700e339f95)"
+    },
+    {
+      "id": "1798547719747-tpge8",
+      "ts": "2026-12-29T12:35:19.747Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified Card attachment validation, comment posting & MongoDB state (http://localhost:5173/boards/6b33a8f9189e23700e339f95)"
+    },
+    {
+      "id": "1798547720808-ys76n",
+      "ts": "2026-12-29T12:35:20.808Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Switched board view to Table (http://localhost:5173/boards/6b33a8f9189e23700e339f95?view=table)"
+    },
+    {
+      "id": "1798547721622-6kkik",
+      "ts": "2026-12-29T12:35:21.622Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Switched board view to Calendar (http://localhost:5173/boards/6b33a8f9189e23700e339f95?view=calendar)"
+    },
+    {
+      "id": "1798547722435-ez0rn",
+      "ts": "2026-12-29T12:35:22.435Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Switched board view to Dashboard (http://localhost:5173/boards/6b33a8f9189e23700e339f95?view=dashboard)"
+    },
+    {
+      "id": "1798547723255-u6hoq",
+      "ts": "2026-12-29T12:35:23.255Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Switched board view to Timeline (http://localhost:5173/boards/6b33a8f9189e23700e339f95?view=timeline)"
+    },
+    {
+      "id": "1798547724047-m08u5",
+      "ts": "2026-12-29T12:35:24.047Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Switched board view to Board (http://localhost:5173/boards/6b33a8f9189e23700e339f95)"
+    },
+    {
+      "id": "1798547725660-5vcf2",
+      "ts": "2026-12-29T12:35:25.660Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "  ok 4 tests\\frontend\\full-e2e.spec.js:345:3 › TaskBoard Complete Desktop Visible E2E QA Suite › E2E-04: Lists, Cards, Checklist, Attachment XSS validation, Comments, Views & Automations (17.0s)"
+    },
+    {
+      "id": "1798547732399-qb2qj",
+      "ts": "2026-12-29T12:35:32.399Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Verified shared board visible under GUEST WORKSPACES for invited member (http://localhost:5173/boards)"
+    },
+    {
+      "id": "1798547732912-j98gm",
+      "ts": "2026-12-29T12:35:32.912Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "All desktop visible browser E2E checks passed with zero console or 500 errors (http://localhost:5173/boards/6b33a8f9189e23700e339f95)"
+    },
+    {
+      "id": "1798547733399-u22fu",
+      "ts": "2026-12-29T12:35:33.399Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "  ok 5 tests\\frontend\\full-e2e.spec.js:448:3 › TaskBoard Complete Desktop Visible E2E QA Suite › E2E-05: Share board with Member role, verify Guest Workspaces & RBAC denial, then cleanup (7.6s)"
+    },
+    {
+      "id": "1798547733943-i3lsh",
+      "ts": "2026-12-29T12:35:33.943Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "  5 passed (1.2m)"
+    },
+    {
+      "id": "1798547734018-l1j6x",
+      "ts": "2026-12-29T12:35:34.018Z",
+      "level": "info",
+      "suite": "frontend",
+      "message": "Completed Frontend E2E (Visible Chrome): 5 passed, 0 failed, 0 skipped (75.70s)"
+    },
+    {
+      "id": "1798547734029-lk88i",
+      "ts": "2026-12-29T12:35:34.029Z",
+      "level": "info",
+      "suite": "api",
+      "message": "Starting suite: Backend API Testing"
+    },
+    {
+      "id": "1798547739192-h293x",
+      "ts": "2026-12-29T12:35:39.192Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "(node:15344) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547739194-pji1a",
+      "ts": "2026-12-29T12:35:39.194Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547746286-pvvou",
+      "ts": "2026-12-29T12:35:46.286Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "PASS tests/api/api.test.js (10.827 s)"
+    },
+    {
+      "id": "1798547746289-qwf4b",
+      "ts": "2026-12-29T12:35:46.289Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "  TaskBoard Complete Backend API Suite (All Discovered Endpoints)"
+    },
+    {
+      "id": "1798547746290-yhob0",
+      "ts": "2026-12-29T12:35:46.290Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "    √ Public endpoints (/health, /auth/providers, /auth/session) and 404 handling (1105 ms)"
+    },
+    {
+      "id": "1798547746292-mohwf",
+      "ts": "2026-12-29T12:35:46.292Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "    √ Auth lifecycle (/register, /login, /me, /refresh, /forgot-password, /reset-password, /logout) (1377 ms)"
+    },
+    {
+      "id": "1798547746293-9w6lz",
+      "ts": "2026-12-29T12:35:46.293Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "    √ Workspaces API (/api/workspaces CRUD, members, roles, removal) (1247 ms)"
+    },
+    {
+      "id": "1798547746294-w18pr",
+      "ts": "2026-12-29T12:35:46.294Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "    √ Boards, Lists, Cards, Checklists, Attachments, Comments, Search, Automations & Notifications APIs (1834 ms)"
+    },
+    {
+      "id": "1798547746295-jvc2z",
+      "ts": "2026-12-29T12:35:46.295Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "    √ User Profile, Preferences, Sessions, Export & Applications endpoints (/api/users/me/*) (783 ms)"
+    },
+    {
+      "id": "1798547746296-hlmxg",
+      "ts": "2026-12-29T12:35:46.296Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "    √ Invalid IDs, malformed JSON, and missing records return consistent structured JSON errors (672 ms)"
+    },
+    {
+      "id": "1798547746302-r3m6y",
+      "ts": "2026-12-29T12:35:46.302Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547746304-mgzpj",
+      "ts": "2026-12-29T12:35:46.304Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "Tests:       6 passed, 6 total"
+    },
+    {
+      "id": "1798547746305-cu9vz",
+      "ts": "2026-12-29T12:35:46.305Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547746306-2vbqn",
+      "ts": "2026-12-29T12:35:46.306Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "Time:        10.955 s"
+    },
+    {
+      "id": "1798547746307-62pmf",
+      "ts": "2026-12-29T12:35:46.307Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "Ran all test suites matching /tests\\\\api\\\\api.test.js/i."
+    },
+    {
+      "id": "1798547746308-yhgv2",
+      "ts": "2026-12-29T12:35:46.308Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "Test results written to: reports\\jest-api.json"
+    },
+    {
+      "id": "1798547746309-xh2x2",
+      "ts": "2026-12-29T12:35:46.309Z",
+      "level": "warn",
+      "suite": "api",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547746346-v5vx4",
+      "ts": "2026-12-29T12:35:46.346Z",
+      "level": "info",
+      "suite": "api",
+      "message": "Completed Backend API Testing: 6 passed, 0 failed, 0 skipped (12.30s)"
+    },
+    {
+      "id": "1798547746354-h37m0",
+      "ts": "2026-12-29T12:35:46.354Z",
+      "level": "info",
+      "suite": "backend",
+      "message": "Starting suite: Backend Logic & Services"
+    },
+    {
+      "id": "1798547747976-8h85f",
+      "ts": "2026-12-29T12:35:47.976Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "(node:35184) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547747977-xzqjx",
+      "ts": "2026-12-29T12:35:47.977Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547752191-f3m15",
+      "ts": "2026-12-29T12:35:52.191Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "PASS tests/backend/backend.test.js (5.35 s)"
+    },
+    {
+      "id": "1798547752199-d1x59",
+      "ts": "2026-12-29T12:35:52.199Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "  TaskBoard Backend Business Logic, Positioning & Performance Suite"
+    },
+    {
+      "id": "1798547752200-jg7et",
+      "ts": "2026-12-29T12:35:52.200Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "    √ Card and List midpoint rebalancing maintains strict position ordering after tight insertions (1463 ms)"
+    },
+    {
+      "id": "1798547752201-44is4",
+      "ts": "2026-12-29T12:35:52.201Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "    √ Automation Engine executes card_button, board_button, and CRM report snapshots without self-loops (1300 ms)"
+    },
+    {
+      "id": "1798547752204-yvqp1",
+      "ts": "2026-12-29T12:35:52.204Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "    √ Performance & concurrency: 15 parallel GET /api/boards requests resolve cleanly under 2000ms (1407 ms)"
+    },
+    {
+      "id": "1798547752227-iw4xu",
+      "ts": "2026-12-29T12:35:52.227Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547752228-wq6zp",
+      "ts": "2026-12-29T12:35:52.228Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "Tests:       3 passed, 3 total"
+    },
+    {
+      "id": "1798547752229-pryps",
+      "ts": "2026-12-29T12:35:52.229Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547752229-0m79b",
+      "ts": "2026-12-29T12:35:52.229Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "Time:        5.397 s"
+    },
+    {
+      "id": "1798547752230-anx2z",
+      "ts": "2026-12-29T12:35:52.230Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "Ran all test suites matching /tests\\\\backend\\\\backend.test.js/i."
+    },
+    {
+      "id": "1798547752230-5bt8j",
+      "ts": "2026-12-29T12:35:52.230Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "Test results written to: reports\\jest-backend.json"
+    },
+    {
+      "id": "1798547752232-tltg9",
+      "ts": "2026-12-29T12:35:52.232Z",
+      "level": "warn",
+      "suite": "backend",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547752240-8q13c",
+      "ts": "2026-12-29T12:35:52.240Z",
+      "level": "info",
+      "suite": "backend",
+      "message": "Completed Backend Logic & Services: 3 passed, 0 failed, 0 skipped (5.87s)"
+    },
+    {
+      "id": "1798547752255-ub3f7",
+      "ts": "2026-12-29T12:35:52.255Z",
+      "level": "info",
+      "suite": "database",
+      "message": "Starting suite: MongoDB Database Testing"
+    },
+    {
+      "id": "1798547754017-bkmkj",
+      "ts": "2026-12-29T12:35:54.017Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "(node:30820) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547754019-bavxi",
+      "ts": "2026-12-29T12:35:54.019Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547756595-6z6x9",
+      "ts": "2026-12-29T12:35:56.595Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "PASS tests/database/database.test.js"
+    },
+    {
+      "id": "1798547756598-2228a",
+      "ts": "2026-12-29T12:35:56.598Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "  TaskBoard MongoDB Models, Constraints, Indexes & Cascades Suite"
+    },
+    {
+      "id": "1798547756600-vb3xi",
+      "ts": "2026-12-29T12:35:56.600Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "    √ Validates schema requirements and unique constraints across all 10 MongoDB models (573 ms)"
+    },
+    {
+      "id": "1798547756601-7i0ir",
+      "ts": "2026-12-29T12:35:56.601Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "    √ Deleting a board cascades cleanup across Lists, Cards, Comments, Activities, Automations & Notifications (966 ms)"
+    },
+    {
+      "id": "1798547756602-1eva8",
+      "ts": "2026-12-29T12:35:56.602Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "    √ Pagination, sorting, and duplicate index inspection work as expected (984 ms)"
+    },
+    {
+      "id": "1798547756603-zindl",
+      "ts": "2026-12-29T12:35:56.603Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547756604-k2ks3",
+      "ts": "2026-12-29T12:35:56.604Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Tests:       3 passed, 3 total"
+    },
+    {
+      "id": "1798547756605-g542l",
+      "ts": "2026-12-29T12:35:56.605Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547756605-ejqv8",
+      "ts": "2026-12-29T12:35:56.605Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Time:        3.893 s, estimated 4 s"
+    },
+    {
+      "id": "1798547756606-9w8tf",
+      "ts": "2026-12-29T12:35:56.606Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Ran all test suites matching /tests\\\\database\\\\database.test.js/i."
+    },
+    {
+      "id": "1798547756607-az9b1",
+      "ts": "2026-12-29T12:35:56.607Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Test results written to: reports\\jest-database.json"
+    },
+    {
+      "id": "1798547756608-gi95q",
+      "ts": "2026-12-29T12:35:56.608Z",
+      "level": "warn",
+      "suite": "database",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547756645-o1na8",
+      "ts": "2026-12-29T12:35:56.645Z",
+      "level": "info",
+      "suite": "database",
+      "message": "Completed MongoDB Database Testing: 3 passed, 0 failed, 0 skipped (4.38s)"
+    },
+    {
+      "id": "1798547756655-pgm6y",
+      "ts": "2026-12-29T12:35:56.655Z",
+      "level": "info",
+      "suite": "user-roles",
+      "message": "Starting suite: User Role & RBAC Testing"
+    },
+    {
+      "id": "1798547758731-q8fsr",
+      "ts": "2026-12-29T12:35:58.731Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "(node:34832) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547758732-6i1ha",
+      "ts": "2026-12-29T12:35:58.732Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547762728-io726",
+      "ts": "2026-12-29T12:36:02.728Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "PASS tests/user-roles/roles.test.js (5.482 s)"
+    },
+    {
+      "id": "1798547762729-q0op3",
+      "ts": "2026-12-29T12:36:02.729Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "  TaskBoard User Roles & Backend RBAC Matrix Suite"
+    },
+    {
+      "id": "1798547762731-kkntp",
+      "ts": "2026-12-29T12:36:02.731Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "    √ Enforces permissions across Board Owner, Board Member, External Guest, and Unauthenticated Visitor (2638 ms)"
+    },
+    {
+      "id": "1798547762732-rgl5g",
+      "ts": "2026-12-29T12:36:02.732Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "    √ Enforces Workspace Admin vs Normal Member restrictions and last-admin protection (1289 ms)"
+    },
+    {
+      "id": "1798547762733-6yjb0",
+      "ts": "2026-12-29T12:36:02.733Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547762734-qhcke",
+      "ts": "2026-12-29T12:36:02.734Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Tests:       2 passed, 2 total"
+    },
+    {
+      "id": "1798547762735-wye9b",
+      "ts": "2026-12-29T12:36:02.735Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547762735-4b4dj",
+      "ts": "2026-12-29T12:36:02.735Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Time:        5.551 s"
+    },
+    {
+      "id": "1798547762736-2m1xg",
+      "ts": "2026-12-29T12:36:02.736Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Ran all test suites matching /tests\\\\user-roles\\\\roles.test.js/i."
+    },
+    {
+      "id": "1798547762737-w5qvw",
+      "ts": "2026-12-29T12:36:02.737Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Test results written to: reports\\jest-user-roles.json"
+    },
+    {
+      "id": "1798547762738-6yo9x",
+      "ts": "2026-12-29T12:36:02.738Z",
+      "level": "warn",
+      "suite": "user-roles",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547762768-8bnhf",
+      "ts": "2026-12-29T12:36:02.768Z",
+      "level": "info",
+      "suite": "user-roles",
+      "message": "Completed User Role & RBAC Testing: 2 passed, 0 failed, 0 skipped (6.11s)"
+    },
+    {
+      "id": "1798547762775-zlxi1",
+      "ts": "2026-12-29T12:36:02.775Z",
+      "level": "info",
+      "suite": "integration",
+      "message": "Starting suite: Integration Testing"
+    },
+    {
+      "id": "1798547764655-ng155",
+      "ts": "2026-12-29T12:36:04.655Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "(node:34288) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547764657-v0w48",
+      "ts": "2026-12-29T12:36:04.657Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547769507-xzg5l",
+      "ts": "2026-12-29T12:36:09.511Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "PASS tests/integration/integration.test.js (6.119 s)"
+    },
+    {
+      "id": "1798547769520-tznxm",
+      "ts": "2026-12-29T12:36:09.520Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "  TaskBoard Cross-Layer Integration & Failure Mode Suite"
+    },
+    {
+      "id": "1798547769524-6bfwi",
+      "ts": "2026-12-29T12:36:09.524Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Google OAuth links existing user by verified email without creating duplicate user (1011 ms)"
+    },
+    {
+      "id": "1798547769526-5mtye",
+      "ts": "2026-12-29T12:36:09.526Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Unconfigured Google OAuth returns clean 503 JSON and login redirect for HTML (526 ms)"
+    },
+    {
+      "id": "1798547769527-k5o0d",
+      "ts": "2026-12-29T12:36:09.527Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Password reset mailer falls back cleanly without SMTP and revokes prior sessions upon reset (931 ms)"
+    },
+    {
+      "id": "1798547769528-fq0ag",
+      "ts": "2026-12-29T12:36:09.528Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "    √ Full E2E API Integration: Workspace -> Board -> Automation Rule -> Card -> Notifications -> Export JSON (2196 ms)"
+    },
+    {
+      "id": "1798547769531-4ul8j",
+      "ts": "2026-12-29T12:36:09.532Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547769534-3p7mt",
+      "ts": "2026-12-29T12:36:09.534Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Tests:       4 passed, 4 total"
+    },
+    {
+      "id": "1798547769536-jd0fr",
+      "ts": "2026-12-29T12:36:09.536Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547769540-169yi",
+      "ts": "2026-12-29T12:36:09.540Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Time:        6.217 s"
+    },
+    {
+      "id": "1798547769542-tcve6",
+      "ts": "2026-12-29T12:36:09.542Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Ran all test suites matching /tests\\\\integration\\\\integration.test.js/i."
+    },
+    {
+      "id": "1798547769547-rgjkd",
+      "ts": "2026-12-29T12:36:09.547Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Test results written to: reports\\jest-integration.json"
+    },
+    {
+      "id": "1798547769550-6t7gt",
+      "ts": "2026-12-29T12:36:09.550Z",
+      "level": "warn",
+      "suite": "integration",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547769721-slny6",
+      "ts": "2026-12-29T12:36:09.721Z",
+      "level": "info",
+      "suite": "integration",
+      "message": "Completed Integration Testing: 4 passed, 0 failed, 0 skipped (6.93s)"
+    },
+    {
+      "id": "1798547769743-0czsl",
+      "ts": "2026-12-29T12:36:09.743Z",
+      "level": "info",
+      "suite": "security",
+      "message": "Starting suite: Security & Audit Testing"
+    },
+    {
+      "id": "1798547793338-edvv6",
+      "ts": "2026-12-29T12:36:33.345Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "(node:20688) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547793409-cmoc7",
+      "ts": "2026-12-29T12:36:33.409Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547806914-6bxh8",
+      "ts": "2026-12-29T12:36:46.918Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "PASS tests/security/security.test.js (32.539 s)"
+    },
+    {
+      "id": "1798547806967-jaoes",
+      "ts": "2026-12-29T12:36:46.967Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "  TaskBoard Application Security, Injection, Auth & OWASP Checks Suite"
+    },
+    {
+      "id": "1798547806975-ki9fl",
+      "ts": "2026-12-29T12:36:46.976Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Rejects forged, expired, tampered, and wrong-type JWT tokens cleanly (401) (2568 ms)"
+    },
+    {
+      "id": "1798547806986-6r2pc",
+      "ts": "2026-12-29T12:36:46.986Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Blocks NoSQL operator injection payloads in login, register, search, and profile endpoints (3000 ms)"
+    },
+    {
+      "id": "1798547806991-a08qx",
+      "ts": "2026-12-29T12:36:46.991Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Blocks unsafe XSS/JavaScript attachment URLs and invalid CSS gradient injections (2857 ms)"
+    },
+    {
+      "id": "1798547806993-yfl4p",
+      "ts": "2026-12-29T12:36:46.993Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "    √ Security headers, credential non-disclosure, CORS origin rejection, and IDOR checks (4222 ms)"
+    },
+    {
+      "id": "1798547806997-sq85q",
+      "ts": "2026-12-29T12:36:46.997Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547807001-o35i2",
+      "ts": "2026-12-29T12:36:47.001Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Tests:       4 passed, 4 total"
+    },
+    {
+      "id": "1798547807003-e95h0",
+      "ts": "2026-12-29T12:36:47.003Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547807014-l9cfw",
+      "ts": "2026-12-29T12:36:47.014Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Time:        32.981 s"
+    },
+    {
+      "id": "1798547807018-sqdmb",
+      "ts": "2026-12-29T12:36:47.018Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Ran all test suites matching /tests\\\\security\\\\security.test.js/i."
+    },
+    {
+      "id": "1798547807021-7z0d2",
+      "ts": "2026-12-29T12:36:47.021Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Test results written to: reports\\jest-security.json"
+    },
+    {
+      "id": "1798547807029-kfw3j",
+      "ts": "2026-12-29T12:36:47.029Z",
+      "level": "warn",
+      "suite": "security",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547820559-mr4st",
+      "ts": "2026-12-29T12:37:00.559Z",
+      "level": "info",
+      "suite": "security",
+      "message": "Completed Security & Audit Testing: 4 passed, 0 failed, 0 skipped (37.42s)"
+    },
+    {
+      "id": "1798547820660-dmm8u",
+      "ts": "2026-12-29T12:37:00.660Z",
+      "level": "info",
+      "suite": "regression",
+      "message": "Starting suite: Regression Suite"
+    },
+    {
+      "id": "1798547831737-l87a8",
+      "ts": "2026-12-29T12:37:11.737Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "(node:35552) ExperimentalWarning: VM Modules is an experimental feature and might change at any time"
+    },
+    {
+      "id": "1798547831872-agclb",
+      "ts": "2026-12-29T12:37:11.872Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "1798547841437-magm6",
+      "ts": "2026-12-29T12:37:21.437Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "PASS tests/regression/regression.test.js (17.458 s)"
+    },
+    {
+      "id": "1798547841445-fq5s3",
+      "ts": "2026-12-29T12:37:21.445Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "  TaskBoard Regression Suite (Previously Resolved Defects)"
+    },
+    {
+      "id": "1798547841448-5sbp2",
+      "ts": "2026-12-29T12:37:21.448Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "    √ REG-01: GET /api/boards/search is not misrouted to GET /api/boards/:id ObjectId validation (2605 ms)"
+    },
+    {
+      "id": "1798547841450-xh571",
+      "ts": "2026-12-29T12:37:21.450Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "    √ REG-02: /api/users/me/sessions/revoke-others retains current sid session even without /api/auth refresh cookie (2886 ms)"
+    },
+    {
+      "id": "1798547841455-9bfas",
+      "ts": "2026-12-29T12:37:21.455Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "    √ REG-03: Shared cross-workspace board returns workspace + owner metadata and sends board_invite notification (3763 ms)"
+    },
+    {
+      "id": "1798547841459-7tgi1",
+      "ts": "2026-12-29T12:37:21.459Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Test Suites: 1 passed, 1 total"
+    },
+    {
+      "id": "1798547841462-1tj7g",
+      "ts": "2026-12-29T12:37:21.462Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Tests:       3 passed, 3 total"
+    },
+    {
+      "id": "1798547841464-oxi9a",
+      "ts": "2026-12-29T12:37:21.464Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Snapshots:   0 total"
+    },
+    {
+      "id": "1798547841467-sgxmg",
+      "ts": "2026-12-29T12:37:21.467Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Time:        17.84 s"
+    },
+    {
+      "id": "1798547841473-1dfi9",
+      "ts": "2026-12-29T12:37:21.473Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Ran all test suites matching /tests\\\\regression\\\\regression.test.js/i."
+    },
+    {
+      "id": "1798547841478-rkqg0",
+      "ts": "2026-12-29T12:37:21.478Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Test results written to: reports\\jest-regression.json"
+    },
+    {
+      "id": "1798547841480-leaah",
+      "ts": "2026-12-29T12:37:21.480Z",
+      "level": "warn",
+      "suite": "regression",
+      "message": "Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?"
+    },
+    {
+      "id": "1798547841570-5pi2b",
+      "ts": "2026-12-29T12:37:21.570Z",
+      "level": "info",
+      "suite": "regression",
+      "message": "Completed Regression Suite: 3 passed, 0 failed, 0 skipped (20.86s)"
+    },
+    {
+      "id": "1798547848198-z089s",
+      "ts": "2026-12-29T12:37:28.198Z",
+      "level": "info",
+      "suite": "runner",
+      "message": "Full run completed with final status: PASS"
+    }
+  ]
+}

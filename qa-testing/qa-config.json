@@ -1,0 +1,12 @@
+{
+  "frontendUrl": "http://localhost:5173",
+  "backendUrl": "http://127.0.0.1:5000",
+  "qaDashboardPort": 4000,
+  "qaControllerPort": 4001,
+  "testMongoUri": "mongodb://127.0.0.1:27017/taskboard_qa_test",
+  "devMongoUri": "mongodb://127.0.0.1:27017/taskboard",
+  "headless": false,
+  "slowMo": 300,
+  "timeoutMs": 60000,
+  "browser": "chromium"
+}

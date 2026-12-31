@@ -1,0 +1,243 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(9, 12, 16, 0.7);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 540px;
+  background: var(--tb-bg-surface-elevated);
+  color: var(--tb-text);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-md);
+  box-shadow: var(--tb-shadow-overlay);
+  padding: 20px 24px;
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--tb-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+}
+
+.closeBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: transparent;
+  color: var(--tb-text-subtle);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.inviteForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.emailInput {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--tb-border-strong);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-surface-subtle);
+  color: var(--tb-text-strong);
+}
+
+.emailInput:focus {
+  border-color: var(--tb-primary);
+  background: var(--tb-bg-surface);
+}
+
+.roleSelect {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--tb-border-strong);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-surface-subtle);
+  color: var(--tb-text-strong);
+  font-weight: 500;
+}
+
+.shareBtn {
+  height: 38px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-action-blue);
+  color: var(--tb-text-inverse);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shareBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.error {
+  padding: 8px 12px;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-danger-bg);
+  border: 1px solid var(--tb-danger-border);
+  color: var(--tb-danger);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  margin: 18px 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tb-text-muted);
+}
+
+.memberList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.memberRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--tb-border-subtle);
+}
+
+.memberRow:last-child {
+  border-bottom: none;
+}
+
+.memberInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #09326C 0%, #0C66E4 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tb-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email {
+  font-size: 12px;
+  color: var(--tb-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.roleTag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+  text-transform: capitalize;
+}
+
+.smallSelect {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-surface-subtle);
+  color: var(--tb-text-strong);
+  font-size: 13px;
+}
+
+.removeBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: transparent;
+  color: var(--tb-danger);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.removeBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .closeBtn:hover {
+    background: var(--tb-bg-hover);
+  }
+
+  .shareBtn:hover:not(:disabled) {
+    background: var(--tb-action-blue-hover);
+  }
+
+  .removeBtn:hover:not(:disabled) {
+    background: var(--tb-danger-bg);
+  }
+}
+
+@media (max-width: 520px) {
+  .inviteForm {
+    flex-direction: column;
+  }
+}

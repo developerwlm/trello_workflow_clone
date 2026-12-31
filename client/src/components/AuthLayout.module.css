@@ -1,0 +1,79 @@
+.page {
+  min-height: 100dvh;
+  background-color: var(--tb-bg-app);
+  background-image:
+    radial-gradient(circle at 12% 88%, rgba(87, 157, 255, 0.14) 0, rgba(87, 157, 255, 0) 36%),
+    radial-gradient(circle at 88% 12%, rgba(42, 187, 127, 0.1) 0, rgba(42, 187, 127, 0) 34%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  background: var(--tb-bg-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-lg);
+  box-shadow: var(--tb-shadow-overlay);
+  padding: 32px 34px;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.logoBox {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #0C66E4 0%, #1D7AFC 100%);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.brandName {
+  font-family: var(--tb-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--tb-text-strong);
+}
+
+.title {
+  margin: 0 0 6px;
+  text-align: center;
+  font-family: var(--tb-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  text-align: center;
+  font-family: var(--tb-font-sans);
+  font-size: 13px;
+  color: var(--tb-text-muted);
+}
+
+.footerNote {
+  margin-top: 20px;
+  font-family: var(--tb-font-sans);
+  font-size: 12px;
+  color: var(--tb-text-muted);
+  text-align: center;
+}
+
+@media (max-width: 440px) {
+  .card {
+    padding: 24px 20px;
+  }
+}

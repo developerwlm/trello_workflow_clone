@@ -1,0 +1,691 @@
+.viewShell {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-y: contain;
+  padding: 16px 20px 88px;
+}
+
+.viewPanel {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: var(--tb-view-panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-lg);
+  padding: 18px 20px;
+  color: var(--tb-text);
+  box-shadow: var(--tb-shadow-overlay);
+}
+
+.viewTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.viewTitle {
+  margin: 0;
+  font-family: var(--tb-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+}
+
+.metaText {
+  font-size: 13px;
+  color: var(--tb-text-muted);
+}
+
+/* Table View */
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--tb-border-subtle);
+  vertical-align: middle;
+}
+
+.table th {
+  color: var(--tb-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sortHeaderBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-weight: 700;
+  font-size: inherit;
+  text-transform: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.cardTitleLink {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--tb-text-strong);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inlineSelect {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-control);
+  color: var(--tb-text-strong);
+  font-size: 12.5px;
+}
+
+.labelBadges,
+.tableMembers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tableLabelChip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.memberCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #09326C 0%, #0C66E4 100%);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.dueTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+}
+
+.dueOverdue {
+  background: var(--tb-status-overdue-bg) !important;
+  color: var(--tb-status-overdue-ink) !important;
+}
+
+.dueSoon {
+  background: var(--tb-status-soon-bg) !important;
+  color: var(--tb-status-soon-ink) !important;
+}
+
+.dueDone {
+  background: var(--tb-status-complete-bg) !important;
+  color: var(--tb-status-complete-ink) !important;
+}
+
+.mutedDash {
+  color: var(--tb-text-muted);
+}
+
+.statusBtn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--tb-border);
+  border-radius: 999px;
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.statusBtnDone {
+  background: var(--tb-success-bg);
+  border-color: var(--tb-success-border);
+  color: var(--tb-success);
+}
+
+.emptyCell {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--tb-text-muted);
+}
+
+/* Calendar View */
+.calNav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.calButtons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navPillBtn {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-control);
+  color: var(--tb-text-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.calScrollWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.calWeekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 640px;
+  border-top: 1px solid var(--tb-border);
+  border-left: 1px solid var(--tb-border);
+}
+
+.calWeekday {
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tb-text-muted);
+  text-align: center;
+  border-right: 1px solid var(--tb-border);
+  border-bottom: 1px solid var(--tb-border);
+}
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 640px;
+  border-left: 1px solid var(--tb-border);
+}
+
+.calCell {
+  min-height: 112px;
+  padding: 6px;
+  border-right: 1px solid var(--tb-border);
+  border-bottom: 1px solid var(--tb-border);
+  background: var(--tb-bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calCellMuted {
+  opacity: 0.45;
+}
+
+.calCellToday {
+  background: rgba(87, 157, 255, 0.1);
+}
+
+.calDayNum {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tb-text-subtle);
+}
+
+.calCardStack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calCardPill {
+  width: 100%;
+  border: 1px solid var(--tb-border-subtle);
+  border-radius: 5px;
+  background: var(--tb-bg-surface-elevated);
+  color: var(--tb-text-strong);
+  padding: 4px 6px;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.calCardDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.calCardText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.completedStrike {
+  text-decoration: line-through;
+  color: var(--tb-text-muted);
+}
+
+.unscheduledTray {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tb-border-subtle);
+}
+
+.trayHeading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tb-text-muted);
+  margin-bottom: 8px;
+}
+
+.trayChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trayChip {
+  padding: 4px 10px;
+  border: 1px solid var(--tb-border);
+  border-radius: 6px;
+  background: var(--tb-bg-control);
+  color: var(--tb-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Dashboard View */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpiCard {
+  background: var(--tb-bg-surface);
+  border: 1px solid var(--tb-border-subtle);
+  border-radius: var(--tb-radius-md);
+  padding: 14px 16px;
+}
+
+.kpiLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tb-text-muted);
+  margin-bottom: 6px;
+}
+
+.kpiValue {
+  font-family: var(--tb-font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.closeViewBtn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: transparent;
+  color: var(--tb-text-subtle);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.chartCard {
+  background: var(--tb-bg-surface);
+  border: 1px solid var(--tb-border-subtle);
+  border-radius: var(--tb-radius-md);
+  padding: 16px;
+}
+
+.chartCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.chartTitle {
+  margin: 0;
+  font-family: var(--tb-font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+}
+
+.chartMenuIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-control);
+  color: var(--tb-text-muted);
+  display: grid;
+  place-items: center;
+}
+
+.vChartShell {
+  display: flex;
+  gap: 10px;
+  height: 230px;
+}
+
+.vChartYAxis {
+  width: 24px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--tb-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--tb-text-muted);
+  flex-shrink: 0;
+}
+
+.vChartYTick {
+  line-height: 1;
+}
+
+.vChartPlotArea {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.vChartGridLines {
+  position: absolute;
+  inset: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.vChartGridLine {
+  width: 100%;
+  border-top: 1px dashed var(--tb-border-subtle);
+}
+
+.vChartGridLine:last-child {
+  border-top-style: solid;
+  border-top-color: var(--tb-border);
+}
+
+.vChartCols {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(34px, 1fr);
+  gap: 8px;
+  padding: 0 6px;
+}
+
+.vChartColSlot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  border-radius: 6px;
+  transition: background-color 0.12s ease;
+}
+
+.vChartColSlot:hover {
+  background: var(--tb-bg-hover);
+}
+
+.vChartBarRegion {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1px;
+}
+
+.vChartBar {
+  width: 68%;
+  max-width: 44px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.2s ease;
+}
+
+.vChartXLabel {
+  height: 24px;
+  line-height: 24px;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  color: var(--tb-text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+}
+
+.vChartTooltip {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  min-width: 120px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--tb-bg-surface-elevated);
+  border: 1px solid var(--tb-border);
+  box-shadow: var(--tb-shadow-overlay);
+  pointer-events: none;
+  text-align: left;
+}
+
+.vChartTooltipTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+  white-space: nowrap;
+}
+
+.vChartTooltipCount {
+  font-size: 11.5px;
+  color: var(--tb-text-subtle);
+}
+
+/* Timeline View */
+.timelineWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-md);
+}
+
+.timelineHeader {
+  display: flex;
+  background: var(--tb-bg-surface);
+  border-bottom: 1px solid var(--tb-border);
+  min-width: 820px;
+}
+
+.timelineLaneCol {
+  width: 170px;
+  flex-shrink: 0;
+  padding: 10px 12px;
+  border-right: 1px solid var(--tb-border);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.timelineLaneTitle {
+  color: var(--tb-text-strong);
+}
+
+.timelineLaneMeta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--tb-text-muted);
+}
+
+.timelineDaysGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(44px, 1fr));
+}
+
+.timelineDayHead {
+  padding: 6px 4px;
+  border-right: 1px solid var(--tb-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--tb-text-muted);
+}
+
+.timelineDayHead strong {
+  color: var(--tb-text-subtle);
+  font-size: 11px;
+}
+
+.timelineDayToday {
+  background: rgba(87, 157, 255, 0.14);
+}
+
+.timelineRow {
+  display: flex;
+  border-bottom: 1px solid var(--tb-border-subtle);
+  min-width: 820px;
+}
+
+.timelineTrackArea {
+  flex: 1;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timelineBarRow {
+  position: relative;
+  height: 26px;
+}
+
+.timelineBar {
+  position: absolute;
+  top: 0;
+  height: 26px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 5px;
+  background: var(--tb-brand-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.timelineUnscheduled {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 10px 2px;
+}
+
+.timelineEmpty {
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--tb-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardTitleLink:hover {
+    color: var(--tb-primary);
+    text-decoration: underline;
+  }
+
+  .navPillBtn:hover,
+  .trayChip:hover,
+  .calCardPill:hover,
+  .closeViewBtn:hover {
+    background: var(--tb-bg-control-hover);
+  }
+}
+
+@media (max-width: 780px) {
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+}

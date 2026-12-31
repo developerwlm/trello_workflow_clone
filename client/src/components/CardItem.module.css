@@ -1,0 +1,239 @@
+.cardOuter {
+  width: 100%;
+  outline: none;
+}
+
+.cardSurface {
+  position: relative;
+  width: 100%;
+  background: var(--tb-bg-surface);
+  color: var(--tb-text-subtle);
+  border-radius: var(--tb-radius-card);
+  box-shadow: var(--tb-shadow-raised);
+  padding: 9px 12px;
+  cursor: pointer;
+  border: 1px solid var(--tb-border-subtle);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quickEditBtn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--tb-border-subtle);
+  border-radius: 50%;
+  background: var(--tb-quick-edit-bg);
+  color: var(--tb-text-strong);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.cardWithCover {
+  padding-top: 0;
+}
+
+.coverStrip {
+  height: 32px;
+  margin: 0 -12px 8px;
+}
+
+.cardSurface:active {
+  background: var(--tb-bg-surface-elevated);
+}
+
+.cardOuter:focus-visible .cardSurface {
+  box-shadow: var(--tb-focus-ring);
+}
+
+.cardDragging {
+  transform: rotate(2.5deg);
+  box-shadow: var(--tb-shadow-drag);
+  border-color: var(--tb-primary);
+}
+
+.labelsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.labelPill {
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.labelCompact {
+  width: 40px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.labelExpanded {
+  min-width: 48px;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.completeToggle {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid var(--tb-text-muted);
+  background: transparent;
+  color: var(--tb-text-inverse);
+  display: none;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.completeToggleVisible {
+  display: grid;
+}
+
+.completeToggleChecked {
+  border-color: var(--tb-label-green);
+  background: var(--tb-label-green);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--tb-font-ui);
+  font-size: 13.5px;
+  line-height: 19.5px;
+  color: var(--tb-text);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.titleCompleted {
+  color: var(--tb-text-muted);
+  text-decoration: line-through;
+}
+
+.metaRow {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--tb-text-muted);
+  font-family: var(--tb-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.dueOverdue {
+  background: var(--tb-status-overdue-bg);
+  color: var(--tb-status-overdue-ink);
+  font-weight: 600;
+}
+
+.dueSoon {
+  background: var(--tb-status-soon-bg);
+  color: var(--tb-status-soon-ink);
+  font-weight: 700;
+}
+
+.dueCompleted {
+  background: var(--tb-status-complete-bg);
+  color: var(--tb-status-complete-ink);
+  font-weight: 600;
+}
+
+.checklistComplete {
+  background: var(--tb-status-complete-bg);
+  color: var(--tb-status-complete-ink);
+  font-weight: 600;
+}
+
+.membersRow {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 3px;
+}
+
+.memberAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #09326C 0%, #0C66E4 100%);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.memberImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardSurface:hover {
+    border-color: var(--tb-action-blue-hover);
+    background: var(--tb-bg-surface-elevated);
+  }
+
+  .cardSurface:hover .completeToggle,
+  .cardSurface:hover .quickEditBtn {
+    display: grid;
+    opacity: 1;
+  }
+
+  .quickEditBtn:hover {
+    background: var(--tb-bg-control-hover);
+  }
+}
+
+@media (pointer: coarse) {
+  .completeToggle {
+    display: grid;
+  }
+}

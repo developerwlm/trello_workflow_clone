@@ -1,0 +1,71 @@
+[
+  {
+    "id": "BUG-003",
+    "title": "E2E-05: Share board with Member role, verify Guest Workspaces & RBAC denial, then cleanup",
+    "description": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed  Locator: getByText('qa_member_my8opumy@taskboard.qa') Expected: visible",
+    "severity": "High",
+    "affectedModule": "frontend",
+    "suiteId": "frontend",
+    "testTitle": "E2E-05: Share board with Member role, verify Guest Workspaces & RBAC denial, then cleanup",
+    "endpointOrPage": "",
+    "reproductionSteps": [
+      "Run QA suite \"frontend\"",
+      "Execute test case \"E2E-05: Share board with Member role, verify Guest Workspaces & RBAC denial, then cleanup\"",
+      "Inspect assertion failure details"
+    ],
+    "screenshotUrl": "/qa-media/screenshots/1798547514761-test-failed-1.png",
+    "consoleErrors": [],
+    "networkErrors": [],
+    "rootCause": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed  Locator: getByText('qa_member_my8opumy@taskboard.qa') Expected: visible",
+    "fixStatus": "Fixed",
+    "retestStatus": "Retest Passed",
+    "createdAt": "2026-12-29T12:31:54.767Z",
+    "updatedAt": "2026-12-29T12:35:34.016Z"
+  },
+  {
+    "id": "BUG-002",
+    "title": "E2E-04: Lists, Cards, Checklist, Attachment XSS validation, Comments, Views & Automations",
+    "description": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: /^Switch boards$/i }) resolved to 2 elements:     1) <button type=\"button\" aria-expanded=\"false\" title=\"Switch boards\" aria-label=\"Switch boards\" class=\"_switcherBtn_129hn_25\">…</button> aka getByRole('button', { name: 'Switch boards', description: 'Switch boards' })     2) <button type=\"button\" aria-expanded=\"false\" class=\"_dockBtn_shqmx_199 \">…</button> aka getByRole('navigation', { name: 'Board workspace views' }).getByRole('button', { name: 'Switch boards' }) ",
+    "severity": "High",
+    "affectedModule": "frontend",
+    "suiteId": "frontend",
+    "testTitle": "E2E-04: Lists, Cards, Checklist, Attachment XSS validation, Comments, Views & Automations",
+    "endpointOrPage": "",
+    "reproductionSteps": [
+      "Run QA suite \"frontend\"",
+      "Execute test case \"E2E-04: Lists, Cards, Checklist, Attachment XSS validation, Comments, Views & Automations\"",
+      "Inspect assertion failure details"
+    ],
+    "screenshotUrl": "/qa-media/screenshots/1798547314618-test-failed-1.png",
+    "consoleErrors": [],
+    "networkErrors": [],
+    "rootCause": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: /^Board$/i }) resolved to 2 elements:     1) <button type=\"button\" class=\"_viewItem_5ocww_177 \">…</button> aka getByRole('dialog', { name: 'Views' }).getByRole('button', { name: 'Board', exact: true })     2) <button type=\"button\" aria-pressed=\"true\" class=\"_dockBtn_shqmx_199 _dockBtnActive_shqmx_218\">…</button> aka getByRole('navigation', { name: 'Board workspace views' }).getByRole('button', { name: 'Board', exact: true }) ",
+    "fixStatus": "Fixed",
+    "retestStatus": "Retest Passed",
+    "createdAt": "2026-12-29T12:20:28.226Z",
+    "updatedAt": "2026-12-29T12:31:54.768Z"
+  },
+  {
+    "id": "BUG-001",
+    "title": "E2E-01: Auth validation, registration via UI, and MongoDB user verification",
+    "description": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+    "severity": "High",
+    "affectedModule": "frontend",
+    "suiteId": "frontend",
+    "testTitle": "E2E-01: Auth validation, registration via UI, and MongoDB user verification",
+    "endpointOrPage": "",
+    "reproductionSteps": [
+      "Run QA suite \"frontend\"",
+      "Execute test case \"E2E-01: Auth validation, registration via UI, and MongoDB user verification\"",
+      "Inspect assertion failure details"
+    ],
+    "screenshotUrl": "/qa-media/screenshots/1798546423471-test-failed-1.png",
+    "consoleErrors": [],
+    "networkErrors": [],
+    "rootCause": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+    "fixStatus": "Fixed",
+    "retestStatus": "Retest Passed",
+    "createdAt": "2026-12-29T12:13:43.491Z",
+    "updatedAt": "2026-12-29T12:20:28.228Z"
+  }
+]

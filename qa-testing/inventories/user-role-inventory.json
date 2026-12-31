@@ -1,0 +1,92 @@
+{
+  "discoveredAt": "2026-12-29T12:00:55.919Z",
+  "roles": [
+    {
+      "id": "unauthenticated",
+      "label": "Unauthenticated Visitor",
+      "scope": "public",
+      "permissions": [
+        "View /login, /register, /forgot-password, /reset-password",
+        "GET /api/health, /api/auth/providers, /api/auth/session"
+      ],
+      "restrictions": [
+        "Blocked from /boards, /u/*, /workspace/*, and all protected /api/* routes (401)"
+      ]
+    },
+    {
+      "id": "board_owner",
+      "label": "Board Owner",
+      "scope": "board",
+      "permissions": [
+        "Full board read/write",
+        "Invite/promote/remove board members",
+        "Delete board",
+        "Delete any comment",
+        "Update board labels & visibility"
+      ],
+      "restrictions": [
+        "Cannot delete/demote sole remaining board owner",
+        "Restricted if Workspace admin_only deletion policy enabled"
+      ]
+    },
+    {
+      "id": "board_member",
+      "label": "Board Member",
+      "scope": "board",
+      "permissions": [
+        "View & edit board",
+        "Manage lists, cards, checklists, attachments, automations",
+        "Edit/delete own comments",
+        "Invite normal members"
+      ],
+      "restrictions": [
+        "Cannot delete board (403)",
+        "Cannot invite/promote owners (403)",
+        "Cannot remove members or delete other users comments (403)"
+      ]
+    },
+    {
+      "id": "workspace_admin",
+      "label": "Workspace Admin",
+      "scope": "workspace",
+      "permissions": [
+        "Update Workspace name/slug/visibility/settings",
+        "Invite members",
+        "Change member roles (admin/normal)",
+        "Remove members",
+        "Create/delete restricted boards"
+      ],
+      "restrictions": [
+        "Cannot remove or demote last remaining admin (400)"
+      ]
+    },
+    {
+      "id": "workspace_normal",
+      "label": "Workspace Normal Member",
+      "scope": "workspace",
+      "permissions": [
+        "View workspace details & member roster",
+        "Leave workspace",
+        "Create boards when boardCreationRestriction=any_member"
+      ],
+      "restrictions": [
+        "Cannot edit Workspace settings (403)",
+        "Cannot invite/promote/remove other workspace members (403)",
+        "Cannot create boards when admin_only (403)"
+      ]
+    },
+    {
+      "id": "external_guest",
+      "label": "External Guest / Non-Member",
+      "scope": "cross_workspace",
+      "permissions": [
+        "Access explicitly shared boards (appears in GUEST WORKSPACES)",
+        "Receive board_invite notifications"
+      ],
+      "restrictions": [
+        "Blocked from unshared private/workspace boards (403)",
+        "Blocked from modifying owner workspace settings (403)"
+      ]
+    }
+  ]
+}

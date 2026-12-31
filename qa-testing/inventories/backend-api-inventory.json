@@ -1,0 +1,858 @@
+{
+  "discoveredAt": "2026-12-29T12:00:55.913Z",
+  "framework": "Express 4 + Mongoose 8 + Passport Google OAuth 2.0 + Zod",
+  "totalEndpoints": 75,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "sourceFile": "app.js",
+      "authRequired": false,
+      "middleware": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/providers",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "getProviders",
+      "authRequired": false,
+      "middleware": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "getSession",
+      "authRequired": false,
+      "middleware": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "register",
+      "authRequired": false,
+      "middleware": [
+        "zodValidate",
+        "authLimiter"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "login",
+      "authRequired": false,
+      "middleware": [
+        "zodValidate",
+        "authLimiter"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "refresh",
+      "authRequired": false,
+      "middleware": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "logout",
+      "authRequired": false,
+      "middleware": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "getMe",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "forgotPassword",
+      "authRequired": false,
+      "middleware": [
+        "zodValidate",
+        "passwordResetLimiter"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "resetPassword",
+      "authRequired": false,
+      "middleware": [
+        "zodValidate",
+        "passwordResetLimiter"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "inline",
+      "authRequired": false,
+      "middleware": [
+        "ensureGoogleOAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/callback",
+      "sourceFile": "routes/authRoutes.js",
+      "handler": "inline",
+      "authRequired": false,
+      "middleware": [
+        "ensureGoogleOAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/automations/board/:boardId",
+      "sourceFile": "routes/automationRoutes.js",
+      "handler": "getBoardAutomations",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/automations/board/:boardId",
+      "sourceFile": "routes/automationRoutes.js",
+      "handler": "createAutomationRule",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/automations/:id/run",
+      "sourceFile": "routes/automationRoutes.js",
+      "handler": "runAutomationRuleNow",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireAutomationAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/automations/:id",
+      "sourceFile": "routes/automationRoutes.js",
+      "handler": "updateAutomationRule",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireAutomationAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/automations/:id",
+      "sourceFile": "routes/automationRoutes.js",
+      "handler": "deleteAutomationRule",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireAutomationAccess"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/boards",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "listBoards",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/boards/search",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "searchBoardsAndCards",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/boards",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "createBoard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/boards/:id",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "getBoardById",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/boards/:id",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "updateBoard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/boards/:id/labels",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "updateBoardLabel",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/boards/:id",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "deleteBoard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:owner"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/boards/:id/star",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "toggleStarBoard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/boards/:id/star",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "toggleStarBoard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/boards/:id/members",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "inviteMember",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/boards/:id/members/:userId",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "updateMemberRole",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:owner",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/boards/:id/members/:userId",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "removeMember",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:owner"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/boards/:id/activities",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "getBoardActivities",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/boards/:boardId/lists",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "getBoardLists",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/boards/:boardId/cards",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "getBoardCards",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/boards/:boardId/automations",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "getBoardAutomations",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/boards/:boardId/automations",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "createAutomationRule",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/boards/:boardId/automations/report",
+      "sourceFile": "routes/boardRoutes.js",
+      "handler": "generateBoardAutomationReport",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/cards",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "createCard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/cards/:id",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "getCardById",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/cards/:id",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "updateCard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/cards/:id/move",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "moveCard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/cards/:id",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "deleteCard",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/cards/:id/checklist",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "createChecklist",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/cards/:id/checklist",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "deleteChecklist",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/cards/:id/checklist/items",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "addChecklistItem",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/cards/:id/checklist/items/:itemId",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "updateChecklistItem",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/cards/:id/checklist/items/:itemId",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "deleteChecklistItem",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/cards/:id/attachments",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "addAttachment",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/cards/:id/attachments/:attachmentId",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "deleteAttachment",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/cards/:id/comments",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "getCardComments",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/cards/:id/comments",
+      "sourceFile": "routes/cardRoutes.js",
+      "handler": "createComment",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCardAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/comments/:id",
+      "sourceFile": "routes/commentRoutes.js",
+      "handler": "updateComment",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCommentAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/comments/:id",
+      "sourceFile": "routes/commentRoutes.js",
+      "handler": "deleteComment",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireCommentAccess"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/lists",
+      "sourceFile": "routes/listRoutes.js",
+      "handler": "createList",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireBoardAccess:member",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/lists/:id",
+      "sourceFile": "routes/listRoutes.js",
+      "handler": "updateList",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireListAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/lists/:id/reorder",
+      "sourceFile": "routes/listRoutes.js",
+      "handler": "reorderList",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireListAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/lists/:id/sort",
+      "sourceFile": "routes/listRoutes.js",
+      "handler": "sortListCards",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireListAccess",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/lists/:id",
+      "sourceFile": "routes/listRoutes.js",
+      "handler": "deleteList",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "requireListAccess"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "sourceFile": "routes/notificationRoutes.js",
+      "handler": "getNotifications",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/notifications/:id/read",
+      "sourceFile": "routes/notificationRoutes.js",
+      "handler": "markNotificationRead",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/notifications/mark-all-read",
+      "sourceFile": "routes/notificationRoutes.js",
+      "handler": "markAllNotificationsRead",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/me/profile",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "updateMyProfile",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/me/preferences",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "updateMyPreferences",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me/activity",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "getMyActivity",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me/cards",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "getMyAssignedCards",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me/sessions",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "getMySessions",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/me/sessions/revoke-others",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "revokeOtherSessions",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me/export",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "exportPersonalData",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me/applications",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "getMyApplications",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/me/applications/:ruleId/revoke",
+      "sourceFile": "routes/userRoutes.js",
+      "handler": "revokeApplicationRule",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspaces",
+      "sourceFile": "routes/workspaceRoutes.js",
+      "handler": "listWorkspaces",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/workspaces",
+      "sourceFile": "routes/workspaceRoutes.js",
+      "handler": "createWorkspace",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspaces/:id",
+      "sourceFile": "routes/workspaceRoutes.js",
+      "handler": "getWorkspaceById",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/workspaces/:id",
+      "sourceFile": "routes/workspaceRoutes.js",
+      "handler": "updateWorkspace",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/workspaces/:id/members",
+      "sourceFile": "routes/workspaceRoutes.js",
+      "handler": "inviteWorkspaceMember",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/workspaces/:id/members/:userId",
+      "sourceFile": "routes/workspaceRoutes.js",
+      "handler": "updateWorkspaceMemberRole",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth",
+        "zodValidate"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/workspaces/:id/members/:userId",
+      "sourceFile": "routes/workspaceRoutes.js",
+      "handler": "removeWorkspaceMember",
+      "authRequired": true,
+      "middleware": [
+        "requireAuth"
+      ]
+    }
+  ],
+  "controllers": [
+    "authController.js",
+    "automationController.js",
+    "boardController.js",
+    "cardController.js",
+    "commentController.js",
+    "listController.js",
+    "notificationController.js",
+    "userController.js",
+    "workspaceController.js"
+  ],
+  "middlewares": [
+    "auth.js",
+    "boardMember.js",
+    "errorHandler.js",
+    "rateLimit.js",
+    "validate.js"
+  ],
+  "utilities": [
+    "activityLogger.js",
+    "AppError.js",
+    "asyncHandler.js",
+    "automationRunner.js",
+    "email.js",
+    "notificationService.js",
+    "position.js",
+    "seed.js",
+    "tokens.js",
+    "urlValidator.js",
+    "username.js",
+    "workspaceHelper.js"
+  ],
+  "integrations": [
+    "MongoDB (Mongoose)",
+    "Google OAuth 2.0 (passport-google-oauth20)",
+    "Email / SMTP Reset Mailer (nodemailer + dev console fallback)",
+    "JSON File Export Downloads (/api/users/me/export, workspace export)",
+    "Board Automation Engine (rules, scheduled, due_date, card/board buttons)"
+  ]
+}

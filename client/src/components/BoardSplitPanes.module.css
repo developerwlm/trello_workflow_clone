@@ -1,0 +1,466 @@
+/* Inbox Pane */
+.inboxPane {
+  width: 286px;
+  flex-shrink: 0;
+  border-radius: var(--tb-radius-lg);
+  background: var(--tb-inbox-bg);
+  border: 1px solid var(--tb-inbox-border);
+  color: var(--tb-inbox-ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--tb-shadow-overlay);
+}
+
+/* Planner Pane */
+.plannerPane {
+  width: 336px;
+  flex-shrink: 0;
+  border-radius: var(--tb-radius-lg);
+  background: var(--tb-bg-surface-subtle);
+  border: 1px solid var(--tb-border);
+  color: var(--tb-text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--tb-shadow-overlay);
+}
+
+.paneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  flex-shrink: 0;
+}
+
+.paneHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paneTitle {
+  margin: 0;
+  font-family: var(--tb-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.paneHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.paneIconBtn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: transparent;
+  color: inherit;
+  opacity: 0.8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.paneIconBtnActive {
+  background: var(--tb-inbox-btn-active-bg);
+  opacity: 1;
+}
+
+.menuWrap {
+  position: relative;
+}
+
+.miniMenu {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  width: 210px;
+  background: var(--tb-bg-surface-elevated);
+  color: var(--tb-text);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-md);
+  box-shadow: var(--tb-shadow-overlay);
+  padding: 6px 0;
+  z-index: 350;
+}
+
+.miniMenuItem {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  color: var(--tb-text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filterWrap {
+  padding: 0 12px 8px;
+}
+
+.filterInput {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--tb-inbox-filter-border);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-inbox-filter-bg);
+  color: var(--tb-inbox-ink-strong);
+  font-size: 12.5px;
+}
+
+.filterInput::placeholder {
+  color: var(--tb-inbox-placeholder);
+}
+
+.inboxAddForm {
+  padding: 0 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inboxAddInput {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--tb-inbox-input-border);
+  border-radius: 6px;
+  background: var(--tb-inbox-input-bg);
+  color: var(--tb-inbox-ink-strong);
+  font-size: 13px;
+}
+
+.inboxAddInput::placeholder {
+  color: var(--tb-inbox-placeholder);
+}
+
+.inboxAddSubmit {
+  width: 34px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: var(--tb-action-blue);
+  color: var(--tb-text-inverse);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.inboxTabRow {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.inboxTab {
+  flex: 1;
+  height: 28px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-inbox-tab-bg);
+  color: var(--tb-inbox-tab-ink);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.inboxTabActive {
+  background: var(--tb-inbox-tab-active-bg);
+  color: var(--tb-inbox-tab-active-ink);
+}
+
+.paneScroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 12px 68px;
+}
+
+.inboxEmptyState {
+  padding: 36px 14px;
+  text-align: center;
+}
+
+.inboxEmptyTitle {
+  margin: 0 0 8px;
+  font-family: var(--tb-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tb-inbox-ink-strong);
+}
+
+.inboxEmptyBody {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--tb-inbox-ink-muted);
+}
+
+.inboxList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.inboxCardItem {
+  width: 100%;
+  border: 1px solid var(--tb-inbox-card-border);
+  border-radius: 7px;
+  background: var(--tb-inbox-card-bg);
+  color: var(--tb-inbox-ink-strong);
+  padding: 9px 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inboxNotifUnread {
+  border-color: var(--tb-primary);
+}
+
+.inboxCardTitle {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  word-break: break-word;
+}
+
+.inboxCardDots {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.inboxDot {
+  width: 24px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.inboxNotifTime {
+  font-size: 11px;
+  color: var(--tb-inbox-ink-muted);
+  margin-top: 3px;
+}
+
+.inboxFooter {
+  padding: 10px 14px;
+  border-top: 1px solid var(--tb-inbox-footer-border);
+  font-size: 12px;
+  color: var(--tb-inbox-ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Planner Navigation & Day Agenda */
+.plannerNavGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.monthTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--tb-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+}
+
+.plannerStepBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-sm);
+  padding: 1px;
+}
+
+.plannerStepBtn,
+.plannerTodayBtn {
+  height: 26px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--tb-text-strong);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plannerStepBtn {
+  width: 26px;
+  display: grid;
+  place-items: center;
+}
+
+.plannerTodayBtn {
+  padding: 0 9px;
+}
+
+.plannerEmptyAll {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--tb-text-muted);
+  font-size: 13px;
+}
+
+.plannerDayBlock {
+  padding: 10px 2px 12px;
+  border-bottom: 1px solid var(--tb-border-subtle);
+}
+
+.plannerDayBlock:last-child {
+  border-bottom: none;
+}
+
+.plannerDayHeading {
+  margin: 0 0 6px;
+  font-family: var(--tb-font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.plannerRelTag {
+  color: var(--tb-text-strong);
+  font-weight: 700;
+}
+
+.plannerDateText {
+  color: var(--tb-text-muted);
+  font-weight: 500;
+}
+
+.plannerNothing {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--tb-text-muted);
+}
+
+.plannerCardList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plannerCardRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--tb-bg-surface);
+  border: 1px solid var(--tb-border-subtle);
+}
+
+.plannerCheck {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--tb-text-muted);
+  background: transparent;
+  color: #1D2125;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.plannerCheckDone {
+  border-color: var(--tb-label-green);
+  background: var(--tb-label-green);
+  color: var(--tb-text-inverse);
+}
+
+.plannerCardBtn {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plannerCardTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tb-text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plannerCardDone {
+  text-decoration: line-through;
+  color: var(--tb-text-muted);
+}
+
+.plannerTimeTag {
+  font-size: 11px;
+  color: var(--tb-text-muted);
+  flex-shrink: 0;
+}
+
+.plannerOverdue {
+  color: var(--tb-danger);
+  font-weight: 700;
+}
+
+.plannerComplete {
+  color: var(--tb-success);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paneIconBtn:hover,
+  .plannerStepBtn:hover,
+  .plannerTodayBtn:hover,
+  .miniMenuItem:hover {
+    background: var(--tb-bg-hover);
+    opacity: 1;
+  }
+
+  .inboxCardItem:hover {
+    background: var(--tb-inbox-card-hover-bg);
+    border-color: var(--tb-inbox-card-hover-border);
+  }
+
+  .plannerCardRow:hover {
+    border-color: var(--tb-primary);
+  }
+}
+
+@media (max-width: 959px) {
+  .inboxPane,
+  .plannerPane {
+    width: 100%;
+    flex: 0 0 100%;
+    min-height: 0;
+    scroll-snap-align: start;
+  }
+}

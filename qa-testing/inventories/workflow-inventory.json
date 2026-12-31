@@ -1,0 +1,101 @@
+{
+  "discoveredAt": "2026-12-29T12:00:55.919Z",
+  "workflows": [
+    {
+      "id": "WF-01",
+      "name": "User Registration, Login, Session Refresh & Logout",
+      "layers": [
+        "Frontend",
+        "API",
+        "Auth",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-02",
+      "name": "Forgot Password & Single-Use Token Reset Flow",
+      "layers": [
+        "Frontend",
+        "API",
+        "Email Service",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-03",
+      "name": "Boards Hub, Templates Gallery, Home Feed & Closed Boards Restore/Delete",
+      "layers": [
+        "Frontend",
+        "API",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-04",
+      "name": "Workspace Management, Member Role RBAC & Policy Settings",
+      "layers": [
+        "Frontend",
+        "API",
+        "RBAC",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-05",
+      "name": "Board Creation (Background + Visibility) & Cross-Workspace Guest Sharing",
+      "layers": [
+        "Frontend",
+        "API",
+        "Notifications",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-06",
+      "name": "Kanban Lists CRUD, Color Tints, Collapse, Sort & Position Reorder",
+      "layers": [
+        "Frontend",
+        "API",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-07",
+      "name": "Cards CRUD, Checklists, Attachments Validation, Comments & Cross-List Move",
+      "layers": [
+        "Frontend",
+        "API",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-08",
+      "name": "Automation Engine (Rules, Card/Board Buttons, Scheduled/Due Reports)",
+      "layers": [
+        "Frontend",
+        "API",
+        "Automation Engine",
+        "Notifications",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "WF-09",
+      "name": "Board Alternate Views (Table, Calendar, Dashboard Charts, Timeline) & Filters",
+      "layers": [
+        "Frontend",
+        "UI"
+      ]
+    },
+    {
+      "id": "WF-10",
+      "name": "User Profile Hub (/u/:username/*), Colorblind Mode, Sessions & JSON Exports",
+      "layers": [
+        "Frontend",
+        "API",
+        "File Download",
+        "MongoDB"
+      ]
+    }
+  ]
+}

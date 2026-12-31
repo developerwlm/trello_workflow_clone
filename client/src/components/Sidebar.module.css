@@ -1,0 +1,202 @@
+.sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  padding: 24px 8px 24px 0;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navItem {
+  width: 100%;
+  border: none;
+  border-radius: var(--tb-radius-md);
+  background: transparent;
+  color: var(--tb-text-subtle);
+  font-family: var(--tb-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.navItemActive {
+  background: var(--tb-nav-active-bg);
+  color: var(--tb-primary);
+}
+
+.divider {
+  height: 1px;
+  background: var(--tb-border-subtle);
+  margin: 14px 0;
+}
+
+.workspaceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  font-family: var(--tb-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tb-text-muted);
+}
+
+.addWsBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: transparent;
+  color: var(--tb-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.workspaceBlock {
+  margin-bottom: 4px;
+}
+
+.workspaceToggle {
+  width: 100%;
+  border: none;
+  border-radius: var(--tb-radius-md);
+  background: transparent;
+  padding: 8px 10px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--tb-text);
+  font-family: var(--tb-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workspaceBadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.workspaceName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspaceIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-workspace-green);
+  color: var(--tb-workspace-green-ink);
+  font-family: var(--tb-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.subMenu {
+  padding-left: 14px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subItem {
+  width: 100%;
+  border: none;
+  border-radius: var(--tb-radius-md);
+  background: transparent;
+  color: var(--tb-text-subtle);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.subItemActive {
+  background: var(--tb-nav-active-bg);
+  color: var(--tb-primary);
+  font-weight: 600;
+}
+
+.subItemRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inlineInviteBtn {
+  position: absolute;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: transparent;
+  color: var(--tb-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.subItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countPill {
+  font-family: var(--tb-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navItem:hover,
+  .workspaceToggle:hover,
+  .subItem:hover,
+  .addWsBtn:hover,
+  .inlineInviteBtn:hover {
+    background: var(--tb-bg-hover);
+    color: var(--tb-text-strong);
+  }
+
+  .navItemActive:hover,
+  .subItemActive:hover {
+    background: var(--tb-nav-active-hover);
+    color: var(--tb-action-blue-hover);
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+  }
+}

@@ -1,0 +1,309 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: var(--tb-overlay-scrim);
+  overflow-y: auto;
+}
+
+.anchorBox {
+  position: fixed;
+  z-index: 960;
+}
+
+.editorCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cardEditorSurface {
+  background: var(--tb-bg-surface-elevated);
+  border: 1px solid var(--tb-border-strong);
+  border-radius: var(--tb-radius-card);
+  padding: 10px 12px;
+  box-shadow: var(--tb-shadow-overlay);
+  overflow: hidden;
+}
+
+.coverStrip {
+  height: 28px;
+  margin: -10px -12px 8px;
+}
+
+.labelsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.labelChip {
+  width: 38px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.titleTextarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 4px 6px;
+  border: 1px solid var(--tb-primary);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-surface);
+  color: var(--tb-text-strong);
+  font-family: var(--tb-font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  resize: none;
+}
+
+.badgesRow {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.badgesLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.miniBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+}
+
+.avatars {
+  display: flex;
+  gap: 3px;
+}
+
+.avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #09326C 0%, #0C66E4 100%);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.saveBtn {
+  align-self: flex-start;
+  height: 34px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-action-blue);
+  color: var(--tb-text-inverse);
+  font-family: var(--tb-font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saveBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Floating Action Pills beside card */
+.actionsRail {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: max-content;
+}
+
+.actionsRailRight {
+  left: calc(100% + 10px);
+  align-items: flex-start;
+}
+
+.actionsRailLeft {
+  right: calc(100% + 10px);
+  align-items: flex-end;
+}
+
+.pillWrapper {
+  position: relative;
+}
+
+.actionPill {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--tb-border);
+  border-radius: 6px;
+  background: var(--tb-bg-surface-elevated);
+  color: var(--tb-text-strong);
+  font-family: var(--tb-font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--tb-shadow-overlay);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.subPopoverAnchor {
+  position: absolute;
+  top: -36px;
+  left: 0;
+  z-index: 1200;
+}
+
+.inlinePopover {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 268px;
+  max-width: calc(100vw - 24px);
+  background: var(--tb-bg-surface-elevated);
+  color: var(--tb-text);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-md);
+  box-shadow: var(--tb-shadow-overlay);
+  padding: 12px;
+  z-index: 1200;
+}
+
+.inlinePopHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--tb-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tb-text-strong);
+  margin-bottom: 10px;
+}
+
+.inlinePopClose {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: transparent;
+  color: var(--tb-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.coverGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.coverSwatch {
+  height: 34px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.coverSwatchSelected {
+  box-shadow: 0 0 0 2px var(--tb-bg-surface-elevated), 0 0 0 4px var(--tb-primary);
+}
+
+.inlineForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fieldLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tb-text-subtle);
+}
+
+.fieldControl,
+.fieldTextarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--tb-border-strong);
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-surface-subtle);
+  color: var(--tb-text-strong);
+  font-size: 13px;
+}
+
+.primaryBtn {
+  height: 34px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-action-blue);
+  color: var(--tb-text-inverse);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.secondaryBtn {
+  width: 100%;
+  height: 32px;
+  border: none;
+  border-radius: var(--tb-radius-sm);
+  background: var(--tb-bg-control);
+  color: var(--tb-text-subtle);
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .saveBtn:hover:not(:disabled),
+  .primaryBtn:hover:not(:disabled) {
+    background: var(--tb-action-blue-hover);
+  }
+
+  .actionPill:hover {
+    background: var(--tb-bg-control-hover);
+    transform: translateX(3px);
+  }
+
+  .actionsRailLeft .actionPill:hover {
+    transform: translateX(-3px);
+  }
+
+  .inlinePopClose:hover,
+  .secondaryBtn:hover {
+    background: var(--tb-bg-hover);
+    color: var(--tb-text-strong);
+  }
+}
+
+@media (max-width: 600px) {
+  .actionsRail {
+    position: static;
+    margin-top: 10px;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

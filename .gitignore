@@ -1,0 +1,16 @@
+node_modules/
+qa-testing/node_modules/
+qa-testing/dashboard/dist/
+qa-testing/reports/*.pdf
+qa-testing/screenshots/*.png
+qa-testing/videos/*.webm
+qa-testing/logs/*.log
+.env
+.env.local
+.env.*.local
+client/dist/
+server/coverage/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
