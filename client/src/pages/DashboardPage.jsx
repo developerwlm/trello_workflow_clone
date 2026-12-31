@@ -38,6 +38,7 @@ import { formatShortDueDate } from '../utils/cardHelpers';
 import styles from './DashboardPage.module.css';
 
 const TEMPLATE_CATEGORIES = [
+  'Minimal & Light',
   'Software & CRM',
   'Project Management',
   'Personal & Study',

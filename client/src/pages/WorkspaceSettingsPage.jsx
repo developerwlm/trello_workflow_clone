@@ -22,6 +22,7 @@ import SkylineBackdrop from '../components/SkylineBackdrop';
 import { useToast } from '../context/ToastContext';
 import useAuth from '../hooks/useAuth';
 import { formatRelativeTime, getInitials, isSkylineTheme } from '../utils/boardThemes';
+import { buildWorkspaceExcelBlob } from '../utils/xlsxExport';
 import styles from './WorkspaceSettingsPage.module.css';
 
 function formatHandle(u) {
@@ -377,36 +378,28 @@ export default function WorkspaceSettingsPage() {
         })
       );
 
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        workspace: activeWorkspace
-          ? {
-              name: activeWorkspace.name,
-              shortName: activeWorkspace.shortName,
-              visibility: activeWorkspace.visibility,
-              website: activeWorkspace.website,
-              description: activeWorkspace.description,
-              settings: activeWorkspace.settings,
-            }
-          : { name: 'TaskBoard Workspace' },
-        account: { name: user?.name, username: user?.username, email: user?.email },
-        activeBoards: detailedBoards,
+      const blob = buildWorkspaceExcelBlob({
+        workspace: activeWorkspace,
+        account: user,
+        detailedBoards,
         closedBoards: workspaceClosedBoards,
-      };
-
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {
-        type: 'application/json',
       });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const dateStr = new Date().toISOString().slice(0, 10);
+      const rawSlug = activeWorkspace?.shortName || activeWorkspace?.name || 'workspace';
+      const safeSlug =
+        rawSlug
+          .toLowerCase()
+          .replace(/[^a-z0-9-_]+/g, '-')
+          .replace(/^-|-$/g, '') || 'workspace';
       a.href = url;
-      a.download = `taskboard-${activeWorkspace?.shortName || 'workspace'}-export-${dateStr}.json`;
+      a.download = `taskboard-${safeSlug}-export-${dateStr}.xlsx`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
-      toast.success('Workspace JSON export downloaded');
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast.success('Workspace Excel export downloaded');
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Failed to export workspace'));
     } finally {
@@ -1202,14 +1195,15 @@ export default function WorkspaceSettingsPage() {
         <section aria-label="Workspace export">
           <h1 className={styles.pageTitle}>Export workspace data</h1>
           <p className={styles.sectionSubcopy}>
-            Download a complete JSON snapshot of {activeWorkspace?.name || 'your Workspace'},
-            including active boards, lists, cards, checklists, and attachments.
+            Download a complete Excel workbook (.xlsx) of{' '}
+            {activeWorkspace?.name || 'your Workspace'}, including active boards, lists, cards,
+            checklists, and attachments.
           </p>
 
           <div className={styles.panelBox}>
             <div className={styles.simpleRow}>
               <div>
-                <div className={styles.rowTitle}>Full JSON archive</div>
+                <div className={styles.rowTitle}>Full Excel workbook (.xlsx)</div>
                 <div className={styles.rowMeta}>
                   Includes {workspaceBoards.length} active board(s) and{' '}
                   {workspaceClosedBoards.length} closed board(s).
@@ -1222,7 +1216,7 @@ export default function WorkspaceSettingsPage() {
                 onClick={handleExportWorkspace}
               >
                 <Download size={15} aria-hidden="true" />
-                <span>{exporting ? 'Preparing export...' : 'Download JSON'}</span>
+                <span>{exporting ? 'Preparing Excel...' : 'Download Excel'}</span>
               </button>
             </div>
           </div>

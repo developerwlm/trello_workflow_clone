@@ -7,10 +7,14 @@ export const BOARD_BACKGROUND_PRESETS = [
   'linear-gradient(135deg, #1F845A 0%, #0C3953 100%)',
   'linear-gradient(135deg, #89609E 0%, #4B2A63 100%)',
   'linear-gradient(135deg, #CD5A91 0%, #7F265B 100%)',
+  'linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%)',
+  'linear-gradient(135deg, #FAF3E8 0%, #EBD7BC 100%)',
   '#0079BF',
   '#519839',
   '#B04632',
   '#89609E',
+  '#FFFFFF',
+  '#EFE0C9',
 ];
 
 export const DEFAULT_BOARD_LABELS = [

@@ -32,7 +32,7 @@ const preferencesSchema = new mongoose.Schema(
     customWidgetCards: { type: Boolean, default: false },
     theme: {
       type: String,
-      enum: ['dark', 'light'],
+      enum: ['dark', 'light', 'white', 'sandal'],
       default: 'dark',
     },
   },

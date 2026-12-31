@@ -15,7 +15,12 @@ import cardApi from '../api/cardApi';
 import listApi from '../api/listApi';
 import { getApiErrorMessage } from '../api/axios';
 import { useToast } from '../context/ToastContext';
-import { BOARD_BACKGROUNDS, formatRelativeTime, isSkylineTheme } from '../utils/boardThemes';
+import {
+  BOARD_BACKGROUNDS,
+  formatRelativeTime,
+  isLightBoardBackground,
+  isSkylineTheme,
+} from '../utils/boardThemes';
 import SkylineBackdrop from './SkylineBackdrop';
 import styles from './BoardMenuDrawer.module.css';
 
@@ -305,7 +310,12 @@ export default function BoardMenuDrawer({
                   >
                     {isSkylineTheme(bg.value) && <SkylineBackdrop compact />}
                     {selected && (
-                      <Check size={16} strokeWidth={3} style={{ position: 'relative', zIndex: 2 }} />
+                      <Check
+                        size={16}
+                        strokeWidth={3}
+                        color={isLightBoardBackground(bg.value) ? '#172B4D' : '#FFFFFF'}
+                        style={{ position: 'relative', zIndex: 2 }}
+                      />
                     )}
                   </button>
                 );

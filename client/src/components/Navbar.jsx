@@ -7,11 +7,9 @@ import {
   HelpCircle,
   History,
   LogOut,
-  Moon,
   MoreHorizontal,
   Search,
   Settings,
-  Sun,
   UserCircle,
   X,
 } from 'lucide-react';
@@ -20,7 +18,7 @@ import boardApi from '../api/boardApi';
 import userApi from '../api/userApi';
 import workspaceApi from '../api/workspaceApi';
 import { useNotifications } from '../context/NotificationContext';
-import { useTheme } from '../context/ThemeContext';
+import { clearPendingTheme, setPendingTheme, useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import useAuth from '../hooks/useAuth';
 import { formatRelativeTime, getInitials, isSkylineTheme } from '../utils/boardThemes';
@@ -47,7 +45,7 @@ export default function Navbar({
   workspaces: propWorkspaces,
 }) {
   const { user, setUser, logout } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
+  const { theme, themeOptions, setTheme } = useTheme();
   const shortcutsEnabled = user?.preferences?.keyboardShortcutsEnabled !== false;
   const {
     notifications,
@@ -224,15 +222,16 @@ export default function Navbar({
 
   const profileBase = `/u/${user?.username || 'me'}`;
 
-  async function handleThemeToggle() {
-    const nextTheme = isDark ? 'light' : 'dark';
-    toggleTheme();
+  async function handleSelectTheme(nextTheme) {
+    setTheme(nextTheme);
+    setPendingTheme(nextTheme);
     if (user) {
       try {
         const updated = await userApi.updatePreferences({ theme: nextTheme });
+        clearPendingTheme();
         setUser(updated);
       } catch {
-        // Keep local theme toggle if preference sync fails
+        // Keep local pending theme selection across reloads until backend sync succeeds
       }
     }
   }
@@ -664,15 +663,31 @@ export default function Navbar({
 
               <div style={{ borderTop: '1px solid var(--tb-border)', margin: '4px 0' }} />
 
-              <button
-                type="button"
-                role="menuitem"
-                className={styles.menuItem}
-                onClick={handleThemeToggle}
-              >
-                {isDark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
-                <span>Theme: {isDark ? 'Dark' : 'Light'}</span>
-              </button>
+              <div className={styles.themeMenuBlock} role="group" aria-label="Theme template">
+                <div className={styles.themeMenuLabel}>Theme template</div>
+                <div className={styles.themeChipGrid}>
+                  {themeOptions.map((opt) => {
+                    const active = theme === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={active}
+                        className={`${styles.themeChip} ${active ? styles.themeChipActive : ''}`}
+                        onClick={() => handleSelectTheme(opt.id)}
+                      >
+                        <span
+                          className={styles.themeChipSwatch}
+                          style={{ background: opt.swatch }}
+                          aria-hidden="true"
+                        />
+                        <span>{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <button
                 type="button"

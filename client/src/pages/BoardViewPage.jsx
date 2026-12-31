@@ -32,7 +32,7 @@ import { useNotifications } from '../context/NotificationContext';
 import { useToast } from '../context/ToastContext';
 import useAuth from '../hooks/useAuth';
 import useBoardFilters from '../hooks/useBoardFilters';
-import { isSkylineTheme } from '../utils/boardThemes';
+import { isLightBoardBackground, isSkylineTheme } from '../utils/boardThemes';
 import styles from './BoardViewPage.module.css';
 
 const VALID_VIEWS = ['board', 'table', 'calendar', 'dashboard', 'timeline'];
@@ -1039,6 +1039,7 @@ export default function BoardViewPage() {
   }
 
   const boardBg = board.background || 'linear-gradient(135deg, #0079BF 0%, #0C3953 100%)';
+  const lightBoardCanvas = isLightBoardBackground(boardBg);
   const hasSidePanes = showInboxPane || showPlannerPane;
 
   return (
@@ -1125,7 +1126,12 @@ export default function BoardViewPage() {
             />
 
             {hasActiveFilters && (
-              <div className={styles.filterBanner} role="status">
+              <div
+                className={`${styles.filterBanner} ${
+                  lightBoardCanvas ? styles.filterBannerLight : ''
+                }`}
+                role="status"
+              >
                 <span>
                   Showing {filteredCount} of {cards.length} cards matching active filters (card
                   drag-and-drop paused while filtered)
@@ -1161,8 +1167,8 @@ export default function BoardViewPage() {
                       {...boardDropProvided.droppableProps}
                       onPointerDown={handleCanvasPointerDown}
                       className={`${styles.canvas} ${
-                        isPanningCanvas ? styles.canvasGrabbing : ''
-                      }`}
+                        lightBoardCanvas ? styles.canvasLightSurface : ''
+                      } ${isPanningCanvas ? styles.canvasGrabbing : ''}`}
                       aria-label={`${board.title} lists`}
                     >
                       {lists.map((list, idx) => {
@@ -1256,7 +1262,9 @@ export default function BoardViewPage() {
                       ) : (
                         <button
                           type="button"
-                          className={styles.addListTrigger}
+                          className={`${styles.addListTrigger} ${
+                            lightBoardCanvas ? styles.addListTriggerLight : ''
+                          }`}
                           onClick={() => setAddingList(true)}
                         >
                           <Plus size={16} aria-hidden="true" />

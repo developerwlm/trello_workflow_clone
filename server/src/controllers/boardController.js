@@ -138,6 +138,21 @@ const BOARD_TEMPLATE_PRESETS = {
     { title: 'In Progress', color: 'yellow' },
     { title: 'Done', color: 'green' },
   ],
+  white_template: [
+    { title: 'To Do', color: 'default' },
+    { title: 'In Progress', color: 'blue' },
+    { title: 'Done', color: 'green' },
+  ],
+  sandal_template: [
+    { title: 'To Do', color: 'default' },
+    { title: 'In Progress', color: 'yellow' },
+    { title: 'Done', color: 'green' },
+  ],
+};
+
+const TEMPLATE_DEFAULT_BACKGROUNDS = {
+  white_template: '#FFFFFF',
+  sandal_template: 'linear-gradient(135deg, #FAF3E8 0%, #EBD7BC 100%)',
 };
 
 export const createBoard = asyncHandler(async (req, res) => {
@@ -171,9 +186,11 @@ export const createBoard = asyncHandler(async (req, res) => {
     resolvedWorkspaceId = existingWs._id;
   }
 
+  const resolvedBackground = background || TEMPLATE_DEFAULT_BACKGROUNDS[template] || undefined;
+
   const board = await Board.create({
     title,
-    background: background || undefined,
+    background: resolvedBackground,
     visibility,
     workspace: resolvedWorkspaceId,
     owner: req.user._id,

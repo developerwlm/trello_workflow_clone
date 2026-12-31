@@ -58,7 +58,14 @@ const createBoardSchema = {
       .max(120, 'Board title must be 120 characters or fewer'),
     background: safeBackgroundSchema.optional(),
     template: z
-      .enum(['blank', 'crm_workflow', 'personal_tracker', 'sprint_kanban'])
+      .enum([
+        'blank',
+        'crm_workflow',
+        'personal_tracker',
+        'sprint_kanban',
+        'white_template',
+        'sandal_template',
+      ])
       .optional(),
     visibility: z.enum(['private', 'workspace', 'public']).optional(),
     workspaceId: z.string().trim().optional(),

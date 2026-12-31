@@ -20,7 +20,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { CARD_TEMPLATES, getInitials } from '../utils/boardThemes';
+import { CARD_TEMPLATES, getInitials, isLightBoardBackground } from '../utils/boardThemes';
 import FilterPopover from './FilterPopover';
 import styles from './BoardHeader.module.css';
 
@@ -133,9 +133,10 @@ export default function BoardHeader({
   const extraCount = members.length - visibleMembers.length;
   const activeViewMeta = VIEW_OPTIONS.find((v) => v.id === viewMode) || VIEW_OPTIONS[0];
   const ActiveViewIcon = activeViewMeta.icon;
+  const lightCanvas = isLightBoardBackground(board?.background);
 
   return (
-    <div className={styles.header}>
+    <div className={`${styles.header} ${lightCanvas ? styles.headerLight : ''}`}>
       <div className={styles.left}>
         <div className={styles.leftTitleGroup}>
           {onBack && (

@@ -37,9 +37,33 @@ export const BOARD_BACKGROUNDS = [
     value: 'linear-gradient(135deg, #89609E 0%, #4B2A63 100%)',
   },
   {
+    id: 'white-template',
+    label: 'White Template',
+    value: '#FFFFFF',
+    isLightSurface: true,
+  },
+  {
+    id: 'sandal-template',
+    label: 'Sandal Template',
+    value: 'linear-gradient(135deg, #FAF3E8 0%, #EBD7BC 100%)',
+    isLightSurface: true,
+  },
+  {
     id: 'berry-gradient',
     label: 'Berry Rose Gradient',
     value: 'linear-gradient(135deg, #CD5A91 0%, #7F265B 100%)',
+  },
+  {
+    id: 'soft-white-gradient',
+    label: 'Soft White Gradient',
+    value: 'linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%)',
+    isLightSurface: true,
+  },
+  {
+    id: 'classic-sandal',
+    label: 'Warm Sandal',
+    value: '#EFE0C9',
+    isLightSurface: true,
   },
   {
     id: 'midnight-slate',
@@ -57,6 +81,28 @@ export const BOARD_BACKGROUNDS = [
     value: '#519839',
   },
 ];
+
+function getHexLuminance(hex) {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return 0;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return 0.299 * r + 0.587 * g + 0.114 * b;
+}
+
+export function isLightBoardBackground(background = '') {
+  const normalized = String(background).trim();
+  if (!normalized) return false;
+  if (BOARD_BACKGROUNDS.some((bg) => bg.isLightSurface && bg.value === normalized)) {
+    return true;
+  }
+  const hexMatches = normalized.match(/#[0-9A-Fa-f]{6}/g);
+  if (!hexMatches || hexMatches.length === 0) return false;
+  const avgLum =
+    hexMatches.reduce((sum, hex) => sum + getHexLuminance(hex), 0) / hexMatches.length;
+  return avgLum >= 185;
+}
 
 export function isSkylineTheme(background = '') {
   const normalized = String(background).trim();
@@ -100,6 +146,22 @@ export const BOARD_TEMPLATES = [
     lists: ['To Do', 'Doing', 'Code Review', 'Testing', 'Done'],
   },
   {
+    id: 'white-template',
+    title: 'White Template',
+    category: 'Minimal & Light',
+    description: 'Full pure-white board workspace with To Do, In Progress, and Done lists.',
+    background: '#FFFFFF',
+    lists: ['To Do', 'In Progress', 'Done'],
+  },
+  {
+    id: 'sandal-template',
+    title: 'Sandal Template',
+    category: 'Minimal & Light',
+    description: 'Warm sandal-toned board workspace with To Do, In Progress, and Done lists.',
+    background: 'linear-gradient(135deg, #FAF3E8 0%, #EBD7BC 100%)',
+    lists: ['To Do', 'In Progress', 'Done'],
+  },
+  {
     id: 'sprint-kanban',
     title: 'Agile Sprint Kanban',
     category: 'Project Management',
@@ -120,7 +182,7 @@ export const BOARD_TEMPLATES = [
     title: 'Product & Design Pipeline',
     category: 'Design & Product',
     description: 'Coordinate discovery research, wireframes, design review, and engineering handoff.',
-    background: BOARD_BACKGROUNDS[7].value,
+    background: BOARD_BACKGROUNDS[9].value,
     lists: ['Discovery', 'Wireframes', 'Design Critique', 'Ready for Dev', 'Live'],
   },
   {

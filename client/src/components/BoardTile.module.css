@@ -32,6 +32,7 @@
   padding: 2px 6px;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(23, 43, 77, 0.14);
   color: #172B4D;
   font-size: 10px;
   font-weight: 800;

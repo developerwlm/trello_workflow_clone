@@ -1,7 +1,13 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import authApi from '../api/authApi';
+import userApi from '../api/userApi';
 import { registerSessionExpiredHandler } from '../api/axios';
-import { useTheme } from './ThemeContext';
+import {
+  clearPendingTheme,
+  getPendingTheme,
+  normalizeTheme,
+  useTheme,
+} from './ThemeContext';
 
 export const AuthContext = createContext(null);
 
@@ -13,8 +19,25 @@ export function AuthProvider({ children }) {
 
   const syncUserTheme = useCallback(
     (u) => {
-      const prefTheme = u?.preferences?.theme;
-      if (prefTheme === 'light' || prefTheme === 'dark') {
+      const pending = getPendingTheme();
+      if (pending) {
+        setTheme(pending);
+        if (u) {
+          userApi
+            .updatePreferences({ theme: pending })
+            .then((updated) => {
+              clearPendingTheme();
+              setUser(updated);
+            })
+            .catch(() => {
+              // Keep local pending theme active across reloads until backend sync succeeds
+            });
+        }
+        return;
+      }
+
+      const prefTheme = normalizeTheme(u?.preferences?.theme);
+      if (prefTheme) {
         setTheme(prefTheme);
       }
     },
@@ -109,6 +132,7 @@ export function AuthProvider({ children }) {
   );
 
   const logout = useCallback(async () => {
+    clearPendingTheme();
     try {
       await authApi.logout();
     } finally {

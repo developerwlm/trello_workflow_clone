@@ -441,3 +441,71 @@
     justify-content: flex-end;
   }
 }
+
+.headerLight {
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom-color: rgba(23, 43, 77, 0.12);
+  color: #172B4D;
+}
+
+.headerLight .backBtn,
+.headerLight .viewsBtn,
+.headerLight .boardButtonPill {
+  background: rgba(23, 43, 77, 0.08);
+  border-color: rgba(23, 43, 77, 0.16);
+  color: #172B4D;
+}
+
+.headerLight .viewsBtnActive,
+.headerLight .filterBtnActive {
+  background: #172B4D;
+  color: #FFFFFF;
+}
+
+.headerLight .filterBtnActive .filterClearQuick {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.headerLight .titleBtn,
+.headerLight .iconBtn,
+.headerLight .filterBtn,
+.headerLight .menuBtn {
+  color: #172B4D;
+}
+
+.headerLight .iconBtnActive {
+  background: rgba(23, 43, 77, 0.14);
+}
+
+.headerLight .starActive {
+  color: #CF9F02;
+}
+
+.headerLight .memberAvatar {
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+.headerLight .shareBtn {
+  background: #172B4D;
+  color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .headerLight .titleBtn:hover,
+  .headerLight .iconBtn:hover,
+  .headerLight .menuBtn:hover,
+  .headerLight .filterBtn:hover,
+  .headerLight .viewsBtn:hover,
+  .headerLight .backBtn:hover,
+  .headerLight .boardButtonPill:hover {
+    background: rgba(23, 43, 77, 0.14);
+  }
+
+  .headerLight .shareBtn:hover,
+  .headerLight .viewsBtnActive:hover,
+  .headerLight .filterBtnActive:hover {
+    background: #091E42;
+    color: #FFFFFF;
+  }
+}

@@ -180,6 +180,7 @@
   width: 40px;
   height: 30px;
   border-radius: 4px;
+  border: 1px solid var(--tb-border-subtle);
   flex-shrink: 0;
 }
 
@@ -388,6 +389,7 @@
   width: 210px;
   height: 120px;
   border-radius: var(--tb-radius-md);
+  border: 1px solid var(--tb-border-subtle);
   padding: 12px 14px;
   box-shadow: var(--tb-shadow-raised);
   display: flex;
@@ -412,6 +414,15 @@
   height: 8px;
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.24);
+}
+
+.previewBoardLight .previewCol {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.previewBoardLight .previewBar {
+  background: #E2E8F0;
 }
 
 .previewBarShort {
@@ -442,7 +453,7 @@
   position: relative;
   overflow: hidden;
   height: 32px;
-  border: none;
+  border: 1px solid var(--tb-border-subtle);
   border-radius: var(--tb-radius-sm);
   cursor: pointer;
   display: grid;

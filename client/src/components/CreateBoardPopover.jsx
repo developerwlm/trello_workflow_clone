@@ -20,6 +20,7 @@ import { useToast } from '../context/ToastContext';
 import {
   BOARD_BACKGROUNDS,
   BOARD_TEMPLATES,
+  isLightBoardBackground,
   isSkylineTheme,
 } from '../utils/boardThemes';
 import SkylineBackdrop from './SkylineBackdrop';
@@ -319,7 +320,12 @@ export default function CreateBoardPopover({
         {mode === 'create' && (
           <>
             <div className={styles.previewWrap} aria-hidden="true">
-              <div className={styles.previewBoard} style={{ background }}>
+              <div
+                className={`${styles.previewBoard} ${
+                  isLightBoardBackground(background) ? styles.previewBoardLight : ''
+                }`}
+                style={{ background }}
+              >
                 {isSkylineTheme(background) && <SkylineBackdrop compact />}
                 <div className={styles.previewCol}>
                   <div className={styles.previewBar} />
@@ -354,7 +360,12 @@ export default function CreateBoardPopover({
                     >
                       {isSkylineTheme(swatch.value) && <SkylineBackdrop compact />}
                       {selected && (
-                        <Check size={14} strokeWidth={3} style={{ position: 'relative', zIndex: 2 }} />
+                        <Check
+                          size={14}
+                          strokeWidth={3}
+                          color={isLightBoardBackground(swatch.value) ? '#172B4D' : '#FFFFFF'}
+                          style={{ position: 'relative', zIndex: 2 }}
+                        />
                       )}
                     </button>
                   );
@@ -394,6 +405,7 @@ export default function CreateBoardPopover({
                             <Check
                               size={13}
                               strokeWidth={3}
+                              color={isLightBoardBackground(swatch.value) ? '#172B4D' : '#FFFFFF'}
                               style={{ position: 'relative', zIndex: 2 }}
                             />
                           )}

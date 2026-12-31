@@ -108,6 +108,7 @@
   width: 32px;
   height: 22px;
   border-radius: 4px;
+  border: 1px solid var(--tb-border-subtle);
   flex-shrink: 0;
 }
 
@@ -521,7 +522,7 @@
   position: absolute;
   top: 40px;
   right: 0;
-  width: 256px;
+  width: 268px;
   background: var(--tb-bg-surface-elevated);
   color: var(--tb-text);
   border-radius: var(--tb-radius-md);
@@ -608,6 +609,55 @@
   border: 1px solid var(--tb-labs-border);
 }
 
+.themeMenuBlock {
+  padding: 6px 14px 8px;
+}
+
+.themeMenuLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tb-text-muted);
+  margin-bottom: 6px;
+}
+
+.themeChipGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.themeChip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: var(--tb-radius-sm);
+  border: 1px solid var(--tb-border);
+  background: var(--tb-bg-surface-subtle);
+  color: var(--tb-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.themeChipActive {
+  border-color: var(--tb-primary);
+  background: var(--tb-nav-active-bg);
+  color: var(--tb-primary);
+}
+
+.themeChipSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--tb-border-strong);
+  flex-shrink: 0;
+}
+
 .mobileSearchDrawer {
   background: var(--tb-navbar-dark);
   border-bottom: 1px solid var(--tb-border);
@@ -651,7 +701,8 @@
 
   .boardsPopoverItem:hover,
   .menuItem:hover,
-  .notifItem:hover {
+  .notifItem:hover,
+  .themeChip:hover {
     background: var(--tb-bg-hover);
     text-decoration: none;
   }

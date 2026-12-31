@@ -251,3 +251,227 @@
   --tb-warning: #946F00;
   --tb-warning-bg: #FFF7D6;
 }
+
+:root[data-theme='white'] {
+  color-scheme: light;
+  --tb-bg-app: #FFFFFF;
+  --tb-bg-surface: #FFFFFF;
+  --tb-bg-surface-elevated: #FFFFFF;
+  --tb-bg-surface-subtle: #FFFFFF;
+  --tb-bg-control: #F8FAFC;
+  --tb-bg-control-hover: #F1F5F9;
+  --tb-bg-list: #FFFFFF;
+  --tb-bg-hover: rgba(15, 23, 42, 0.05);
+  --tb-bg-active: rgba(15, 23, 42, 0.11);
+
+  --tb-primary: #0065FF;
+  --tb-brand-blue: #0065FF;
+  --tb-dark-blue: #0747A6;
+  --tb-action-blue: #0065FF;
+  --tb-action-blue-hover: #0052CC;
+  --tb-nav-active-bg: #EBF3FF;
+  --tb-nav-active-hover: #D6E6FF;
+  --tb-navbar-bg: #FFFFFF;
+  --tb-navbar-dark: #FFFFFF;
+  --tb-workspace-green: #1F845A;
+  --tb-workspace-green-ink: #FFFFFF;
+
+  --tb-text: #0F172A;
+  --tb-text-strong: #091E42;
+  --tb-text-subtle: #475569;
+  --tb-text-muted: #64748B;
+  --tb-text-inverse: #FFFFFF;
+
+  --tb-border: #DCE3EC;
+  --tb-border-subtle: rgba(15, 23, 42, 0.12);
+  --tb-border-strong: rgba(15, 23, 42, 0.2);
+
+  --tb-focus-ring: 0 0 0 2px #0065FF;
+  --tb-shadow-raised: 0 1px 3px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --tb-shadow-overlay: 0 10px 24px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --tb-shadow-drag: 0 14px 28px rgba(15, 23, 42, 0.18), 0 0 0 1.5px #0065FF;
+
+  /* Surface & Scroll Tokens (White) */
+  --tb-overlay-scrim: rgba(15, 23, 42, 0.45);
+  --tb-dock-bg: rgba(255, 255, 255, 0.96);
+  --tb-dock-border: #E2E8F0;
+  --tb-dock-divider: #E2E8F0;
+  --tb-dock-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  --tb-view-panel-bg: rgba(255, 255, 255, 0.98);
+  --tb-collapsed-list-bg: #FFFFFF;
+  --tb-collapsed-list-hover: #F8FAFC;
+  --tb-quick-edit-bg: rgba(255, 255, 255, 0.95);
+  --tb-scrollbar-thumb: rgba(15, 23, 42, 0.2);
+  --tb-scrollbar-thumb-hover: rgba(15, 23, 42, 0.35);
+  --tb-selection-bg: #D6E6FF;
+  --tb-selection-ink: #091E42;
+  --tb-tile-hover-shadow: 0 4px 12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.14);
+  --tb-split-pane-border: #E2E8F0;
+
+  /* Inbox Split Pane (White) */
+  --tb-inbox-bg: #FFFFFF;
+  --tb-inbox-border: #E2E8F0;
+  --tb-inbox-ink: #0F172A;
+  --tb-inbox-ink-strong: #091E42;
+  --tb-inbox-ink-muted: #475569;
+  --tb-inbox-input-bg: #FFFFFF;
+  --tb-inbox-input-border: #CBD5E1;
+  --tb-inbox-placeholder: #64748B;
+  --tb-inbox-filter-bg: #FFFFFF;
+  --tb-inbox-filter-border: #CBD5E1;
+  --tb-inbox-tab-bg: rgba(15, 23, 42, 0.05);
+  --tb-inbox-tab-ink: #475569;
+  --tb-inbox-tab-active-bg: #FFFFFF;
+  --tb-inbox-tab-active-ink: #0065FF;
+  --tb-inbox-card-bg: #FFFFFF;
+  --tb-inbox-card-hover-bg: #F8FAFC;
+  --tb-inbox-card-border: #E2E8F0;
+  --tb-inbox-card-hover-border: #0065FF;
+  --tb-inbox-footer-border: rgba(15, 23, 42, 0.1);
+  --tb-inbox-btn-active-bg: rgba(15, 23, 42, 0.1);
+
+  /* Status Badges & Accents (White) */
+  --tb-status-overdue-bg: #FEE2E2;
+  --tb-status-overdue-ink: #B91C1C;
+  --tb-status-soon-bg: #FEF3C7;
+  --tb-status-soon-ink: #92400E;
+  --tb-status-complete-bg: #DCFCE7;
+  --tb-status-complete-ink: #166534;
+
+  --tb-labs-bg: #FEF9C3;
+  --tb-labs-ink: #854D0E;
+  --tb-labs-border: #FACC15;
+  --tb-premium-ink: #5E4DB2;
+  --tb-premium-border: rgba(94, 77, 178, 0.4);
+
+  --tb-list-yellow: #FEF3C7;
+  --tb-list-green: #DCFCE7;
+  --tb-list-blue: #DBEAFE;
+  --tb-list-purple: #EDE9FE;
+  --tb-list-orange: #FFEDD5;
+  --tb-list-red: #FEE2E2;
+  --tb-list-teal: #CCFBF1;
+  --tb-list-gray: #E2E8F0;
+
+  --tb-danger: #DC2626;
+  --tb-danger-solid: #DC2626;
+  --tb-danger-bg: #FEE2E2;
+  --tb-danger-border: #FCA5A5;
+  --tb-success: #16A34A;
+  --tb-success-bg: #DCFCE7;
+  --tb-success-border: rgba(22, 163, 74, 0.38);
+  --tb-warning: #B45309;
+  --tb-warning-bg: #FEF3C7;
+}
+
+:root[data-theme='sandal'] {
+  color-scheme: light;
+  --tb-bg-app: #F7EFE4;
+  --tb-bg-surface: #FFFBF5;
+  --tb-bg-surface-elevated: #FFFDF9;
+  --tb-bg-surface-subtle: #F2E7D6;
+  --tb-bg-control: #EADBC7;
+  --tb-bg-control-hover: #DFCCB3;
+  --tb-bg-list: #FFFFFF;
+  --tb-bg-hover: rgba(92, 61, 30, 0.07);
+  --tb-bg-active: rgba(92, 61, 30, 0.14);
+
+  --tb-primary: #9A5B13;
+  --tb-brand-blue: #A16207;
+  --tb-dark-blue: #6F420B;
+  --tb-action-blue: #9A5B13;
+  --tb-action-blue-hover: #7C470D;
+  --tb-nav-active-bg: #F3DEC0;
+  --tb-nav-active-hover: #EAD0AB;
+  --tb-navbar-bg: #F3E6D3;
+  --tb-navbar-dark: #F3E6D3;
+  --tb-workspace-green: #8C5A2B;
+  --tb-workspace-green-ink: #FFFDF9;
+
+  --tb-text: #3B2818;
+  --tb-text-strong: #2A1B0E;
+  --tb-text-subtle: #664D36;
+  --tb-text-muted: #846A50;
+  --tb-text-inverse: #FFFFFF;
+
+  --tb-border: #DFCCB3;
+  --tb-border-subtle: rgba(74, 48, 22, 0.12);
+  --tb-border-strong: rgba(74, 48, 22, 0.24);
+
+  --tb-focus-ring: 0 0 0 2px #A16207;
+  --tb-shadow-raised: 0 1px 2px rgba(74, 48, 22, 0.12), 0 0 0 1px rgba(74, 48, 22, 0.1);
+  --tb-shadow-overlay: 0 10px 24px rgba(59, 40, 24, 0.16), 0 0 0 1px rgba(74, 48, 22, 0.14);
+  --tb-shadow-drag: 0 14px 28px rgba(59, 40, 24, 0.22), 0 0 0 1.5px #9A5B13;
+
+  /* Surface & Scroll Tokens (Sandal) */
+  --tb-overlay-scrim: rgba(42, 27, 14, 0.45);
+  --tb-dock-bg: rgba(255, 251, 245, 0.94);
+  --tb-dock-border: #DFCCB3;
+  --tb-dock-divider: #DFCCB3;
+  --tb-dock-shadow: 0 8px 24px rgba(59, 40, 24, 0.16), 0 0 0 1px rgba(74, 48, 22, 0.08);
+  --tb-view-panel-bg: rgba(255, 251, 245, 0.97);
+  --tb-collapsed-list-bg: #FFFFFF;
+  --tb-collapsed-list-hover: #F8FAFC;
+  --tb-quick-edit-bg: rgba(255, 251, 245, 0.94);
+  --tb-scrollbar-thumb: rgba(92, 61, 30, 0.24);
+  --tb-scrollbar-thumb-hover: rgba(92, 61, 30, 0.38);
+  --tb-selection-bg: #F3DEC0;
+  --tb-selection-ink: #2A1B0E;
+  --tb-tile-hover-shadow: 0 4px 12px rgba(74, 48, 22, 0.16), 0 0 0 1px rgba(154, 91, 19, 0.28);
+  --tb-split-pane-border: #DFCCB3;
+
+  /* Inbox Split Pane (Sandal) */
+  --tb-inbox-bg: linear-gradient(180deg, #F5EADA 0%, #EAD9C0 100%);
+  --tb-inbox-border: #D9C1A0;
+  --tb-inbox-ink: #3B2818;
+  --tb-inbox-ink-strong: #2A1B0E;
+  --tb-inbox-ink-muted: #664D36;
+  --tb-inbox-input-bg: #FFFDF9;
+  --tb-inbox-input-border: #D6BE9C;
+  --tb-inbox-placeholder: #846A50;
+  --tb-inbox-filter-bg: #FFFDF9;
+  --tb-inbox-filter-border: #D6BE9C;
+  --tb-inbox-tab-bg: rgba(92, 61, 30, 0.07);
+  --tb-inbox-tab-ink: #664D36;
+  --tb-inbox-tab-active-bg: #FFFDF9;
+  --tb-inbox-tab-active-ink: #9A5B13;
+  --tb-inbox-card-bg: #FFFDF9;
+  --tb-inbox-card-hover-bg: #FAF2E6;
+  --tb-inbox-card-border: #DFCCB3;
+  --tb-inbox-card-hover-border: #9A5B13;
+  --tb-inbox-footer-border: rgba(74, 48, 22, 0.12);
+  --tb-inbox-btn-active-bg: rgba(92, 61, 30, 0.14);
+
+  /* Status Badges & Accents (Sandal) */
+  --tb-status-overdue-bg: #FCE7E3;
+  --tb-status-overdue-ink: #A62B1D;
+  --tb-status-soon-bg: #FDECC8;
+  --tb-status-soon-ink: #7F530B;
+  --tb-status-complete-bg: #E2F3E4;
+  --tb-status-complete-ink: #1F6342;
+
+  --tb-labs-bg: #FBE9C4;
+  --tb-labs-ink: #7C470D;
+  --tb-labs-border: #D99B38;
+  --tb-premium-ink: #7A4B2A;
+  --tb-premium-border: rgba(122, 75, 42, 0.4);
+
+  --tb-list-yellow: #F5E1B0;
+  --tb-list-green: #DCEAD4;
+  --tb-list-blue: #D7E3ED;
+  --tb-list-purple: #E6D9EA;
+  --tb-list-orange: #F6D8BC;
+  --tb-list-red: #F2CFC9;
+  --tb-list-teal: #D2E8E2;
+  --tb-list-gray: #E2D6C5;
+
+  --tb-danger: #B42B1C;
+  --tb-danger-solid: #B93829;
+  --tb-danger-bg: #FCE7E3;
+  --tb-danger-border: #ECA69B;
+  --tb-success: #256D47;
+  --tb-success-bg: #E2F3E4;
+  --tb-success-border: rgba(37, 109, 71, 0.38);
+  --tb-warning: #8A580B;
+  --tb-warning-bg: #FBE9C4;
+}

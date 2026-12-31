@@ -74,6 +74,49 @@
   user-select: none;
 }
 
+.canvasLightSurface {
+  --tb-bg-list: #FFFFFF;
+  --tb-collapsed-list-bg: #FFFFFF;
+  --tb-collapsed-list-hover: #F8FAFC;
+  --tb-bg-surface: #FFFFFF;
+  --tb-bg-surface-elevated: #FFFFFF;
+  --tb-bg-surface-subtle: #F8FAFC;
+  --tb-bg-control: #F1F5F9;
+  --tb-bg-control-hover: #E2E8F0;
+  --tb-bg-hover: rgba(15, 23, 42, 0.06);
+  --tb-bg-active: rgba(15, 23, 42, 0.12);
+  --tb-primary: #0065FF;
+  --tb-action-blue: #0065FF;
+  --tb-action-blue-hover: #0052CC;
+  --tb-nav-active-bg: #EBF3FF;
+  --tb-focus-ring: 0 0 0 2px #0065FF;
+  --tb-text: #0F172A;
+  --tb-text-strong: #091E42;
+  --tb-text-subtle: #475569;
+  --tb-text-muted: #64748B;
+  --tb-text-inverse: #FFFFFF;
+  --tb-border: #DCE3EC;
+  --tb-border-subtle: rgba(15, 23, 42, 0.12);
+  --tb-border-strong: rgba(15, 23, 42, 0.2);
+  --tb-shadow-raised: 0 1px 3px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --tb-shadow-overlay: 0 10px 24px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --tb-quick-edit-bg: rgba(255, 255, 255, 0.95);
+  --tb-list-yellow: #FEF3C7;
+  --tb-list-green: #DCFCE7;
+  --tb-list-blue: #DBEAFE;
+  --tb-list-purple: #EDE9FE;
+  --tb-list-orange: #FFEDD5;
+  --tb-list-red: #FEE2E2;
+  --tb-list-teal: #CCFBF1;
+  --tb-list-gray: #E2E8F0;
+  --tb-status-overdue-bg: #FEE2E2;
+  --tb-status-overdue-ink: #B91C1C;
+  --tb-status-soon-bg: #FEF3C7;
+  --tb-status-soon-ink: #92400E;
+  --tb-status-complete-bg: #DCFCE7;
+  --tb-status-complete-ink: #166534;
+}
+
 .filterBanner {
   position: relative;
   z-index: 1;
@@ -99,6 +142,17 @@
   cursor: pointer;
 }
 
+.filterBannerLight {
+  background: rgba(255, 255, 255, 0.88);
+  color: #172B4D;
+  border-bottom: 1px solid rgba(23, 43, 77, 0.12);
+}
+
+.filterBannerLight .filterBannerBtn {
+  background: rgba(23, 43, 77, 0.1);
+  color: #172B4D;
+}
+
 .addListTrigger {
   width: var(--tb-list-width);
   height: 44px;
@@ -119,11 +173,17 @@
   transition: background-color 0.15s ease;
 }
 
+.addListTriggerLight {
+  border-color: rgba(23, 43, 77, 0.16);
+  background: rgba(23, 43, 77, 0.08);
+  color: #172B4D;
+}
+
 .addListForm {
   width: var(--tb-list-width);
   flex-shrink: 0;
   background: var(--tb-bg-list);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--tb-border-subtle);
   border-radius: var(--tb-radius-lg);
   padding: 8px;
   box-shadow: var(--tb-shadow-overlay);
@@ -453,6 +513,11 @@
   .filterBannerBtn:hover,
   .addListTrigger:hover {
     background: rgba(255, 255, 255, 0.28);
+  }
+
+  .filterBannerLight .filterBannerBtn:hover,
+  .addListTriggerLight:hover {
+    background: rgba(23, 43, 77, 0.14);
   }
 
   .addListSubmit:hover:not(:disabled),

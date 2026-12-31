@@ -63,7 +63,7 @@ const updatePreferencesSchema = {
       keyboardShortcutsEnabled: z.boolean().optional(),
       labsEnabled: z.boolean().optional(),
       customWidgetCards: z.boolean().optional(),
-      theme: z.enum(['dark', 'light']).optional(),
+      theme: z.enum(['dark', 'light', 'white', 'sandal']).optional(),
     })
     .refine((data) => Object.keys(data).length > 0, {
       message: 'At least one preference must be provided',

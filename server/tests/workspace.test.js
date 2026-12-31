@@ -204,4 +204,55 @@ describe('Workspaces, Board Visibility & Global Search Integration Tests', () =>
     assert.equal(notifsRes.status, 200);
     assert.ok(notifsRes.body.notifications.some((n) => n.type === 'board_invite'));
   });
+
+  it('creates white_template & sandal_template boards with To Do / In Progress / Done lists and persists white & sandal UI themes', async () => {
+    const { agent } = await registerAgent('Theme Tester', 'themes@example.com');
+
+    const whiteBoardRes = await agent.post('/api/boards').send({
+      title: 'Clean White Board',
+      template: 'white_template',
+    });
+    assert.equal(whiteBoardRes.status, 201);
+    assert.equal(whiteBoardRes.body.board.background, '#FFFFFF');
+
+    const whiteListsRes = await agent.get(`/api/boards/${whiteBoardRes.body.board._id}/lists`);
+    assert.equal(whiteListsRes.status, 200);
+    assert.deepEqual(
+      whiteListsRes.body.lists.map((l) => l.title),
+      ['To Do', 'In Progress', 'Done']
+    );
+
+    const sandalBoardRes = await agent.post('/api/boards').send({
+      title: 'Warm Sandal Board',
+      template: 'sandal_template',
+    });
+    assert.equal(sandalBoardRes.status, 201);
+    assert.equal(
+      sandalBoardRes.body.board.background,
+      'linear-gradient(135deg, #FAF3E8 0%, #EBD7BC 100%)'
+    );
+
+    const sandalListsRes = await agent.get(`/api/boards/${sandalBoardRes.body.board._id}/lists`);
+    assert.equal(sandalListsRes.status, 200);
+    assert.deepEqual(
+      sandalListsRes.body.lists.map((l) => l.title),
+      ['To Do', 'In Progress', 'Done']
+    );
+
+    const prefWhiteRes = await agent
+      .patch('/api/users/me/preferences')
+      .send({ theme: 'white' });
+    assert.equal(prefWhiteRes.status, 200);
+    assert.equal(prefWhiteRes.body.user.preferences.theme, 'white');
+
+    const prefSandalRes = await agent
+      .patch('/api/users/me/preferences')
+      .send({ theme: 'sandal' });
+    assert.equal(prefSandalRes.status, 200);
+    assert.equal(prefSandalRes.body.user.preferences.theme, 'sandal');
+
+    const meRes = await agent.get('/api/auth/me');
+    assert.equal(meRes.status, 200);
+    assert.equal(meRes.body.user.preferences.theme, 'sandal');
+  });
 });
