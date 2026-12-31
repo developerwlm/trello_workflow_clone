@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "TaskBoard MERN CRM & Enterprise Zero-Trust Security Gateway",
+  "main": "server/src/server.js",
   "engines": {
     "node": ">=20.0.0"
   },
