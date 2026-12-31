@@ -12,8 +12,14 @@ process.env.CLIENT_URL = 'http://localhost:5173';
 
 const { default: createApp } = await import('../src/app.js');
 const { connectDB, disconnectDB } = await import('../src/config/db.js');
+const { default: env } = await import('../src/config/env.js');
 const { findOrLinkGoogleUser } = await import('../src/config/passport.js');
 const { default: User } = await import('../src/models/User.js');
+const {
+  __setTestTransporter,
+  resetEmailTransporter,
+  verifyEmailTransport,
+} = await import('../src/utils/email.js');
 const { generateResetToken, hashToken } = await import('../src/utils/tokens.js');
 
 const app = createApp();
@@ -24,6 +30,8 @@ describe('Phase 1: Auth & Security Integration Tests', () => {
   });
 
   beforeEach(async () => {
+    __setTestTransporter(null);
+    resetEmailTransporter();
     await mongoose.connection.db.dropDatabase();
     await User.syncIndexes();
   });
@@ -248,5 +256,115 @@ describe('Phase 1: Auth & Security Integration Tests', () => {
 
     const refreshAfterLogout = await agent.post('/api/auth/refresh');
     assert.equal(refreshAfterLogout.status, 401);
+  });
+
+  it('delivers password reset email link end-to-end and revokes prior access tokens on reset', async () => {
+    const loginAgent = request.agent(app);
+    await loginAgent.post('/api/auth/register').send({
+      name: 'Frank Mailer',
+      email: 'frank@example.com',
+      password: 'InitialPassword1',
+    });
+
+    const sentMessages = [];
+    __setTestTransporter({
+      verify: async () => true,
+      sendMail: async (mail) => {
+        sentMessages.push(mail);
+        return { messageId: '<msg-1@taskboard.test>', accepted: [mail.to], rejected: [] };
+      },
+    });
+
+    const verifyRes = await verifyEmailTransport();
+    assert.equal(verifyRes.configured, true);
+    assert.equal(verifyRes.verified, true);
+
+    const prevTtl = env.passwordResetTtlMinutes;
+    env.passwordResetTtlMinutes = 30;
+    let forgotRes;
+    try {
+      forgotRes = await request(app).post('/api/auth/forgot-password').send({
+        email: 'frank@example.com',
+      });
+    } finally {
+      env.passwordResetTtlMinutes = prevTtl;
+    }
+    assert.equal(forgotRes.status, 200);
+    assert.equal(sentMessages.length, 1);
+    assert.equal(sentMessages[0].to, 'frank@example.com');
+    assert.match(sentMessages[0].subject, /Reset your TaskBoard password/i);
+    assert.match(sentMessages[0].text, /30 minutes/);
+    assert.match(sentMessages[0].html, /30 minutes/);
+
+    const urlMatch = sentMessages[0].text.match(
+      /http:\/\/localhost:5173\/reset-password\?token=([a-f0-9]+)/
+    );
+    assert.ok(urlMatch, 'Reset email should contain a valid reset URL with token');
+    const extractedToken = decodeURIComponent(urlMatch[1]);
+
+    const resetRes = await request(app).post('/api/auth/reset-password').send({
+      token: extractedToken,
+      password: 'UpdatedPassword2!',
+    });
+    assert.equal(resetRes.status, 200);
+
+    // Prior access token AND refresh token are both invalidated
+    const oldMe = await loginAgent.get('/api/auth/me');
+    assert.equal(oldMe.status, 401);
+
+    const oldRefresh = await loginAgent.post('/api/auth/refresh');
+    assert.equal(oldRefresh.status, 401);
+
+    // Token cannot be reused
+    const reuseToken = await request(app).post('/api/auth/reset-password').send({
+      token: extractedToken,
+      password: 'UpdatedPassword3!',
+    });
+    assert.equal(reuseToken.status, 400);
+  });
+
+  it('rolls back reset token when SMTP delivery fails and fails fast when unconfigured in prod', async () => {
+    await request(app).post('/api/auth/register').send({
+      name: 'Grace Rollback',
+      email: 'grace@example.com',
+      password: 'Password123!',
+    });
+
+    __setTestTransporter({
+      verify: async () => false,
+      sendMail: async () => {
+        throw new Error('SMTP connection refused');
+      },
+    });
+
+    const failedRes = await request(app).post('/api/auth/forgot-password').send({
+      email: 'grace@example.com',
+    });
+    assert.equal(failedRes.status, 503);
+
+    const userAfterFailure = await User.findOne({ email: 'grace@example.com' }).select(
+      '+resetPasswordTokenHash +resetPasswordExpiresAt'
+    );
+    assert.equal(userAfterFailure.resetPasswordTokenHash, null);
+    assert.equal(userAfterFailure.resetPasswordExpiresAt, null);
+
+    __setTestTransporter(null);
+    const prevIsProd = env.isProd;
+    const prevHost = env.smtp.host;
+    const prevService = env.smtp.service;
+    try {
+      env.isProd = true;
+      env.smtp.host = '';
+      env.smtp.service = '';
+
+      const prodUnconfigured = await request(app).post('/api/auth/forgot-password').send({
+        email: 'grace@example.com',
+      });
+      assert.equal(prodUnconfigured.status, 503);
+    } finally {
+      env.isProd = prevIsProd;
+      env.smtp.host = prevHost;
+      env.smtp.service = prevService;
+    }
   });
 });

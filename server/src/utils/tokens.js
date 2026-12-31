@@ -37,6 +37,7 @@ export function signAccessToken(user, sessionId = null) {
       sub: user._id.toString(),
       email: user.email,
       sid: sessionId || undefined,
+      tv: user.tokenVersion ?? 0,
       type: 'access',
     },
     env.jwtAccessSecret,
@@ -64,11 +65,15 @@ export function verifyRefreshToken(token) {
   return jwt.verify(token, env.jwtRefreshSecret);
 }
 
-export function generateResetToken() {
+export function generateResetToken(ttlMinutes = env.passwordResetTtlMinutes) {
+  const safeTtlMinutes =
+    Number.isFinite(Number(ttlMinutes)) && Number(ttlMinutes) > 0
+      ? Math.floor(Number(ttlMinutes))
+      : 60;
   const rawToken = crypto.randomBytes(32).toString('hex');
   const tokenHash = hashToken(rawToken);
-  const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
-  return { rawToken, tokenHash, expiresAt };
+  const expiresAt = new Date(Date.now() + safeTtlMinutes * 60 * 1000);
+  return { rawToken, tokenHash, expiresAt, ttlMinutes: safeTtlMinutes };
 }
 
 function getBaseCookieOptions() {

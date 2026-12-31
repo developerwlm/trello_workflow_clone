@@ -15,14 +15,19 @@ export default function ForgotPasswordPage() {
     e.preventDefault();
     setError('');
 
-    if (!email.trim()) {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
       setError('Please enter your email address.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
       return;
     }
 
     setSubmitting(true);
     try {
-      const res = await authApi.forgotPassword({ email: email.trim() });
+      const res = await authApi.forgotPassword({ email: trimmedEmail });
       setSubmittedMessage(
         res.message ||
           'If an account with that email exists, a password reset link has been sent.'
@@ -46,9 +51,21 @@ export default function ForgotPasswordPage() {
       )}
 
       {submittedMessage ? (
-        <div className={styles.alertSuccess} role="status">
-          {submittedMessage}
-        </div>
+        <>
+          <div className={styles.alertSuccess} role="status">
+            {submittedMessage}
+          </div>
+          <button
+            type="button"
+            className={styles.secondaryBtn}
+            onClick={() => {
+              setSubmittedMessage('');
+              setError('');
+            }}
+          >
+            Send another recovery link
+          </button>
+        </>
       ) : (
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
           <div className={styles.field}>

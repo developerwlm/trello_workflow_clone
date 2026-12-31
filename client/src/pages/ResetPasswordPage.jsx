@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import authApi from '../api/authApi';
 import { getApiErrorMessage } from '../api/axios';
 import AuthLayout from '../components/AuthLayout';
 import { useToast } from '../context/ToastContext';
+import useAuth from '../hooks/useAuth';
 import styles from './AuthPages.module.css';
 
 export default function ResetPasswordPage() {
@@ -12,6 +13,8 @@ export default function ResetPasswordPage() {
   const token = searchParams.get('token') || '';
   const navigate = useNavigate();
   const toast = useToast();
+  const { setUser } = useAuth();
+  const redirectTimerRef = useRef(null);
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -19,6 +22,14 @@ export default function ResetPasswordPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -40,9 +51,10 @@ export default function ResetPasswordPage() {
     setSubmitting(true);
     try {
       await authApi.resetPassword({ token, password });
+      setUser(null);
       setDone(true);
       toast.success('Password updated! You can now log in.');
-      setTimeout(() => navigate('/login', { replace: true }), 1500);
+      redirectTimerRef.current = setTimeout(() => navigate('/login', { replace: true }), 1500);
     } catch (err) {
       setError(getApiErrorMessage(err, 'Unable to reset password.'));
     } finally {

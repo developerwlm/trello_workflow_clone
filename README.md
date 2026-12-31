@@ -240,6 +240,7 @@ SMTP_SECURE=false
 SMTP_USER=<smtp-user>
 SMTP_PASS=<smtp-password>
 SMTP_FROM=TaskBoard <no-reply@yourdomain.com>
+# Optional: SMTP_SERVICE= (e.g. gmail), SMTP_REPLY_TO=support@yourdomain.com
 VITE_API_URL=/api
 ```
 Install production dependencies and start Express under PM2 (`127.0.0.1:5000`):

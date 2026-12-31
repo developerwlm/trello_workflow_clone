@@ -34,6 +34,10 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
     throw new AppError('User account no longer exists', 401);
   }
 
+  if (typeof payload.tv === 'number' && payload.tv !== (user.tokenVersion ?? 0)) {
+    throw new AppError('Session is no longer valid. Please log in again.', 401);
+  }
+
   if (!user.username) {
     user.username = await generateUniqueUsername(user.email || user.name, user._id);
     await user.save();

@@ -82,6 +82,22 @@
   cursor: not-allowed;
 }
 
+.secondaryBtn {
+  height: 40px;
+  width: 100%;
+  border: 1px solid var(--tb-border-strong);
+  border-radius: var(--tb-radius-sm);
+  background-color: var(--tb-bg-control);
+  color: var(--tb-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
 .divider {
   display: flex;
   align-items: center;
@@ -174,7 +190,8 @@
     background-color: var(--tb-action-blue-hover);
   }
 
-  .googleBtn:hover {
+  .googleBtn:hover,
+  .secondaryBtn:hover {
     background-color: var(--tb-bg-control-hover);
     text-decoration: none;
   }

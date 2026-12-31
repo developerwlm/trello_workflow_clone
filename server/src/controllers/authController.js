@@ -5,7 +5,7 @@ import { isGoogleOAuthConfigured } from '../config/passport.js';
 import User from '../models/User.js';
 import AppError from '../utils/AppError.js';
 import asyncHandler from '../utils/asyncHandler.js';
-import { sendPasswordResetEmail } from '../utils/email.js';
+import { isEmailConfigured, sendPasswordResetEmail } from '../utils/email.js';
 import { generateUniqueUsername } from '../utils/username.js';
 import {
   clearAuthCookies,
@@ -254,23 +254,49 @@ export const googleCallback = asyncHandler(async (req, res) => {
 });
 
 export const forgotPassword = asyncHandler(async (req, res) => {
+  if (env.isProd && !isEmailConfigured()) {
+    throw new AppError(
+      'Password reset email service is not configured on this server.',
+      503
+    );
+  }
+
   const { email } = req.body;
   const user = await User.findOne({ email }).select(
     '+resetPasswordTokenHash +resetPasswordExpiresAt'
   );
 
   if (user) {
-    const { rawToken, tokenHash, expiresAt } = generateResetToken();
+    const prevTokenHash = user.resetPasswordTokenHash ?? null;
+    const prevExpiresAt = user.resetPasswordExpiresAt ?? null;
+
+    const { rawToken, tokenHash, expiresAt, ttlMinutes } = generateResetToken();
     user.resetPasswordTokenHash = tokenHash;
     user.resetPasswordExpiresAt = expiresAt;
     await user.save();
 
     const resetUrl = `${env.clientUrl}/reset-password?token=${encodeURIComponent(rawToken)}`;
-    await sendPasswordResetEmail({
-      to: user.email,
-      name: user.name,
-      resetUrl,
-    });
+    try {
+      await sendPasswordResetEmail({
+        to: user.email,
+        name: user.name,
+        resetUrl,
+        ttlMinutes,
+      });
+    } catch (err) {
+      user.resetPasswordTokenHash = prevTokenHash;
+      user.resetPasswordExpiresAt = prevExpiresAt;
+      await user.save().catch(() => {});
+
+      console.error(
+        '[TaskBoard Email] Failed to send password reset email:',
+        err?.message || err
+      );
+      throw new AppError(
+        'Unable to send password reset email right now. Please try again later.',
+        503
+      );
+    }
   }
 
   res.status(200).json({
@@ -282,22 +308,29 @@ export const forgotPassword = asyncHandler(async (req, res) => {
 export const resetPassword = asyncHandler(async (req, res) => {
   const { token, password } = req.body;
   const tokenHash = hashToken(token);
+  const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
 
-  const user = await User.findOne({
-    resetPasswordTokenHash: tokenHash,
-    resetPasswordExpiresAt: { $gt: new Date() },
-  }).select('+resetPasswordTokenHash +resetPasswordExpiresAt +refreshTokenHashes');
+  const user = await User.findOneAndUpdate(
+    {
+      resetPasswordTokenHash: tokenHash,
+      resetPasswordExpiresAt: { $gt: new Date() },
+    },
+    {
+      $set: {
+        passwordHash,
+        resetPasswordTokenHash: null,
+        resetPasswordExpiresAt: null,
+        // Invalidate all active refresh sessions after password reset
+        refreshTokenHashes: [],
+      },
+      $inc: { tokenVersion: 1 },
+    },
+    { new: true }
+  );
 
   if (!user) {
     throw new AppError('Password reset token is invalid or has expired', 400);
   }
-
-  user.passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
-  user.resetPasswordTokenHash = null;
-  user.resetPasswordExpiresAt = null;
-  // Invalidate all active refresh sessions after password reset
-  user.refreshTokenHashes = [];
-  await user.save();
 
   clearAuthCookies(res);
 

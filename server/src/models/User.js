@@ -104,6 +104,10 @@ const userSchema = new mongoose.Schema(
       select: false,
       default: [],
     },
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,
@@ -113,6 +117,7 @@ const userSchema = new mongoose.Schema(
         delete ret.resetPasswordTokenHash;
         delete ret.resetPasswordExpiresAt;
         delete ret.refreshTokenHashes;
+        delete ret.tokenVersion;
         delete ret.__v;
         return ret;
       },
