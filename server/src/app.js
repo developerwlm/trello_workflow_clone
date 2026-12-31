@@ -40,11 +40,11 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
   app.use(attachSecurityContext);
   app.use(buildSecurityHeadersMiddleware());
   app.use(extraSecurityHeaders);
-  app.use(cors(corsOptions));
-  app.options('*', cors(corsOptions));
   app.use(express.json({ limit: '100kb' }));
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
   app.use(cookieParser());
