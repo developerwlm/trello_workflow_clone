@@ -44,6 +44,7 @@ export function createApp() {
   app.use(buildSecurityHeadersMiddleware());
   app.use(extraSecurityHeaders);
   app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
   app.use(express.json({ limit: '100kb' }));
   app.use(express.urlencoded({ extended: false, limit: '100kb' }));
   app.use(cookieParser());
@@ -64,6 +65,21 @@ export function createApp() {
       service: 'taskboard-api',
       timestamp: new Date().toISOString(),
     });
+  });
+
+  app.use('/api', (req, res, next) => {
+    if (req.path === '/health' || req.path === '/auth/providers') {
+      return next();
+    }
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        message:
+          'Database is temporarily unavailable. Verify MongoDB Atlas credentials and Network Access.',
+        errors: null,
+      });
+    }
+    return next();
   });
 
   app.use('/api/auth', authRoutes);
@@ -112,10 +128,12 @@ export function createApp() {
     });
   } else {
     app.get('/', (_req, res) => {
+      const dbReady = mongoose.connection.readyState === 1;
       res.status(200).json({
         success: true,
         service: 'taskboard-api',
         status: 'running',
+        database: dbReady ? 'connected' : 'disconnected',
         health: '/api/health',
       });
     });

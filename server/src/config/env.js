@@ -70,11 +70,14 @@ const smtpPass =
     ? rawSmtpPass.replace(/\s+/g, '')
     : rawSmtpPass;
 
+const rawPort = (process.env.PORT || '').trim();
+const parsedPort = rawPort ? (/^\d+$/.test(rawPort) ? Number(rawPort) : rawPort) : 5000;
+
 const env = {
   nodeEnv,
   isProd,
   isTest,
-  port: Number(process.env.PORT) || 5000,
+  port: parsedPort,
   mongoUri:
     process.env.MONGO_URI ||
     (isTest ? 'mongodb://127.0.0.1:27017/taskboard_test' : 'mongodb://127.0.0.1:27017/taskboard'),
