@@ -114,13 +114,18 @@ const env = {
   },
 };
 
-export function validateEnv() {
+function isPlaceholderSecret(val) {
+  const s = String(val || '').trim();
+  return !s || /^<[^>]+>$/.test(s) || /^replace_with_/i.test(s);
+}
+
+export function getEnvValidationErrors() {
   const required = [];
-  if (!env.mongoUri) required.push('MONGO_URI');
-  if (!env.jwtAccessSecret || env.jwtAccessSecret.length < 32) {
+  if (!env.mongoUri || isPlaceholderSecret(env.mongoUri)) required.push('MONGO_URI');
+  if (!env.jwtAccessSecret || env.jwtAccessSecret.length < 32 || isPlaceholderSecret(env.jwtAccessSecret)) {
     required.push('JWT_ACCESS_SECRET (at least 32 characters)');
   }
-  if (!env.jwtRefreshSecret || env.jwtRefreshSecret.length < 32) {
+  if (!env.jwtRefreshSecret || env.jwtRefreshSecret.length < 32 || isPlaceholderSecret(env.jwtRefreshSecret)) {
     required.push('JWT_REFRESH_SECRET (at least 32 characters)');
   }
   if (
@@ -160,18 +165,29 @@ export function validateEnv() {
   }
 
   const allErrors = [...required, ...smtpErrors];
-  try {
-    validateEncryptionSetup();
-  } catch (err) {
-    allErrors.push(err.message);
-  }
-
-  if (allErrors.length > 0 && env.isProd) {
-    throw new Error(`Missing or invalid required environment variables: ${allErrors.join(', ')}`);
+  if (isPlaceholderSecret(process.env.DATA_ENCRYPTION_KEY) && !process.env.DATA_ENCRYPTION_KEYS) {
+    if (env.isProd) {
+      allErrors.push('DATA_ENCRYPTION_KEY (generate 64 hex chars with Node crypto)');
+    }
+  } else {
+    try {
+      validateEncryptionSetup();
+    } catch (err) {
+      allErrors.push(err.message);
+    }
   }
 
   if (smtpErrors.length > 0 && !env.isTest) {
     console.warn(`[TaskBoard Config] Invalid SMTP configuration: ${smtpErrors.join(', ')}`);
+  }
+
+  return allErrors;
+}
+
+export function validateEnv() {
+  const allErrors = getEnvValidationErrors();
+  if (allErrors.length > 0 && env.isProd) {
+    throw new Error(`Missing or invalid required environment variables: ${allErrors.join(', ')}`);
   }
 }
 

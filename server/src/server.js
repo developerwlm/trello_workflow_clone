@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import createApp from './app.js';
 import { connectDB, disconnectDB } from './config/db.js';
-import env, { validateEnv } from './config/env.js';
+import env, { getEnvValidationErrors } from './config/env.js';
 import { verifyEmailTransport } from './utils/email.js';
 
 let reconnectTimer = null;
@@ -28,28 +28,45 @@ async function connectWithRetry() {
 }
 
 async function startServer() {
-  validateEnv();
+  const startupConfigErrors = env.isProd ? getEnvValidationErrors() : [];
+  if (startupConfigErrors.length > 0) {
+    console.error(
+      `[TaskBoard] CONFIGURATION ERROR (fail-closed): ${startupConfigErrors.join(', ')}`
+    );
+  }
 
-  const app = createApp();
+  const app = createApp({ startupConfigErrors });
   const explicitHost = (process.env.HOST || '').trim();
-  const listenArgs =
-    typeof env.port === 'number' && explicitHost ? [env.port, explicitHost] : [env.port];
+  // Only force loopback when explicitly requested for local-Nginx VPS;
+  // omit host otherwise so Hostinger lsnode/Passenger hooks PORT cleanly.
+  const bindLoopbackOnly = typeof env.port === 'number' && explicitHost === '127.0.0.1';
+  const listenArgs = bindLoopbackOnly ? [env.port, explicitHost] : [env.port];
 
   const onListening = () => {
     const targetLabel =
       typeof env.port === 'number'
-        ? `http://${explicitHost || '0.0.0.0'}:${env.port}`
+        ? bindLoopbackOnly
+          ? `http://${explicitHost}:${env.port}`
+          : `port ${env.port}`
         : String(env.port);
     console.info(`[TaskBoard] Server listening on ${targetLabel} (${env.nodeEnv})`);
 
-    verifyEmailTransport().catch((err) => {
-      console.error('[TaskBoard Email] Startup verification error:', err?.message || err);
-    });
+    if (startupConfigErrors.length === 0) {
+      verifyEmailTransport().catch((err) => {
+        console.error('[TaskBoard Email] Startup verification error:', err?.message || err);
+      });
+    }
   };
 
   const server = app.listen(...listenArgs, onListening);
+  server.on('error', (err) => {
+    console.error('[TaskBoard] HTTP server error:', err);
+    process.exit(1);
+  });
 
-  await connectWithRetry();
+  if (startupConfigErrors.length === 0) {
+    await connectWithRetry();
+  }
 
   const shutdown = async (signal) => {
     isShuttingDown = true;

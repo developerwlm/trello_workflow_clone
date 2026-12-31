@@ -30,7 +30,7 @@ import {
   trackApiRequestMetric,
 } from './security/gateway/requestValidation.js';
 
-export function createApp() {
+export function createApp({ startupConfigErrors = [] } = {}) {
   const app = express();
   const __filename = fileURLToPath(import.meta.url);
   const __dirname = path.dirname(__filename);
@@ -57,8 +57,18 @@ export function createApp() {
   app.use('/api', apiLimiter);
 
   app.get('/api/health', (_req, res) => {
+    if (startupConfigErrors.length > 0) {
+      return res.status(503).json({
+        success: false,
+        status: 'misconfigured',
+        database: 'disconnected',
+        missingConfig: startupConfigErrors,
+        service: 'taskboard-api',
+        timestamp: new Date().toISOString(),
+      });
+    }
     const dbReady = mongoose.connection.readyState === 1;
-    res.status(dbReady ? 200 : 503).json({
+    return res.status(dbReady ? 200 : 503).json({
       success: dbReady,
       status: dbReady ? 'ok' : 'degraded',
       database: dbReady ? 'connected' : 'disconnected',
@@ -70,6 +80,13 @@ export function createApp() {
   app.use('/api', (req, res, next) => {
     if (req.path === '/health' || req.path === '/auth/providers') {
       return next();
+    }
+    if (startupConfigErrors.length > 0) {
+      return res.status(503).json({
+        success: false,
+        message: `Server configuration incomplete: ${startupConfigErrors.join(', ')}`,
+        errors: startupConfigErrors,
+      });
     }
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({
@@ -129,11 +146,12 @@ export function createApp() {
   } else {
     app.get('/', (_req, res) => {
       const dbReady = mongoose.connection.readyState === 1;
-      res.status(200).json({
-        success: true,
+      res.status(startupConfigErrors.length > 0 ? 503 : 200).json({
+        success: startupConfigErrors.length === 0,
         service: 'taskboard-api',
-        status: 'running',
+        status: startupConfigErrors.length > 0 ? 'misconfigured' : 'running',
         database: dbReady ? 'connected' : 'disconnected',
+        ...(startupConfigErrors.length > 0 ? { missingConfig: startupConfigErrors } : {}),
         health: '/api/health',
       });
     });
