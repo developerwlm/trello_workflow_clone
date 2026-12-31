@@ -35,10 +35,12 @@ const OAUTH_ERROR_MESSAGES = {
   google_not_configured:
     'Google Sign-In is not configured on the server yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.',
   google_auth_failed: 'Google authentication could not be completed. Please try again.',
+  account_restricted:
+    'Your account is currently locked or suspended. Please reset your password or contact an administrator.',
 };
 
 export default function LoginPage() {
-  const { login, googleAuthEnabled } = useAuth();
+  const { login, completeMfaLogin, googleAuthEnabled } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -47,6 +49,8 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [mfaChallengeToken, setMfaChallengeToken] = useState('');
+  const [mfaCode, setMfaCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -54,6 +58,10 @@ export default function LoginPage() {
     const oauthError = searchParams.get('error');
     if (oauthError) {
       setError(OAUTH_ERROR_MESSAGES[oauthError] || oauthError);
+    }
+    const mfaParam = searchParams.get('mfa');
+    if (mfaParam) {
+      setMfaChallengeToken(mfaParam);
     }
   }, [searchParams]);
 
@@ -72,11 +80,39 @@ export default function LoginPage() {
 
     setSubmitting(true);
     try {
-      const user = await login({ email: email.trim(), password });
-      toast.success(`Welcome back, ${user.name}!`);
+      const result = await login({ email: email.trim(), password });
+      if (result?.mfaRequired && result?.mfaChallengeToken) {
+        setMfaChallengeToken(result.mfaChallengeToken);
+        setMfaCode('');
+        return;
+      }
+      toast.success(`Welcome back, ${result.name}!`);
       navigate(from, { replace: true });
     } catch (err) {
       setError(getApiErrorMessage(err, 'Unable to log in.'));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleMfaSubmit(e) {
+    e.preventDefault();
+    setError('');
+    if (!mfaCode.trim()) {
+      setError('Enter your 6-digit authenticator code or recovery code.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const user = await completeMfaLogin({
+        mfaChallengeToken,
+        code: mfaCode.trim(),
+      });
+      toast.success(`Welcome back, ${user.name}!`);
+      navigate(from, { replace: true });
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Invalid MFA verification code.'));
     } finally {
       setSubmitting(false);
     }
@@ -88,6 +124,56 @@ export default function LoginPage() {
       return;
     }
     window.location.assign(authApi.getGoogleAuthUrl());
+  }
+
+  if (mfaChallengeToken) {
+    return (
+      <AuthLayout
+        title="Two-factor verification"
+        subtitle="Enter the 6-digit code from your authenticator app or a recovery code"
+      >
+        {error && (
+          <div className={styles.alertError} role="alert">
+            {error}
+          </div>
+        )}
+
+        <form className={styles.form} onSubmit={handleMfaSubmit} noValidate>
+          <div className={styles.field}>
+            <label htmlFor="mfa-code" className={styles.label}>
+              Authentication code
+            </label>
+            <input
+              id="mfa-code"
+              type="text"
+              autoComplete="one-time-code"
+              className={styles.input}
+              placeholder="123456 or A1B2C3-D4E5F6"
+              value={mfaCode}
+              onChange={(e) => setMfaCode(e.target.value)}
+              required
+              autoFocus
+            />
+          </div>
+
+          <button type="submit" className={styles.primaryBtn} disabled={submitting}>
+            {submitting ? 'Verifying...' : 'Verify and log in'}
+          </button>
+
+          <button
+            type="button"
+            className={styles.secondaryBtn}
+            onClick={() => {
+              setMfaChallengeToken('');
+              setMfaCode('');
+              setError('');
+            }}
+          >
+            Back to password login
+          </button>
+        </form>
+      </AuthLayout>
+    );
   }
 
   return (

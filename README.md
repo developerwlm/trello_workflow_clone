@@ -230,17 +230,20 @@ JWT_ACCESS_SECRET=<96-char-random-hex>
 JWT_REFRESH_SECRET=<96-char-random-hex>
 JWT_ACCESS_EXPIRES_IN=15m
 JWT_REFRESH_EXPIRES_IN=7d
-CLIENT_URL=https://yourdomain.com
+DATA_ENCRYPTION_KEY=<64-char-random-hex>
+ACTIVE_ENCRYPTION_KEY_VERSION=v1
+AUDIT_HMAC_SECRET=<64-char-random-hex>
+CLIENT_URL=https://taskboard.whitelabelmedia.in
+PUBLIC_APP_URL=https://taskboard.whitelabelmedia.in
 GOOGLE_CLIENT_ID=<your-google-client-id>
 GOOGLE_CLIENT_SECRET=<your-google-client-secret>
-GOOGLE_CALLBACK_URL=https://yourdomain.com/api/auth/google/callback
+GOOGLE_CALLBACK_URL=https://taskboard.whitelabelmedia.in/api/auth/google/callback
 SMTP_HOST=smtp.yourprovider.com
 SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=<smtp-user>
 SMTP_PASS=<smtp-password>
-SMTP_FROM=TaskBoard <no-reply@yourdomain.com>
-# Optional: SMTP_SERVICE= (e.g. gmail), SMTP_REPLY_TO=support@yourdomain.com
+SMTP_FROM=TaskBoard <no-reply@taskboard.whitelabelmedia.in>
 VITE_API_URL=/api
 ```
 Install production dependencies and start Express under PM2 (`127.0.0.1:5000`):
@@ -258,57 +261,57 @@ Verify Express responds locally:
 curl -s http://127.0.0.1:5000/api/health
 ```
 
-### 6. Build React Frontend & Configure Nginx
+### 6. Build React Frontend & Provision TLS Certificate
+Ensure DNS (`A` record / Cloudflare proxy) points `taskboard.whitelabelmedia.in` to your VPS, then build the frontend and provision Let's Encrypt TLS certificates (or place your Cloudflare Origin Certificate at the paths in [deploy/nginx-taskboard.conf](deploy/nginx-taskboard.conf)):
 ```bash
 cd /var/www/taskboard/client
 npm ci
 npm run build
+
+sudo apt-get install -y nginx certbot python3-certbot-nginx
+sudo certbot certonly --standalone -d taskboard.whitelabelmedia.in
+# Or if Nginx is already running HTTP on port 80:
+# sudo certbot certonly --nginx -d taskboard.whitelabelmedia.in
 ```
-Install Nginx and configure the site using [deploy/nginx-taskboard.conf](deploy/nginx-taskboard.conf):
+
+### 7. Enable Option 1 Same-Origin Nginx (`taskboard.whitelabelmedia.in`)
+[deploy/nginx-taskboard.conf](deploy/nginx-taskboard.conf) is preconfigured for `https://taskboard.whitelabelmedia.in` (serving `client/dist/` at `/` and reverse-proxying `/api/` to `127.0.0.1:5000`, while blocking `/storage/` and dotfiles):
 ```bash
-sudo apt-get install -y nginx
 sudo cp /var/www/taskboard/deploy/nginx-taskboard.conf /etc/nginx/sites-available/taskboard
-sudo sed -i 's/yourdomain.com/example.com/g' /etc/nginx/sites-available/taskboard
 sudo ln -sf /etc/nginx/sites-available/taskboard /etc/nginx/sites-enabled/taskboard
 sudo rm -f /etc/nginx/sites-enabled/default
 
 sudo nginx -t && sudo systemctl reload nginx
-```
-
-### 7. Enable HTTPS via Let's Encrypt (`certbot --nginx`)
-Ensure your domain's `A` record points to the VPS IP before running Certbot:
-```bash
-sudo apt-get install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com --redirect
 sudo certbot renew --dry-run
 ```
 
 ### 8. Configure Production Google Cloud OAuth
 In **Google Cloud Console → APIs & Services → Credentials → OAuth 2.0 Client ID**:
 - **Authorized JavaScript origins:**
-  - `https://yourdomain.com`
+  - `https://taskboard.whitelabelmedia.in`
 - **Authorized redirect URIs:**
-  - `https://yourdomain.com/api/auth/google/callback`
+  - `https://taskboard.whitelabelmedia.in/api/auth/google/callback`
 
 Restart PM2 after updating `.env` if you added credentials after initial boot:
 ```bash
 pm2 restart taskboard-api --update-env
 ```
 
-### 9. Automated Daily `mongodump` Backup Cron (14-Day Retention)
+### 9. Automated Daily Encrypted Backup Cron (14-Day Retention)
 ```bash
-sudo mkdir -p /etc/taskboard /var/backups/taskboard-mongodb
-sudo chmod 700 /etc/taskboard /var/backups/taskboard-mongodb
+sudo mkdir -p /etc/taskboard /var/backups/taskboard-encrypted
+sudo chmod 700 /etc/taskboard /var/backups/taskboard-encrypted
 
 cat <<'EOF' | sudo tee /etc/taskboard/backup.env
 MONGO_BACKUP_URI="mongodb://taskboard:CHANGE_ME_STRONG_APP_PASSWORD@127.0.0.1:27017/taskboard?authSource=taskboard"
+BACKUP_ENCRYPTION_PASSPHRASE="CHANGE_ME_STRONG_BACKUP_PASSPHRASE"
 EOF
 sudo chmod 600 /etc/taskboard/backup.env
 
 sudo cp /var/www/taskboard/deploy/backup-mongodb.sh /usr/local/bin/taskboard-backup-mongodb.sh
 sudo chmod 700 /usr/local/bin/taskboard-backup-mongodb.sh
 
-# Test manual backup run
+# Test manual encrypted backup run
 sudo /usr/local/bin/taskboard-backup-mongodb.sh
 ```
 Schedule daily at `02:30 UTC` via root cron (`sudo crontab -e`):
@@ -324,3 +327,27 @@ Schedule daily at `02:30 UTC` via root cron (`sudo crontab -e`):
 - **Permissions (RBAC):** Non-member receives `403`; `member` cannot delete board, demote/remove members, or invite owners (`403`); last board owner cannot be removed/demoted (`400`).
 - **Board & Card Operations:** Minimal/long (>200 chars)/special-char cards, rapid `Enter` card creation without duplicates, checklist progress (`0% → 33% → 100% → 67%`), `http`/`https` attachment link validation, due date invalid-input rejection, `Overdue` filter, and `@hello-pangea/dnd` list/card order persistence across reloads.
 - **Automation Reliability:** `To Do` rule runs once when enabled, skips non-`To Do` lists, does not run when disabled, logs execution history in **Automation logs**, avoids duplicate labels/comments or move loops, and leaves unrelated cards unmodified.
+
+---
+
+## Enterprise Zero-Trust Security Gateway (`https://taskboard.whitelabelmedia.in`)
+
+- **Security Architecture & Modules (`server/src/security/`):** Centralized request context, CSP/HSTS headers, CSRF origin/fetch-metadata protection, recursive NoSQL operator injection blocking, `scrypt` password hashing with transparent legacy `bcryptjs` upgrade, RFC 6238 TOTP MFA, account lockout & emergency suspension, AES-256-GCM field & document vault encryption (`server/storage/private_vault/`), PDF signature/structure validation & quarantine, explainable threat scoring, append-only HMAC hash-chained `SecurityAuditLog`, and Security Admin Console (`/security`).
+- **Promote an Initial Security Administrator:**
+  ```bash
+  cd server
+  node src/utils/promoteSecurityAdmin.js <user-email>
+  ```
+- **Security Documentation (`docs/security/`):**
+  - `SECURITY_AUDIT_REPORT.md`
+  - `SECURITY_ARCHITECTURE.md`
+  - `CUSTOMER_DATA_PROTECTION.md`
+  - `VEHICLE_DOCUMENT_SECURITY.md`
+  - `ENCRYPTION_AND_KEY_MANAGEMENT.md`
+  - `ACCESS_CONTROL_MATRIX.md`
+  - `API_SECURITY_INVENTORY.md`
+  - `INCIDENT_RESPONSE_PLAN.md`
+  - `BACKUP_AND_DISASTER_RECOVERY.md`
+  - `PRODUCTION_SECURITY_CHECKLIST.md`
+  - `SECURITY_TEST_REPORT.md`
+  - `ROLLBACK_PLAN.md`

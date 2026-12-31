@@ -10,6 +10,7 @@ import AppError from '../utils/AppError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import { hashToken, REFRESH_COOKIE_NAME } from '../utils/tokens.js';
 import { ensurePersonalWorkspace } from '../utils/workspaceHelper.js';
+import { authorizeAndAuditExport } from '../security/protection/exportProtection.js';
 
 export const updateMyProfile = asyncHandler(async (req, res) => {
   const user = req.user;
@@ -181,6 +182,13 @@ export const getMySessions = asyncHandler(async (req, res) => {
   res.status(200).json({
     success: true,
     activeSessionCount: activeSessions.length,
+    sessions: activeSessions.map((s) => ({
+      ipMasked: s.ipMasked || '',
+      userAgent: s.userAgent || '',
+      lastActiveAt: s.lastActiveAt || s.createdAt || null,
+      createdAt: s.createdAt || null,
+      isCurrent: Boolean(req.sessionId && s.sessionId === req.sessionId),
+    })),
   });
 });
 
@@ -228,6 +236,15 @@ export const exportPersonalData = asyncHandler(async (req, res) => {
     assignedCards,
     comments,
   };
+
+  await authorizeAndAuditExport({
+    user: req.user,
+    exportType: 'personal_json',
+    resourceType: 'User',
+    resourceId: req.user._id.toString(),
+    recordCount: boards.length + assignedCards.length + comments.length,
+    reqContext: req.security || {},
+  });
 
   res.setHeader('Content-Type', 'application/json');
   res.setHeader(

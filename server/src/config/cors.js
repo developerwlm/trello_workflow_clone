@@ -1,4 +1,4 @@
-import env from './env.js';
+import { getTrustedOrigins } from '../security/policies/securityConfiguration.js';
 
 const corsOptions = {
   origin(origin, callback) {
@@ -7,7 +7,8 @@ const corsOptions = {
       return callback(null, true);
     }
 
-    if (env.allowedOrigins.includes(origin)) {
+    const allowed = getTrustedOrigins();
+    if (allowed.includes(origin)) {
       return callback(null, true);
     }
 
@@ -17,7 +18,7 @@ const corsOptions = {
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
 };
 
 export default corsOptions;

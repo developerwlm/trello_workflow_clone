@@ -11,6 +11,7 @@ import {
   KeyRound,
   Menu,
   Settings,
+  ShieldCheck,
   User,
   Users,
   X,
@@ -129,6 +130,20 @@ export default function ProfileShell({
                 <span>Export</span>
               </span>
             </NavLink>
+            {user?.securityRole === 'security_admin' && (
+              <NavLink
+                to="/security"
+                onClick={onNavigate}
+                className={({ isActive }) =>
+                  `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                }
+              >
+                <span className={styles.navLinkLeft}>
+                  <ShieldCheck size={15} aria-hidden="true" />
+                  <span>Security Console</span>
+                </span>
+              </NavLink>
+            )}
           </nav>
         </div>
 

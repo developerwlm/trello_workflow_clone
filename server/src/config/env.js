@@ -1,6 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import { validateEncryptionSetup } from '../security/encryption/keyManagement.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -156,6 +157,11 @@ export function validateEnv() {
   }
 
   const allErrors = [...required, ...smtpErrors];
+  try {
+    validateEncryptionSetup();
+  } catch (err) {
+    allErrors.push(err.message);
+  }
 
   if (allErrors.length > 0 && env.isProd) {
     throw new Error(`Missing or invalid required environment variables: ${allErrors.join(', ')}`);

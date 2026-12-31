@@ -25,6 +25,12 @@ const authApi = {
 
   async login(payload) {
     const { data } = await api.post('/auth/login', payload);
+    if (data?.mfaRequired) {
+      return {
+        mfaRequired: true,
+        mfaChallengeToken: data.mfaChallengeToken,
+      };
+    }
     return data.user;
   },
 

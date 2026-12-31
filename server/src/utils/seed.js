@@ -1,5 +1,5 @@
-import bcrypt from 'bcryptjs';
 import { connectDB, disconnectDB } from '../config/db.js';
+import { hashPassword } from '../security/authentication/passwordSecurity.js';
 import env from '../config/env.js';
 import Activity from '../models/Activity.js';
 import AutomationLog from '../models/AutomationLog.js';
@@ -26,7 +26,7 @@ const WORKFLOW_LIST_TITLES = [
 ];
 
 export async function runSeed({ forceReset = true, silent = false } = {}) {
-  const passwordHash = await bcrypt.hash('Password123!', 12);
+  const passwordHash = await hashPassword('Password123!');
 
   if (forceReset) {
     await Promise.all([
@@ -56,6 +56,7 @@ export async function runSeed({ forceReset = true, silent = false } = {}) {
       bio: 'Full-stack engineer managing CRM & sprint workflows on TaskBoard.',
       email: 'mathesh@taskboard.dev',
       passwordHash,
+      securityRole: 'security_admin',
     });
   }
 

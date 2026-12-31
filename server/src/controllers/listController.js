@@ -11,6 +11,7 @@ import {
   getNextPosition,
   rebalancePositions,
 } from '../utils/position.js';
+import { purgeDocumentsByFilter } from '../security/documents/documentAccess.js';
 
 export const getBoardLists = asyncHandler(async (req, res) => {
   const showArchived = req.query.archived === 'true';
@@ -173,6 +174,7 @@ export const deleteList = asyncHandler(async (req, res) => {
       Comment.deleteMany({ card: { $in: cardIds } }),
       AutomationLog.deleteMany({ card: { $in: cardIds } }),
       Notification.deleteMany({ card: { $in: cardIds } }),
+      purgeDocumentsByFilter({ card: { $in: cardIds } }),
       Card.deleteMany({ list: list._id }),
     ]);
   }

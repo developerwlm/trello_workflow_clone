@@ -14,6 +14,8 @@ import AppError from '../utils/AppError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import { createNotification } from '../utils/notificationService.js';
 import { ensurePersonalWorkspace } from '../utils/workspaceHelper.js';
+import { recordSecurityAudit } from '../security/audit/auditLogger.js';
+import { purgeDocumentsByFilter } from '../security/documents/documentAccess.js';
 
 function formatBoardForUser(boardDoc, userId) {
   const board = boardDoc.toObject ? boardDoc.toObject() : { ...boardDoc };
@@ -383,8 +385,24 @@ export const deleteBoard = asyncHandler(async (req, res) => {
     AutomationRule.deleteMany({ board: boardId }),
     AutomationLog.deleteMany({ board: boardId }),
     Notification.deleteMany({ board: boardId }),
+    purgeDocumentsByFilter({ board: boardId }),
   ]);
   await Board.deleteOne({ _id: boardId });
+
+  await recordSecurityAudit({
+    user: req.user,
+    workspaceId: board.workspace || null,
+    boardId,
+    action: 'board.deleted',
+    resourceType: 'Board',
+    resourceId: boardId.toString(),
+    outcome: 'success',
+    riskLevel: 'MEDIUM',
+    requestId: req.requestId,
+    ip: req.security?.ip || '',
+    userAgent: req.security?.userAgent || '',
+    details: { title: board.title },
+  });
 
   res.status(200).json({
     success: true,
@@ -525,6 +543,21 @@ export const updateMemberRole = asyncHandler(async (req, res) => {
     type: 'member.role_updated',
     message: `${req.user.name} changed a member role to ${role}`,
     meta: { targetUserId: userId, role },
+  });
+
+  await recordSecurityAudit({
+    user: req.user,
+    workspaceId: board.workspace || null,
+    boardId: board._id,
+    action: 'board.member.role_updated',
+    resourceType: 'Board',
+    resourceId: board._id.toString(),
+    outcome: 'success',
+    riskLevel: 'MEDIUM',
+    requestId: req.requestId,
+    ip: req.security?.ip || '',
+    userAgent: req.security?.userAgent || '',
+    details: { targetUserId: userId, role },
   });
 
   const populated = await loadPopulatedBoard(board._id);

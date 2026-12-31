@@ -15,6 +15,7 @@ const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 const WorkspaceSettingsPage = lazy(() => import('./pages/WorkspaceSettingsPage'));
+const SecurityDashboardPage = lazy(() => import('./pages/SecurityDashboardPage'));
 const ProfileActivityPage = lazy(() => import('./pages/profile/ProfileActivityPage'));
 const ProfileApplicationsPage = lazy(() => import('./pages/profile/ProfileApplicationsPage'));
 const ProfileCardsPage = lazy(() => import('./pages/profile/ProfileCardsPage'));
@@ -116,6 +117,14 @@ export default function App() {
                   element={
                     <ProtectedRoute>
                       <WorkspaceSettingsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/security"
+                  element={
+                    <ProtectedRoute>
+                      <SecurityDashboardPage />
                     </ProtectedRoute>
                   }
                 />

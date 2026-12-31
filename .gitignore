@@ -10,6 +10,7 @@ qa-testing/logs/*.log
 .env.*.local
 client/dist/
 server/coverage/
+server/storage/
 *.log
 npm-debug.log*
 .DS_Store

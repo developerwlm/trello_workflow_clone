@@ -1,5 +1,3 @@
-import crypto from 'crypto';
-import bcrypt from 'bcryptjs';
 import env from '../config/env.js';
 import { isGoogleOAuthConfigured } from '../config/passport.js';
 import User from '../models/User.js';
@@ -8,49 +6,24 @@ import asyncHandler from '../utils/asyncHandler.js';
 import { isEmailConfigured, sendPasswordResetEmail } from '../utils/email.js';
 import { generateUniqueUsername } from '../utils/username.js';
 import {
+  ACCESS_COOKIE_NAME,
   clearAuthCookies,
   generateResetToken,
   hashToken,
-  parseDurationToMs,
-  ACCESS_COOKIE_NAME,
   REFRESH_COOKIE_NAME,
-  setAuthCookies,
-  signAccessToken,
-  signRefreshToken,
   verifyAccessToken,
   verifyRefreshToken,
 } from '../utils/tokens.js';
-
-const BCRYPT_ROUNDS = 12;
-const MAX_ACTIVE_REFRESH_TOKENS = 10;
-
-async function issueSessionForUser(user, res, existingUserWithTokens = null) {
-  const targetUser =
-    existingUserWithTokens || (await User.findById(user._id).select('+refreshTokenHashes'));
-
-  const sessionId = crypto.randomUUID();
-  const accessToken = signAccessToken(targetUser, sessionId);
-  const refreshToken = signRefreshToken(targetUser, sessionId);
-  const refreshExpiresMs = parseDurationToMs(env.jwtRefreshExpiresIn, 7 * 24 * 60 * 60 * 1000);
-  const now = new Date();
-
-  const validEntries = (targetUser.refreshTokenHashes || []).filter(
-    (entry) => entry.expiresAt && entry.expiresAt > now
-  );
-
-  validEntries.push({
-    tokenHash: hashToken(refreshToken),
-    sessionId,
-    expiresAt: new Date(Date.now() + refreshExpiresMs),
-  });
-
-  // Keep only most recent N active refresh sessions
-  targetUser.refreshTokenHashes = validEntries.slice(-MAX_ACTIVE_REFRESH_TOKENS);
-  await targetUser.save();
-
-  setAuthCookies(res, accessToken, refreshToken);
-  return targetUser;
-}
+import { recordSecurityAudit } from '../security/audit/auditLogger.js';
+import { signMfaChallengeToken } from '../security/authentication/mfaService.js';
+import { hashPassword, verifyPassword } from '../security/authentication/passwordSecurity.js';
+import { issueSessionWithContext } from '../security/authentication/sessionManager.js';
+import { assessAndRecordSecurityEvent } from '../security/monitoring/threatDetection.js';
+import {
+  checkAccountLockout,
+  clearFailedLoginAttempts,
+  recordFailedLoginAttempt,
+} from '../security/protection/bruteForceProtection.js';
 
 export const register = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
@@ -66,16 +39,28 @@ export const register = asyncHandler(async (req, res) => {
     throw new AppError('An account with this email already exists', 409);
   }
 
-  const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  const passwordHash = await hashPassword(password);
   const username = await generateUniqueUsername(email || name);
   const user = await User.create({
     name,
     username,
     email,
     passwordHash,
+    passwordChangedAt: new Date(),
   });
 
-  await issueSessionForUser(user, res);
+  await issueSessionWithContext(user, res, req.security || {});
+
+  await recordSecurityAudit({
+    user,
+    action: 'auth.register',
+    resourceType: 'User',
+    resourceId: user._id.toString(),
+    outcome: 'success',
+    requestId: req.requestId,
+    ip: req.security?.ip || '',
+    userAgent: req.security?.userAgent || '',
+  });
 
   res.status(201).json({
     success: true,
@@ -86,10 +71,18 @@ export const register = asyncHandler(async (req, res) => {
 export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
-  const user = await User.findOne({ email }).select('+passwordHash +refreshTokenHashes');
+  const user = await User.findOne({ email }).select(
+    '+passwordHash +refreshTokenHashes +failedLoginAttempts +lockUntil'
+  );
   if (!user) {
+    await recordFailedLoginAttempt(null, {
+      ...(req.security || {}),
+      attemptedEmail: email,
+    });
     throw new AppError('Invalid email or password', 401);
   }
+
+  checkAccountLockout(user);
 
   if (!user.passwordHash) {
     throw new AppError(
@@ -98,12 +91,51 @@ export const login = asyncHandler(async (req, res) => {
     );
   }
 
-  const passwordMatches = await bcrypt.compare(password, user.passwordHash);
-  if (!passwordMatches) {
+  const pwCheck = await verifyPassword(password, user.passwordHash);
+  if (!pwCheck.valid) {
+    await recordFailedLoginAttempt(user, req.security || {}, 'invalid_password');
     throw new AppError('Invalid email or password', 401);
   }
 
-  await issueSessionForUser(user, res, user);
+  if (pwCheck.needsRehash) {
+    user.passwordHash = await hashPassword(password);
+  }
+
+  await clearFailedLoginAttempts(user);
+
+  // Zero-Trust MFA challenge step when enabled on account
+  if (user.mfa?.enabled) {
+    await recordSecurityAudit({
+      user,
+      action: 'auth.login.mfa_challenged',
+      resourceType: 'User',
+      resourceId: user._id.toString(),
+      outcome: 'success',
+      requestId: req.requestId,
+      ip: req.security?.ip || '',
+      userAgent: req.security?.userAgent || '',
+    });
+
+    return res.status(200).json({
+      success: true,
+      mfaRequired: true,
+      mfaChallengeToken: signMfaChallengeToken(user),
+      message: 'Two-factor authentication code required',
+    });
+  }
+
+  await issueSessionWithContext(user, res, req.security || {}, user);
+
+  await recordSecurityAudit({
+    user,
+    action: 'auth.login.success',
+    resourceType: 'User',
+    resourceId: user._id.toString(),
+    outcome: 'success',
+    requestId: req.requestId,
+    ip: req.security?.ip || '',
+    userAgent: req.security?.userAgent || '',
+  });
 
   res.status(200).json({
     success: true,
@@ -137,6 +169,8 @@ export const refresh = asyncHandler(async (req, res) => {
     throw new AppError('User account no longer exists', 401);
   }
 
+  checkAccountLockout(user);
+
   const incomingHash = hashToken(rawRefreshToken);
   const now = new Date();
   const matchingEntry = (user.refreshTokenHashes || []).find(
@@ -144,19 +178,35 @@ export const refresh = asyncHandler(async (req, res) => {
   );
 
   if (!matchingEntry) {
-    // Reuse or revoked refresh token detected: revoke all sessions for safety
+    // Reuse or revoked refresh token detected: revoke all sessions and escalate incident
     user.refreshTokenHashes = [];
+    user.tokenVersion = (user.tokenVersion || 0) + 1;
     await user.save();
     clearAuthCookies(res);
+
+    await assessAndRecordSecurityEvent({
+      user,
+      userId: user._id,
+      action: 'auth.refresh.reuse_detected',
+      resourceType: 'User',
+      resourceId: user._id.toString(),
+      outcome: 'denied',
+      signals: ['AUTH_DENIED_ACCESS', 'LOCKED_ACCOUNT_ATTEMPT'],
+      signalType: 'failed_auth',
+      reqContext: req.security || {},
+      details: { reason: 'Refresh token reuse or revoked session replay' },
+      incidentCategory: 'refresh_token_reuse',
+      incidentTitle: `Refresh token reuse detected for ${user.username || user._id}`,
+    });
+
     throw new AppError('Refresh token has been revoked or reused', 401);
   }
 
-  // Rotate refresh token: remove used token hash before issuing new pair
   user.refreshTokenHashes = user.refreshTokenHashes.filter(
     (entry) => entry.tokenHash !== incomingHash && entry.expiresAt > now
   );
 
-  await issueSessionForUser(user, res, user);
+  await issueSessionWithContext(user, res, req.security || {}, user);
 
   res.status(200).json({
     success: true,
@@ -166,6 +216,7 @@ export const refresh = asyncHandler(async (req, res) => {
 
 export const logout = asyncHandler(async (req, res) => {
   const rawRefreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
+  let actorUser = null;
 
   if (rawRefreshToken) {
     try {
@@ -173,6 +224,7 @@ export const logout = asyncHandler(async (req, res) => {
       if (payload?.sub) {
         const user = await User.findById(payload.sub).select('+refreshTokenHashes');
         if (user) {
+          actorUser = user;
           const incomingHash = hashToken(rawRefreshToken);
           user.refreshTokenHashes = (user.refreshTokenHashes || []).filter(
             (entry) => entry.tokenHash !== incomingHash
@@ -186,6 +238,19 @@ export const logout = asyncHandler(async (req, res) => {
   }
 
   clearAuthCookies(res);
+
+  if (actorUser) {
+    await recordSecurityAudit({
+      user: actorUser,
+      action: 'auth.logout',
+      resourceType: 'User',
+      resourceId: actorUser._id.toString(),
+      outcome: 'success',
+      requestId: req.requestId,
+      ip: req.security?.ip || '',
+      userAgent: req.security?.userAgent || '',
+    });
+  }
 
   res.status(200).json({
     success: true,
@@ -209,7 +274,12 @@ export const getSession = asyncHandler(async (req, res) => {
       const payload = verifyAccessToken(accessToken);
       if (payload?.type === 'access' && payload?.sub) {
         const user = await User.findById(payload.sub);
-        if (user) {
+        const tokenValid =
+          user &&
+          user.accountStatus === 'active' &&
+          (typeof payload.tv !== 'number' || payload.tv === (user.tokenVersion ?? 0));
+
+        if (tokenValid) {
           if (!user.username) {
             user.username = await generateUniqueUsername(user.email || user.name, user._id);
             await user.save();
@@ -249,7 +319,28 @@ export const googleCallback = asyncHandler(async (req, res) => {
     return res.redirect(`${env.clientUrl}/login?error=google_auth_failed`);
   }
 
-  await issueSessionForUser(req.user, res);
+  try {
+    checkAccountLockout(req.user);
+  } catch {
+    return res.redirect(`${env.clientUrl}/login?error=account_restricted`);
+  }
+
+  if (req.user.mfa?.enabled) {
+    const challenge = signMfaChallengeToken(req.user);
+    return res.redirect(`${env.clientUrl}/login?mfa=${encodeURIComponent(challenge)}`);
+  }
+
+  await issueSessionWithContext(req.user, res, req.security || {});
+  await recordSecurityAudit({
+    user: req.user,
+    action: 'auth.login.google',
+    resourceType: 'User',
+    resourceId: req.user._id.toString(),
+    outcome: 'success',
+    requestId: req.requestId,
+    ip: req.security?.ip || '',
+    userAgent: req.security?.userAgent || '',
+  });
   return res.redirect(`${env.clientUrl}/boards`);
 });
 
@@ -283,6 +374,16 @@ export const forgotPassword = asyncHandler(async (req, res) => {
         resetUrl,
         ttlMinutes,
       });
+      await recordSecurityAudit({
+        user,
+        action: 'auth.password_reset.requested',
+        resourceType: 'User',
+        resourceId: user._id.toString(),
+        outcome: 'success',
+        requestId: req.requestId,
+        ip: req.security?.ip || '',
+        userAgent: req.security?.userAgent || '',
+      });
     } catch (err) {
       user.resetPasswordTokenHash = prevTokenHash;
       user.resetPasswordExpiresAt = prevExpiresAt;
@@ -308,7 +409,7 @@ export const forgotPassword = asyncHandler(async (req, res) => {
 export const resetPassword = asyncHandler(async (req, res) => {
   const { token, password } = req.body;
   const tokenHash = hashToken(token);
-  const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  const passwordHash = await hashPassword(password);
 
   const user = await User.findOneAndUpdate(
     {
@@ -320,8 +421,10 @@ export const resetPassword = asyncHandler(async (req, res) => {
         passwordHash,
         resetPasswordTokenHash: null,
         resetPasswordExpiresAt: null,
-        // Invalidate all active refresh sessions after password reset
         refreshTokenHashes: [],
+        failedLoginAttempts: 0,
+        lockUntil: null,
+        passwordChangedAt: new Date(),
       },
       $inc: { tokenVersion: 1 },
     },
@@ -332,7 +435,24 @@ export const resetPassword = asyncHandler(async (req, res) => {
     throw new AppError('Password reset token is invalid or has expired', 400);
   }
 
+  if (user.accountStatus === 'locked') {
+    user.accountStatus = 'active';
+    await user.save();
+  }
+
   clearAuthCookies(res);
+
+  await recordSecurityAudit({
+    user,
+    action: 'auth.password_reset.completed',
+    resourceType: 'User',
+    resourceId: user._id.toString(),
+    outcome: 'success',
+    riskLevel: 'MEDIUM',
+    requestId: req.requestId,
+    ip: req.security?.ip || '',
+    userAgent: req.security?.userAgent || '',
+  });
 
   res.status(200).json({
     success: true,

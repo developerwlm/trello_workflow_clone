@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import boardApi from '../api/boardApi';
+import securityApi from '../api/securityApi';
 import workspaceApi from '../api/workspaceApi';
 import { getApiErrorMessage } from '../api/axios';
 import ProfileShell from '../components/ProfileShell';
@@ -399,6 +400,15 @@ export default function WorkspaceSettingsPage() {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (activeWorkspace?._id) {
+        securityApi
+          .recordExportEvent({
+            workspaceId: activeWorkspace._id,
+            exportFormat: 'xlsx',
+            boardCount: workspaceBoards.length,
+          })
+          .catch(() => {});
+      }
       toast.success('Workspace Excel export downloaded');
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Failed to export workspace'));

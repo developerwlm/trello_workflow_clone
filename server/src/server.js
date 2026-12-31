@@ -10,7 +10,7 @@ async function startServer() {
   console.info(`[TaskBoard] Connected to MongoDB`);
 
   const app = createApp();
-  const host = env.isProd ? '127.0.0.1' : '0.0.0.0';
+  const host = (process.env.HOST || '').trim() || '0.0.0.0';
 
   const server = app.listen(env.port, host, () => {
     console.info(

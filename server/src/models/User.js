@@ -4,7 +4,21 @@ const refreshTokenEntrySchema = new mongoose.Schema(
   {
     tokenHash: { type: String, required: true },
     sessionId: { type: String, default: '' },
+    ipMasked: { type: String, default: '' },
+    userAgent: { type: String, default: '' },
+    createdAt: { type: Date, default: Date.now },
+    lastActiveAt: { type: Date, default: Date.now },
     expiresAt: { type: Date, required: true },
+  },
+  { _id: false }
+);
+
+const mfaSchema = new mongoose.Schema(
+  {
+    enabled: { type: Boolean, default: false },
+    secretEncrypted: { type: String, default: '', select: false },
+    recoveryCodeHashes: { type: [String], default: [], select: false },
+    verifiedAt: { type: Date, default: null },
   },
   { _id: false }
 );
@@ -108,6 +122,46 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    securityRole: {
+      type: String,
+      enum: ['user', 'security_admin'],
+      default: 'user',
+    },
+    accountStatus: {
+      type: String,
+      enum: ['active', 'locked', 'suspended'],
+      default: 'active',
+    },
+    failedLoginAttempts: {
+      type: Number,
+      default: 0,
+      select: false,
+    },
+    lockUntil: {
+      type: Date,
+      default: null,
+      select: false,
+    },
+    lastLoginAt: {
+      type: Date,
+      default: null,
+    },
+    lastLoginIpMasked: {
+      type: String,
+      default: '',
+    },
+    passwordChangedAt: {
+      type: Date,
+      default: null,
+    },
+    encryptionVersion: {
+      type: Number,
+      default: 1,
+    },
+    mfa: {
+      type: mfaSchema,
+      default: () => ({}),
+    },
   },
   {
     timestamps: true,
@@ -118,6 +172,9 @@ const userSchema = new mongoose.Schema(
         delete ret.resetPasswordExpiresAt;
         delete ret.refreshTokenHashes;
         delete ret.tokenVersion;
+        delete ret.failedLoginAttempts;
+        delete ret.lockUntil;
+        delete ret.mfa;
         delete ret.__v;
         return ret;
       },
@@ -134,6 +191,10 @@ userSchema.methods.toSafeObject = function toSafeObject() {
     email: this.email,
     avatarUrl: this.avatarUrl,
     hasGoogleLinked: Boolean(this.googleId),
+    securityRole: this.securityRole || 'user',
+    accountStatus: this.accountStatus || 'active',
+    mfaEnabled: Boolean(this.mfa?.enabled),
+    lastLoginAt: this.lastLoginAt || null,
     preferences: {
       emailFrequency: this.preferences?.emailFrequency || 'periodically',
       emailTypes: {

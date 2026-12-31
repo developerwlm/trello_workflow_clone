@@ -9,6 +9,7 @@ import {
   formatWorkspaceForUser,
   generateUniqueWorkspaceShortName,
 } from '../utils/workspaceHelper.js';
+import { recordSecurityAudit } from '../security/audit/auditLogger.js';
 
 async function loadWorkspaceAndVerifyAccess(workspaceId, userId, { requireAdmin = false } = {}) {
   if (!mongoose.Types.ObjectId.isValid(workspaceId)) {
@@ -272,6 +273,20 @@ export const updateWorkspaceMemberRole = asyncHandler(async (req, res) => {
 
   entry.role = role;
   await ws.save();
+
+  await recordSecurityAudit({
+    user: req.user,
+    workspaceId: ws._id,
+    action: 'workspace.member.role_updated',
+    resourceType: 'Workspace',
+    resourceId: ws._id.toString(),
+    outcome: 'success',
+    riskLevel: 'MEDIUM',
+    requestId: req.requestId,
+    ip: req.security?.ip || '',
+    userAgent: req.security?.userAgent || '',
+    details: { targetUserId: userId, role },
+  });
 
   const populated = await Workspace.findById(ws._id)
     .populate('owner', 'name email username avatarUrl')

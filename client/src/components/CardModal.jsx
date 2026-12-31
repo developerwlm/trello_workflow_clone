@@ -5,18 +5,26 @@ import {
   Calendar,
   Check,
   CheckSquare,
+  Download,
   ExternalLink,
+  Eye,
+  FileText,
+  Lock,
   MessageSquare,
   Paperclip,
   Palette,
+  RefreshCw,
+  ShieldCheck,
   Tag,
   Trash2,
+  Upload,
   Users,
   X,
   Zap,
 } from 'lucide-react';
 import boardApi from '../api/boardApi';
 import cardApi from '../api/cardApi';
+import securityApi from '../api/securityApi';
 import { getApiErrorMessage } from '../api/axios';
 import { useToast } from '../context/ToastContext';
 import useAuth from '../hooks/useAuth';
@@ -77,28 +85,57 @@ export default function CardModal({
   const [showDetails, setShowDetails] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busyAction, setBusyAction] = useState(false);
+  const [vaultDocs, setVaultDocs] = useState([]);
+  const [vaultDocType, setVaultDocType] = useState('attachment_pdf');
+  const [vaultAccessPolicy, setVaultAccessPolicy] = useState('board_member');
+  const [uploadingVault, setUploadingVault] = useState(false);
+  const [previewDoc, setPreviewDoc] = useState(null);
+  const previewUrlRef = useRef(null);
+  const vaultFileInputRef = useRef(null);
   const onCloseRef = useRef(onClose);
   const onCardUpdatedRef = useRef(onCardUpdated);
   onCloseRef.current = onClose;
   onCardUpdatedRef.current = onCardUpdated;
 
+  const closePreview = useCallback(() => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+    setPreviewDoc(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+    };
+  }, []);
+
   const handleEscape = useCallback(() => {
-    if (activePopover) {
+    if (previewDoc) {
+      closePreview();
+    } else if (activePopover) {
       setActivePopover(null);
     } else {
       onCloseRef.current();
     }
-  }, [activePopover]);
+  }, [activePopover, previewDoc, closePreview]);
 
   useFocusTrap(modalRef, Boolean(cardId), handleEscape);
 
   const loadCardDetails = useCallback(async () => {
     if (!cardId) return;
     try {
-      const data = await cardApi.getCardById(cardId);
+      const [data, docs] = await Promise.all([
+        cardApi.getCardById(cardId),
+        securityApi.listDocuments({ cardId }).catch(() => []),
+      ]);
       setCard(data.card);
       setComments(data.comments || []);
       setActivities(data.activities || []);
+      setVaultDocs(docs);
       setDraftTitle(data.card.title);
       setDraftDesc(data.card.description || '');
     } catch (err) {
@@ -112,10 +149,13 @@ export default function CardModal({
   useEffect(() => {
     if (!cardId) {
       setCard(null);
+      closePreview();
       return;
     }
     setLoading(true);
     setCard(null);
+    setVaultDocs([]);
+    closePreview();
     setActivePopover(null);
     setConfirmDelete(false);
     setEditingTitle(false);
@@ -129,7 +169,7 @@ export default function CardModal({
     setHideChecked(false);
     setShowDetails(false);
     loadCardDetails();
-  }, [cardId, loadCardDetails]);
+  }, [cardId, loadCardDetails, closePreview]);
 
   useEffect(() => {
     if (addingItem) {
@@ -395,6 +435,112 @@ export default function CardModal({
       syncCard(updated);
     } catch (err) {
       toast.error(getApiErrorMessage(err, 'Could not remove attachment'));
+    }
+  }
+
+  async function handleUploadVaultPdf(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || uploadingVault) return;
+    setUploadingVault(true);
+    try {
+      const created = await securityApi.uploadDocument({
+        cardId: card._id,
+        file,
+        documentType: vaultDocType,
+        accessPolicy: vaultAccessPolicy,
+      });
+      setVaultDocs((prev) => [created, ...prev]);
+      if (created.status === 'quarantined') {
+        toast.info('PDF encrypted and quarantined due to suspicious active tokens.');
+      } else {
+        toast.success('PDF encrypted in private vault (pending owner/admin verification).');
+      }
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Secure PDF upload failed'));
+    } finally {
+      setUploadingVault(false);
+    }
+  }
+
+  async function handlePreviewVaultDoc(doc) {
+    try {
+      const { blob, watermark } = await securityApi.fetchDocumentBlob(doc.documentId, 'view');
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+      const url = URL.createObjectURL(blob);
+      previewUrlRef.current = url;
+      setPreviewDoc({ doc, url, watermark });
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Unable to preview document'));
+    }
+  }
+
+  async function handleDownloadVaultDoc(doc) {
+    try {
+      const { blob } = await securityApi.fetchDocumentBlob(doc.documentId, 'download');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = doc.originalFilename || 'document.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Unable to download document'));
+    }
+  }
+
+  async function handleVerifyVaultDoc(docId) {
+    try {
+      const res = await securityApi.verifyDocument(docId);
+      setVaultDocs((prev) =>
+        prev.map((d) => (d.documentId === docId ? res.document : d))
+      );
+      toast.success('Document verified for authorized access');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Could not verify document'));
+    }
+  }
+
+  async function handleCheckVaultIntegrity(docId) {
+    try {
+      const res = await securityApi.verifyIntegrity(docId);
+      setVaultDocs((prev) =>
+        prev.map((d) => (d.documentId === docId ? res.document : d))
+      );
+      if (res.integrity?.valid) {
+        toast.success('Cryptographic SHA-256 and AES-256-GCM integrity verified');
+      } else {
+        toast.error('Document integrity check FAILED!');
+      }
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Integrity check failed'));
+    }
+  }
+
+  async function handleReplaceVaultDoc(docId, file) {
+    if (!file) return;
+    try {
+      const updated = await securityApi.replaceDocument(docId, file);
+      setVaultDocs((prev) =>
+        prev.map((d) => (d.documentId === docId ? updated : d))
+      );
+      toast.success(`Uploaded version v${updated.documentVersion} (pending verification)`);
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Could not replace document'));
+    }
+  }
+
+  async function handleDeleteVaultDoc(docId) {
+    try {
+      await securityApi.deleteDocument(docId);
+      setVaultDocs((prev) => prev.filter((d) => d.documentId !== docId));
+      toast.info('Encrypted document removed from vault');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Could not delete document'));
     }
   }
 
@@ -1060,6 +1206,147 @@ export default function CardModal({
                     ))}
                   </section>
                 )}
+
+                {/* Encrypted Private PDF Vault */}
+                <section className={styles.section} aria-label="Encrypted PDF Vault">
+                  <div className={styles.sectionHeader}>
+                    <h2 className={styles.sectionTitle}>
+                      <Lock size={16} />
+                      <span>Protected PDF Vault</span>
+                    </h2>
+                    <div className={styles.vaultUploadBar}>
+                      <select
+                        className={styles.vaultSelect}
+                        aria-label="Document category"
+                        value={vaultDocType}
+                        onChange={(e) => setVaultDocType(e.target.value)}
+                      >
+                        <option value="attachment_pdf">Attachment PDF</option>
+                        <option value="invoice_pdf">Invoice PDF</option>
+                        <option value="contract_pdf">Contract PDF</option>
+                        <option value="compliance_pdf">Compliance PDF</option>
+                      </select>
+                      {board?.myRole === 'owner' && (
+                        <select
+                          className={styles.vaultSelect}
+                          aria-label="Document access policy"
+                          value={vaultAccessPolicy}
+                          onChange={(e) => setVaultAccessPolicy(e.target.value)}
+                        >
+                          <option value="board_member">Board Members</option>
+                          <option value="board_owner">Owners Only</option>
+                        </select>
+                      )}
+                      <input
+                        ref={vaultFileInputRef}
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        style={{ display: 'none' }}
+                        onChange={handleUploadVaultPdf}
+                      />
+                      <button
+                        type="button"
+                        className={styles.subtleBtn}
+                        disabled={uploadingVault}
+                        onClick={() => vaultFileInputRef.current?.click()}
+                      >
+                        <Upload size={13} />
+                        <span>{uploadingVault ? 'Encrypting...' : 'Upload PDF'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {vaultDocs.length === 0 ? (
+                    <div className={styles.vaultEmpty}>
+                      No encrypted PDFs attached. Uploads are AES-256-GCM encrypted in private storage.
+                    </div>
+                  ) : (
+                    vaultDocs.map((vdoc) => {
+                      const canApprove =
+                        board?.myRole === 'owner' || currentUser?.securityRole === 'security_admin';
+                      return (
+                        <div key={vdoc.documentId} className={styles.vaultDocRow}>
+                          <div className={styles.vaultDocMeta}>
+                            <div className={styles.attachTitle}>
+                              <FileText size={13} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+                              {vdoc.originalFilename}{' '}
+                              <span className={styles.vaultVersionTag}>v{vdoc.documentVersion}</span>
+                            </div>
+                            <div className={styles.attachUrl}>
+                              {Math.max(1, Math.round((vdoc.fileSize || 0) / 1024))} KB &bull;{' '}
+                              {vdoc.status} &bull; SHA-256:{' '}
+                              {String(vdoc.integrityHash || '').slice(0, 10)}...
+                            </div>
+                          </div>
+
+                          <div className={styles.btnRow}>
+                            {vdoc.status === 'verified' && (
+                              <>
+                                <button
+                                  type="button"
+                                  className={styles.subtleBtn}
+                                  onClick={() => handlePreviewVaultDoc(vdoc)}
+                                >
+                                  <Eye size={13} />
+                                  <span>Preview</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className={styles.subtleBtn}
+                                  onClick={() => handleDownloadVaultDoc(vdoc)}
+                                >
+                                  <Download size={13} />
+                                  <span>Download</span>
+                                </button>
+                              </>
+                            )}
+                            {vdoc.status !== 'verified' && canApprove && (
+                              <button
+                                type="button"
+                                className={styles.subtleBtn}
+                                onClick={() => handleVerifyVaultDoc(vdoc.documentId)}
+                              >
+                                <ShieldCheck size={13} />
+                                <span>Verify</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              className={styles.subtleBtn}
+                              title="Verify SHA-256 integrity"
+                              onClick={() => handleCheckVaultIntegrity(vdoc.documentId)}
+                            >
+                              <RefreshCw size={12} />
+                              <span>Integrity</span>
+                            </button>
+                            <label className={styles.subtleBtn} style={{ cursor: 'pointer' }}>
+                              <span>Replace</span>
+                              <input
+                                type="file"
+                                accept=".pdf,application/pdf"
+                                style={{ display: 'none' }}
+                                onChange={(e) => {
+                                  const f = e.target.files?.[0];
+                                  e.target.value = '';
+                                  if (f) handleReplaceVaultDoc(vdoc.documentId, f);
+                                }}
+                              />
+                            </label>
+                            {canApprove && (
+                              <button
+                                type="button"
+                                className={styles.subtleBtn}
+                                onClick={() => handleDeleteVaultDoc(vdoc.documentId)}
+                              >
+                                Delete
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </section>
               </div>
 
               <div className={styles.dividerCol} />
@@ -1228,6 +1515,37 @@ export default function CardModal({
           </>
         )}
       </div>
+
+      {previewDoc && (
+        <div
+          className={styles.vaultPreviewBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Secure PDF Preview: ${previewDoc.doc?.originalFilename}`}
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) closePreview();
+          }}
+        >
+          <div className={styles.vaultPreviewModal}>
+            <div className={styles.vaultPreviewHeader}>
+              <div>
+                <strong>{previewDoc.doc?.originalFilename}</strong>
+                {previewDoc.watermark && (
+                  <div className={styles.vaultWatermarkBanner}>{previewDoc.watermark}</div>
+                )}
+              </div>
+              <button type="button" className={styles.closeBtn} onClick={closePreview} aria-label="Close PDF preview">
+                <X size={18} />
+              </button>
+            </div>
+            <iframe
+              title={previewDoc.doc?.originalFilename || 'Secure PDF Preview'}
+              src={previewDoc.url}
+              className={styles.vaultPreviewFrame}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

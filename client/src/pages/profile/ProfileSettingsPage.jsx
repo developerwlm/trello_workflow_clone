@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, Download, LogOut } from 'lucide-react';
+import { AlertTriangle, Download, LogOut, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getApiErrorMessage } from '../../api/axios';
+import securityApi from '../../api/securityApi';
 import userApi from '../../api/userApi';
 import ProfileShell from '../../components/ProfileShell';
 import { useToast } from '../../context/ToastContext';
@@ -25,6 +26,15 @@ export default function ProfileSettingsPage() {
   const [sessionCount, setSessionCount] = useState(1);
   const [revoking, setRevoking] = useState(false);
   const [exporting, setExporting] = useState(false);
+
+  // MFA management state
+  const [mfaSetup, setMfaSetup] = useState(null);
+  const [mfaCodeInput, setMfaCodeInput] = useState('');
+  const [recoveryCodes, setRecoveryCodes] = useState([]);
+  const [disableMfaOpen, setDisableMfaOpen] = useState(false);
+  const [disablePassword, setDisablePassword] = useState('');
+  const [disableCode, setDisableCode] = useState('');
+  const [mfaBusy, setMfaBusy] = useState(false);
 
   const prefs = user?.preferences || {};
   const emailFrequency = prefs.emailFrequency || 'periodically';
@@ -81,6 +91,59 @@ export default function ProfileSettingsPage() {
       toast.error(getApiErrorMessage(err, 'Could not download personal data'));
     } finally {
       setExporting(false);
+    }
+  }
+
+  async function handleStartMfaSetup() {
+    setMfaBusy(true);
+    try {
+      const res = await securityApi.setupMfa();
+      setMfaSetup(res);
+      setRecoveryCodes([]);
+      setMfaCodeInput('');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Could not start MFA setup'));
+    } finally {
+      setMfaBusy(false);
+    }
+  }
+
+  async function handleConfirmMfaEnable(e) {
+    e.preventDefault();
+    if (!mfaCodeInput.trim()) return;
+    setMfaBusy(true);
+    try {
+      const res = await securityApi.verifyMfa(mfaCodeInput.trim());
+      setUser(res.user);
+      setMfaSetup(null);
+      setMfaCodeInput('');
+      setRecoveryCodes(res.recoveryCodes || []);
+      toast.success('Two-factor authentication enabled!');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Invalid verification code'));
+    } finally {
+      setMfaBusy(false);
+    }
+  }
+
+  async function handleDisableMfa(e) {
+    e.preventDefault();
+    setMfaBusy(true);
+    try {
+      const res = await securityApi.disableMfa({
+        code: disableCode.trim(),
+        password: disablePassword,
+      });
+      setUser(res.user);
+      setDisableMfaOpen(false);
+      setDisablePassword('');
+      setDisableCode('');
+      setRecoveryCodes([]);
+      toast.info('Two-factor authentication disabled.');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Could not disable MFA'));
+    } finally {
+      setMfaBusy(false);
     }
   }
 
@@ -264,6 +327,114 @@ export default function ProfileSettingsPage() {
           </Link>
           .
         </p>
+      </section>
+
+      {/* Two-Factor Authentication (Zero-Trust MFA) */}
+      <section className={styles.settingBlock} aria-label="Two-factor authentication">
+        <h2 className={styles.sectionHeading} style={{ marginTop: 0 }}>
+          Two-Factor Authentication (MFA)
+        </h2>
+        <p className={styles.settingDesc}>
+          Status:{' '}
+          <strong>{user?.mfaEnabled ? 'Enabled (TOTP Active)' : 'Not enabled'}</strong>. Protect
+          your account, sensitive documents, and exports with a 6-digit authenticator code.
+        </p>
+
+        {recoveryCodes.length > 0 && (
+          <div className={styles.warningCallout} style={{ flexDirection: 'column', gap: 6 }}>
+            <strong>Save your single-use recovery codes safely (shown once):</strong>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontFamily: 'monospace', fontSize: 12 }}>
+              {recoveryCodes.map((rc) => (
+                <code key={rc}>{rc}</code>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {!user?.mfaEnabled ? (
+          mfaSetup ? (
+            <form onSubmit={handleConfirmMfaEnable} style={{ display: 'grid', gap: 10, maxWidth: 460 }}>
+              <div className={styles.infoCallout} style={{ flexDirection: 'column', gap: 6 }}>
+                <span>
+                  Add this key to your authenticator app (Google Authenticator, 1Password, Authy):
+                </span>
+                <code style={{ wordBreak: 'break-all', fontWeight: 700 }}>{mfaSetup.secretBase32}</code>
+                <span style={{ fontSize: 11, opacity: 0.8, wordBreak: 'break-all' }}>
+                  OTPAuth URI: {mfaSetup.otpauthUrl}
+                </span>
+              </div>
+              <input
+                type="text"
+                className={styles.input}
+                placeholder="Enter 6-digit code to confirm"
+                aria-label="Enter 6-digit MFA code"
+                value={mfaCodeInput}
+                onChange={(e) => setMfaCodeInput(e.target.value)}
+                required
+              />
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button type="submit" className={styles.primaryBtn} disabled={mfaBusy}>
+                  {mfaBusy ? 'Verifying...' : 'Verify & Enable MFA'}
+                </button>
+                <button
+                  type="button"
+                  className={styles.secondaryBtn}
+                  onClick={() => setMfaSetup(null)}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          ) : (
+            <button
+              type="button"
+              className={styles.secondaryBtn}
+              disabled={mfaBusy}
+              onClick={handleStartMfaSetup}
+            >
+              <ShieldCheck size={14} aria-hidden="true" />
+              <span>{mfaBusy ? 'Preparing...' : 'Set up Two-Factor Authentication'}</span>
+            </button>
+          )
+        ) : disableMfaOpen ? (
+          <form onSubmit={handleDisableMfa} style={{ display: 'grid', gap: 10, maxWidth: 420 }}>
+            <input
+              type="password"
+              className={styles.input}
+              placeholder="Current password (if set)"
+              value={disablePassword}
+              onChange={(e) => setDisablePassword(e.target.value)}
+            />
+            <input
+              type="text"
+              className={styles.input}
+              placeholder="Current 6-digit code or recovery code"
+              value={disableCode}
+              onChange={(e) => setDisableCode(e.target.value)}
+              required
+            />
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button type="submit" className={styles.primaryBtn} disabled={mfaBusy}>
+                Confirm disable MFA
+              </button>
+              <button
+                type="button"
+                className={styles.secondaryBtn}
+                onClick={() => setDisableMfaOpen(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        ) : (
+          <button
+            type="button"
+            className={styles.secondaryBtn}
+            onClick={() => setDisableMfaOpen(true)}
+          >
+            Disable Two-Factor Authentication
+          </button>
+        )}
       </section>
 
       {/* Sessions */}

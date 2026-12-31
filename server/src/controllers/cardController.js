@@ -13,6 +13,7 @@ import asyncHandler from '../utils/asyncHandler.js';
 import { runAutomationsForCard } from '../utils/automationRunner.js';
 import { createNotification } from '../utils/notificationService.js';
 import { isValidHttpUrl } from '../utils/urlValidator.js';
+import { purgeDocumentsByFilter } from '../security/documents/documentAccess.js';
 import {
   computeTargetPosition,
   getNextPosition,
@@ -429,6 +430,7 @@ export const deleteCard = asyncHandler(async (req, res) => {
     Comment.deleteMany({ card: cardId }),
     AutomationLog.deleteMany({ card: cardId }),
     Notification.deleteMany({ card: cardId }),
+    purgeDocumentsByFilter({ card: cardId }),
   ]);
 
   await Card.deleteOne({ _id: cardId });

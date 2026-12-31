@@ -1,5 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 import authApi from '../api/authApi';
+import securityApi from '../api/securityApi';
 import userApi from '../api/userApi';
 import { registerSessionExpiredHandler } from '../api/axios';
 import {
@@ -113,7 +114,20 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(
     async (credentials) => {
-      const loggedInUser = await authApi.login(credentials);
+      const result = await authApi.login(credentials);
+      if (result?.mfaRequired) {
+        return result;
+      }
+      setUser(result);
+      syncUserTheme(result);
+      return result;
+    },
+    [syncUserTheme]
+  );
+
+  const completeMfaLogin = useCallback(
+    async (payload) => {
+      const loggedInUser = await securityApi.verifyMfaLogin(payload);
       setUser(loggedInUser);
       syncUserTheme(loggedInUser);
       return loggedInUser;
@@ -148,11 +162,12 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(user),
       setUser,
       login,
+      completeMfaLogin,
       register,
       logout,
       refreshUser,
     }),
-    [user, loading, googleAuthEnabled, login, register, logout, refreshUser]
+    [user, loading, googleAuthEnabled, login, completeMfaLogin, register, logout, refreshUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -10,6 +10,7 @@ import {
   MoreHorizontal,
   Search,
   Settings,
+  ShieldCheck,
   UserCircle,
   X,
 } from 'lucide-react';
@@ -660,6 +661,18 @@ export default function Navbar({
                 </span>
                 <span className={styles.labsBadge}>Labs</span>
               </Link>
+
+              {user?.securityRole === 'security_admin' && (
+                <Link
+                  to="/security"
+                  role="menuitem"
+                  className={styles.menuItem}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <ShieldCheck size={15} aria-hidden="true" />
+                  <span>Security Console</span>
+                </Link>
+              )}
 
               <div style={{ borderTop: '1px solid var(--tb-border)', margin: '4px 0' }} />
 
