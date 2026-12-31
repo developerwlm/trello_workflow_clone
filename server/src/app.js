@@ -52,6 +52,14 @@ export function createApp({ startupConfigErrors = [] } = {}) {
   configurePassport();
   app.use(passport.initialize());
 
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.vary('Origin');
+    res.vary('Cookie');
+    next();
+  });
+
   app.use('/api', trackApiRequestMetric);
   app.use('/api', requestValidationPipeline);
   app.use('/api', apiLimiter);
