@@ -52,12 +52,34 @@ export function createApp({ startupConfigErrors = [] } = {}) {
   configurePassport();
   app.use(passport.initialize());
 
-  app.use('/api', (_req, res, next) => {
+  app.use('/api', (req, res, next) => {
     res.setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.vary('Origin');
     res.vary('Cookie');
-    next();
+
+    const fetchMode = String(req.headers['sec-fetch-mode'] || '').toLowerCase();
+    const fetchDest = String(req.headers['sec-fetch-dest'] || '').toLowerCase();
+    const allowBrowserNavigate =
+      req.path === '/health' ||
+      req.path === '/auth/google' ||
+      req.path === '/auth/google/callback' ||
+      /^\/security\/documents\/[^/]+\/(view|download)$/.test(req.path);
+
+    if (
+      env.isProd &&
+      fetchMode === 'navigate' &&
+      fetchDest === 'document' &&
+      !allowBrowserNavigate
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: 'Private API endpoint: direct browser navigation is not allowed.',
+        errors: null,
+      });
+    }
+
+    return next();
   });
 
   app.use('/api', trackApiRequestMetric);
